@@ -1,0 +1,1884 @@
+{
+  "version": 1,
+  "reviewed_on": "2026-11-30",
+  "allowed_sources": [
+    "YesStyle",
+    "Jolse",
+    "Olive Young"
+  ],
+  "taxonomy": {
+    "skin": {
+      "A": "Todo tipo de piel",
+      "S": "Sensible",
+      "D": "Seca",
+      "O": "Grasa",
+      "C": "Mixta",
+      "N": "Normal"
+    },
+    "needs": {
+      "hyd": "Hidratación",
+      "calm": "Calma y rojeces",
+      "barrier": "Barrera cutánea",
+      "spots": "Manchas y tono desigual",
+      "bright": "Luminosidad",
+      "pores": "Poros y exceso de sebo",
+      "age": "Líneas finas y firmeza",
+      "exfol": "Textura y exfoliación",
+      "clean": "Limpieza y desmaquillado",
+      "sun": "Protección solar",
+      "blemish": "Imperfecciones",
+      "eyesdark": "Ojeras",
+      "eyepuff": "Bolsas e hinchazón",
+      "lips": "Cuidado de labios"
+    }
+  },
+  "products": [
+    {
+      "ids": [
+        136
+      ],
+      "skin": "S",
+      "needs": "hyd,age",
+      "url": "https://www.yesstyle.com/en/107-beauty-s%C3%A9rum-double/info.html/pid.1136873029",
+      "evidence": "La ficha indica aptitud para piel sensible, hidratación y mejora de elasticidad.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        122
+      ],
+      "skin": "",
+      "needs": "",
+      "url": "https://www.yesstyle.com/en/107-beauty-scalp-cooling-breeze-shampoo-380ml/info.html/pid.1136413820",
+      "evidence": "Shampoo para cuero cabelludo; no corresponde a filtros de piel facial.",
+      "status": "not_applicable"
+    },
+    {
+      "ids": [
+        154
+      ],
+      "skin": "",
+      "needs": "",
+      "url": "https://www.yesstyle.com/en/info.html/pid.1088258097",
+      "evidence": "Colorete en polvo: efecto de color, sin indicación de tipo o necesidad cutánea.",
+      "status": "not_applicable"
+    },
+    {
+      "ids": [
+        85
+      ],
+      "skin": "",
+      "needs": "hyd,barrier",
+      "url": "https://www.yesstyle.com/en/tcuc.USD/coc.AR/info.html/pid.1131627756",
+      "evidence": "La ficha atribuye aporte de humedad y apoyo de barrera; no especifica tipo de piel.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        1
+      ],
+      "skin": "A,S",
+      "needs": "clean,pores,calm",
+      "url": "https://jolse.com/product/abib-pore-cleansing-oil-heartleaf-oil-wash-200ml/84501/",
+      "evidence": "All skin types; calma piel sensible, retira maquillaje y sebo y aborda puntos negros.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        97
+      ],
+      "skin": "A",
+      "needs": "spots,hyd,barrier,bright",
+      "url": "https://www.yesstyle.com/en/anua-niacinamide-10-txa-4-serum-2024-version-30ml/info.html",
+      "evidence": "La ficha especifica todos los tipos; manchas, tono, hidratación y barrera. No es tratamiento antiacné.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        7
+      ],
+      "skin": "A",
+      "needs": "clean,pores,blemish,exfol",
+      "url": "https://jolse.com/product/anua-heartleaf-quercetinol-pore-deep-cleansing-foam-150ml/67320/",
+      "evidence": "Jolse declara All Skin Type, remoción de sebo y aptitud para tendencia a imperfecciones.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        96
+      ],
+      "skin": "A",
+      "needs": "calm,hyd,blemish,spots",
+      "url": "https://www.yesstyle.com/en/anua-s%C3%A9rum-facial-calmante/info.html/pid.1132449411",
+      "evidence": "Ficha específica: rojeces, imperfecciones, hiperpigmentación e hidratación; sin inferir tipo por el ingrediente.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://www.jolse.com/product/anua-azelaic-acid-10-hyaluron-redness-soothing-serum-30ml/84284/category/25/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        80
+      ],
+      "skin": "A,S",
+      "needs": "clean,pores,hyd,barrier",
+      "url": "https://www.yesstyle.com/en/arencia-%D0%BE%D1%87%D0%B8%D1%89%D0%B0%D1%8E%D1%89%D0%B5%D0%B5-%D0%BC%D0%B0%D1%81%D0%BB%D0%BE/info.html/pid.1135559054",
+      "evidence": "El texto declara todas las pieles incluidas sensibles; limpieza, sebo, humedad y barrera.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        107
+      ],
+      "skin": "A",
+      "needs": "spots,bright,hyd,pores",
+      "url": "https://www.yesstyle.com/en/arencia-vitamin-c-booster-shot-gezichtsserum-30ml/info.html/pid.1136616200",
+      "evidence": "Beneficios descritos para tono, hidratación y poros. Se identifica como sérum facial, no como contorno.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/arencia-vitamin-c-booster-shot-30ml/94485/category/9340/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        5
+      ],
+      "skin": "S",
+      "needs": "clean,hyd,calm",
+      "url": "https://www.yesstyle.com/en/ariul-smooth-pure-deep-clean-cleansing-foam-80ml/info.html/pid.1123004331",
+      "evidence": "Uso en piel sensible explícito; limpieza con efecto hidratante y calmante.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        6
+      ],
+      "skin": "A",
+      "needs": "clean,exfol,bright,spots",
+      "url": "https://www.yesstyle.com/en/by-juccy-gooseberry-aha-jelly-cleanser-reinigungsgel-120ml/info.html/pid.1134744908",
+      "evidence": "La ficha confirma limpieza exfoliante, textura y tono de piel.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/by-juccy-gooseberry-aha-jelly-cleanser-120ml/84545/category/7845/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        45
+      ],
+      "skin": "S",
+      "needs": "hyd,barrier,calm,spots,bright",
+      "url": "https://www.yesstyle.com/en/tcuc.GBP/coc.GB/info.html/pid.1134744905",
+      "evidence": "El texto menciona piel sensible; hidratación, barrera, calma y tono.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        123
+      ],
+      "skin": "A",
+      "needs": "spots,bright,hyd,barrier",
+      "url": "https://www.yesstyle.com/en/axis-y-dark-spot-correcting-glow-serum-50ml/info.html/pid.1078919512",
+      "evidence": "Recomendado explícitamente para todos los tipos; manchas, luminosidad, hidratación y barrera.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        9
+      ],
+      "skin": "O,S",
+      "needs": "clean,pores,blemish,calm",
+      "url": "https://www.yesstyle.com/en/celimax-the-real-noni-acne-bubble-cleanser-reinigungsschaum-155ml/info.html/pid.1132449346",
+      "evidence": "Recomienda piel grasa y sensible; describe limpieza, poros, imperfecciones y calma.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        26
+      ],
+      "skin": "A",
+      "needs": "spots,exfol,pores,hyd",
+      "url": "https://www.yesstyle.com/zh_CN/by-wishtrend-mandelic-acid-dark-spot-correcting-serum-30ml/info.html/pid.1135053144",
+      "evidence": "Describe corrección del tono, renovación, sebo e hidratación. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/by-wishtrend-mandelic-acid-dark-spot-correcting-serum-30ml/89351/category/1/display/25/"
+      ]
+    },
+    {
+      "ids": [
+        14
+      ],
+      "skin": "S",
+      "needs": "exfol,hyd,bright",
+      "url": "https://www.yesstyle.com/en/by-wishtrend-tonik-delikatnie/info.html/pid.1061976701",
+      "evidence": "Apto para sensible explícitamente; exfoliación suave, textura, tono e hidratación.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        4
+      ],
+      "skin": "A",
+      "needs": "clean,pores",
+      "url": "https://www.yesstyle.com/en/celimax-derma-nature-fresh-blackhead-jojoba-cleansing-oil-150ml/info.html/pid.1075776731",
+      "evidence": "Identifica limpieza de poros y puntos negros. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/celimax-derma-nature-fresh-blackhead-jojoba-cleansing-oil-150ml/20098/category/1018/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        138
+      ],
+      "skin": "S",
+      "needs": "spots,bright,hyd,calm,age",
+      "url": "https://www.yesstyle.com/es/centellian24-madeca-mela-capture-ampoule-capsule-cream-crema-idratante/info.html/pid.1135599451",
+      "evidence": "Esta crema específica declara aptitud sensible y cuidado de pigmentación, hidratación, calma y firmeza.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        146
+      ],
+      "skin": "",
+      "needs": "spots,exfol,barrier",
+      "url": "https://www.yesstyle.com/en/celimax-txa-body-clarifying-pad-50-pads/info.html/pid.1137733401",
+      "evidence": "Producto corporal: tono irregular, textura y barrera; no se atribuye tipo facial.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        101
+      ],
+      "skin": "A",
+      "needs": "age,pores,spots,hyd",
+      "url": "https://www.yesstyle.com/en/info.html/pid.1130946339",
+      "additional_sources": [
+        "https://jolse.com/product/celimax-the-vita-a-retinal-shot-tightening-booster-15ml/78649/"
+      ],
+      "evidence": "YesStyle describe firmeza, líneas, poros, tono e hidratación; Jolse declara All Skin Type. No se equipara con aptitud sensible.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        44
+      ],
+      "skin": "A,S",
+      "needs": "calm,barrier,hyd,spots,bright",
+      "url": "https://www.yesstyle.com/en/dr-althea-345-relief-cream-renewed-50ml/info.html/pid.1124698946",
+      "evidence": "La ficha indica todos los tipos, incluso sensible; calma, barrera, hidratación y marcas postimperfección.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        168
+      ],
+      "skin": "A,S",
+      "needs": "hyd,calm,barrier",
+      "url": "https://www.yesstyle.com/en/dr-althea-345-relief/info.html/pid.1135801052",
+      "evidence": "Tipos explícitos: todos, incluidas sensible y deshidratada; necesidades de humedad, calma y barrera.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        134
+      ],
+      "skin": "A,S",
+      "needs": "hyd,calm,barrier,age",
+      "url": "https://www.yesstyle.com/en/cosrx-advanced-snail/info.html/pid.1052684665",
+      "evidence": "Todos los tipos y sensible en FAQ; hidratación, barrera, calma y líneas. No se etiqueta como antimanchas.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        95
+      ],
+      "skin": "A",
+      "needs": "sun,hyd,calm",
+      "url": "https://www.yesstyle.com/en/cosrx-aloe-54-2-aqua/info.html/pid.1128914282",
+      "evidence": "SPF y beneficios calmantes e hidratantes explícitos; no se confunde efecto tone-up con tratamiento de manchas.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://www.jolse.com/product/cosrx-aloe-542-aqua-tone-up-sunscreen-50ml/65637/"
+      ]
+    },
+    {
+      "ids": [
+        68
+      ],
+      "skin": "",
+      "needs": "",
+      "url": "https://www.yesstyle.com/en/etude-my-lash-serum-9g/info.html/pid.1032304402",
+      "evidence": "Sérum de pestañas, no producto para clasificar por piel facial.",
+      "status": "not_applicable"
+    },
+    {
+      "ids": [
+        159
+      ],
+      "skin": "",
+      "needs": "sun,hyd,calm",
+      "url": "https://www.yesstyle.com/en/frudia-blueberry-hydrating-air-fit-sunscreen-50g/info.html/pid.1130053057",
+      "evidence": "Protección solar hidratante y calmante; no se asigna tipo ni se usa fórmula OTC como equivalente.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        147
+      ],
+      "skin": "",
+      "needs": "lips",
+      "url": "https://www.yesstyle.com/en/info.html/pid.1135628661",
+      "evidence": "Producto labial con hidratación; no define tipo de piel facial.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        162
+      ],
+      "skin": "A,S",
+      "needs": "hyd,barrier,calm,age",
+      "url": "https://www.yesstyle.com/en/cosrx-advanced-snail-96-mucin-power-essence-essence-met-slakkenslijm/info.html/pid.1052684695",
+      "evidence": "Recomienda todos los tipos y piel sensible; humedad, barrera, calma y líneas finas.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        94
+      ],
+      "skin": "A",
+      "needs": "hyd,calm,barrier",
+      "url": "https://www.yesstyle.com/en/dr-althea-147-barrier-cream-2023-version-50ml/info.html/pid.1125962758",
+      "evidence": "Jolse declara All Skin Type; YesStyle describe hidratación, calma y barrera. No se usa una reseña para asignar tipo.",
+      "status": "verified",
+      "additional_sources": [
+        "https://m.jolse.com/product/dralthea-147-barrier-cream-50ml/73363/"
+      ]
+    },
+    {
+      "ids": [
+        35
+      ],
+      "skin": "A,D,O,S",
+      "needs": "hyd,barrier,calm,age",
+      "url": "https://www.yesstyle.com/en/iunik-s%C3%A9rum-facial-beta/info.html/pid.1065077575",
+      "evidence": "La ficha indica todos los tipos, seca, grasa y sensible; hidratación, barrera y líneas.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        21
+      ],
+      "skin": "A",
+      "needs": "hyd,barrier,age,bright",
+      "url": "https://www.yesstyle.com/en/iunik-beta-glucan-lacto-barrier-milk-essence-200ml/info.html/pid.1136389281",
+      "evidence": "Humectación, barrera, elasticidad y luminosidad descritas; sin inferir tipo por textura lechosa.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/iunik-beta-glucan-lacto-barrier-milk-essence-200ml/104585/category/2794/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        59
+      ],
+      "skin": "A",
+      "needs": "sun,hyd,barrier,age",
+      "url": "https://www.yesstyle.com/en/iunik-protector-solar-beta-glucan-barrier-sunscreen-60ml/info.html/pid.1134188767",
+      "evidence": "SPF y todos los tipos explícitos; humedad, barrera y elasticidad.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        106
+      ],
+      "skin": "D,S",
+      "needs": "hyd,barrier,calm,age",
+      "url": "https://www.yesstyle.com/en/iunik-beta-glucan-daily-moisture-cream-60ml/info.html/pid.1064305747",
+      "evidence": "Menciona directamente piel seca y sensible; humedad, barrera, calma y arrugas.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        27,
+        131
+      ],
+      "skin": "S",
+      "needs": "age,exfol,pores,barrier,hyd",
+      "url": "https://www.yesstyle.com/en/haruharu-wonder-s%C3%A9rum/info.html/pid.1132875372",
+      "evidence": "Mismo sérum en dos registros. La ficha confirma sensible, líneas, textura, poros, barrera e hidratación.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        108
+      ],
+      "skin": "A",
+      "needs": "clean,pores,hyd,barrier",
+      "url": "https://www.yesstyle.com/en/haruharu-wonder-centella-sunflower-makeup-melting-cleansing-balm-reinigingsbalsem/info.html/pid.1128816581",
+      "evidence": "Para todos los tipos; retira maquillaje y exceso de grasa, hidrata y apoya barrera.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        115
+      ],
+      "skin": "",
+      "needs": "hyd,age",
+      "url": "https://www.yesstyle.com/en/haruharu-wonder-black-rice-hyaluronic-toner-original-tonique-150-ml/info.html/pid.1096583609",
+      "additional_sources": [
+        "https://www.yesstyle.com/en/haruharu-wonder-black-rice-hyaluronic-toner-fragrance-free-150ml/info.html/pid.1102347736"
+      ],
+      "evidence": "Hay Original y Fragrance Free. Solo se aplican hidratación y elasticidad compartidas; no se presupone que sea sin perfume o sensible.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        55
+      ],
+      "skin": "A,D,O,C",
+      "needs": "sun,hyd,barrier,age,bright",
+      "url": "https://www.yesstyle.com/en/haruharu-wonder-black-rice-moisture-airyfit-sunscreen-50ml/info.html/pid.1120888779",
+      "evidence": "Recomendación explícita: todos los tipos, seca, grasa y mixta; SPF, humedad, barrera y líneas.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        24
+      ],
+      "skin": "S",
+      "needs": "age,spots,hyd,barrier,calm",
+      "url": "https://www.yesstyle.com/en/info.html/pid.1126934079",
+      "evidence": "YesStyle expresa aptitud sensible, líneas, tono, hidratación y barrera para este sérum exacto.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        31
+      ],
+      "skin": "A",
+      "needs": "spots,bright,hyd,barrier",
+      "url": "https://www.yesstyle.com/en/info.html/pid.1135137577",
+      "evidence": "La ficha confirma manchas, luminosidad, hidratación y barrera. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/ksecret-seoul-1988-glow-serum-niacinamide-15-yuja-30ml/89639/category/7612/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        142
+      ],
+      "skin": "S",
+      "needs": "hyd,calm,barrier,spots,pores,blemish",
+      "url": "https://www.yesstyle.com/en/ksecret-seoul-1988-repair/info.html/pid.1137148899",
+      "evidence": "La ficha de esta crema menciona piel sensible, humedad, calma, barrera, tono y exceso de grasa.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        19
+      ],
+      "skin": "A,S",
+      "needs": "hyd",
+      "url": "https://m.jolse.com/product/ksecret-seoul-1988-essence-snail-mucin-97-rice-100ml/69490/",
+      "additional_sources": [
+        "https://www.yesstyle.com/en/ksecret-seoul-1988-essence-snail-mucin-97-rice-100ml/info.html/pid.1126934080"
+      ],
+      "evidence": "Jolse declara todos los tipos y sensible; YesStyle describe hidratación para la esencia exacta.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        72
+      ],
+      "skin": "A",
+      "needs": "hyd,age",
+      "url": "https://m.jolse.com/product/ksecret-seoul-1988-boosting-ball-collagen-100-35mg/89641/",
+      "evidence": "Jolse indica All Skin Type, humedad, elasticidad y firmeza para estas cápsulas.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        129
+      ],
+      "skin": "A,S",
+      "needs": "age",
+      "url": "https://www.yesstyle.com/en/info.html/pid.1136104494",
+      "evidence": "Advanced Shot: Jolse declara todos los tipos, incluida sensible, y cuidado de líneas y elasticidad. No se deduce exfoliación solo por tener espículas.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/ksecret-seoul-1988-advanced-shot-retinal-liposome-12-black-rice-15ml/92675"
+      ]
+    },
+    {
+      "ids": [
+        100
+      ],
+      "skin": "A,S",
+      "needs": "hyd,age,bright,spots,barrier,calm",
+      "url": "https://www.yesstyle.com/en/medicube-ampolla-facial-antiedad-pdrn-pink-peptide-serum-30ml/info.html/pid.1129886159",
+      "evidence": "Ficha del sérum original: todos los tipos incluida sensible; humedad, elasticidad, tono, barrera y calma. No se usa Ultra Light.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        52
+      ],
+      "skin": "",
+      "needs": "sun,hyd,bright",
+      "url": "https://www.yesstyle.com/en/mary-may-vegan-niacinamide-panthenol-sun-cushion-25g/info.html/pid.1120667162",
+      "evidence": "La ficha respalda SPF, aporte de humedad y luminosidad; sin tipo cutáneo declarado.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        8
+      ],
+      "skin": "S",
+      "needs": "clean,pores,bright",
+      "url": "https://www.yesstyle.com/en/info.html/pid.1134308667",
+      "evidence": "La ficha menciona piel sensible de forma específica; desmaquillado, puntos negros y tono.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        102
+      ],
+      "skin": "S",
+      "needs": "age,bright,hyd",
+      "url": "https://www.yesstyle.com/en/tcuc.NZD/coc.NZ/info.html/pid.1134418115",
+      "evidence": "La ficha identifica aptitud sensible y beneficios de hidratación, firmeza y luminosidad.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        90
+      ],
+      "skin": "A",
+      "needs": "calm,spots,pores",
+      "url": "https://www.yesstyle.com/ar/info.html/pid.1137753388",
+      "evidence": "Ficha del sérum: rojeces, marcas y poros. Advierte renovación de fórmula; no se infiere tipo sensible.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://www.jolse.com/product/nineless-a-control-10-azelaic-acid-serum-30ml/103155/category/25/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        89
+      ],
+      "skin": "A",
+      "needs": "exfol,calm,blemish,hyd,bright",
+      "url": "https://www.yesstyle.com/en/nineless-a-control-azelaic-acid-toner-gesichtswasser-150ml/info.html/pid.1127725210",
+      "evidence": "Tónico: exfoliación, rojeces, piel con imperfecciones, humedad y luminosidad; sin inferir tipo por contener ácido.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/nineless-a-control-azelaic-acid-toner-150ml/87362/category/7143/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        91
+      ],
+      "skin": "A",
+      "needs": "clean,pores,exfol,blemish,calm",
+      "url": "https://www.yesstyle.com/en/nineless-a-control-heartleaf-bha-cleanser-120ml/info.html/pid.1125486668",
+      "evidence": "La ficha declara todos los tipos; limpieza, poros, exfoliación y calma.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        30
+      ],
+      "skin": "A",
+      "needs": "spots,bright,hyd",
+      "url": "https://www.yesstyle.com/en/numbuzin-no-5-vitamin-concentrated-serum-30ml/info.html/pid.1124137872",
+      "evidence": "Sérum concentrado: pigmentación, luminosidad y humedad explícitas. No se transfiere tipo desde otro producto No.5.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/numbuzin-no5-vitamin-concentrated-serum-30ml/66194/"
+      ]
+    },
+    {
+      "ids": [
+        75
+      ],
+      "skin": "A",
+      "needs": "spots,bright",
+      "url": "https://jolse.com/product/numbuzin-no5-glutathione-vitamin-concentrated-toner-pads-70-pads/66627/category/8674/display/1/",
+      "evidence": "Discos No.5+ concentrados con glutatión y niacinamida: la ficha de Jolse respalda todos los tipos, manchas y luminosidad.",
+      "status": "verified",
+      "additional_sources": []
+    },
+    {
+      "ids": [
+        105,
+        120
+      ],
+      "skin": "A",
+      "needs": "sun,age,barrier,calm",
+      "url": "https://www.yesstyle.com/en/numbuzin-no-9-nad-peptides-dewy-sun-essence-50ml/info.html/pid.1137331945",
+      "evidence": "Dos registros del mismo nombre distintivo NAD Peptides Dewy Sun Essence. La ficha confirma SPF, firmeza, barrera y calma.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/numbuzin-no9-nad-peptide-dewy-sun-essence-50ml/102651/category/9370/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        104
+      ],
+      "skin": "A",
+      "needs": "age,barrier,eyesdark",
+      "url": "https://www.yesstyle.com/en/numbuzin-no-9-nad-retinal-volumetox-eye-cream-tube-type-20ml/info.html/pid.1137539853",
+      "evidence": "Contorno tubular específico: líneas, elasticidad, barrera y apariencia de ojeras; sin prometer eliminar bolsas.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://www.jolse.com/product/11-numbuzin-no9-nad-retinol-volumetox-eye-cream-20ml/109456/category/1022/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        16
+      ],
+      "skin": "A,S",
+      "needs": "age,pores,barrier,bright",
+      "url": "https://www.yesstyle.com/en/numbuzin-%D9%86%D9%85%D8%A8%D9%88%D8%B2%D8%AF%D9%86-no/info.html/pid.1135064251",
+      "evidence": "La ficha declara todos los tipos y sensible; firmeza, poros, barrera y luminosidad.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        18
+      ],
+      "skin": "A,S",
+      "needs": "age,hyd,barrier,bright",
+      "url": "https://www.yesstyle.com/en/numbuzin-no-9-nad-bio-lifting-sil-essence-50ml/info.html/pid.1132864358",
+      "evidence": "La ficha recomienda todos los tipos y menciona sensible; elasticidad, humedad y barrera.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        36
+      ],
+      "skin": "A",
+      "needs": "spots,bright",
+      "url": "https://www.yesstyle.com/en/numbuzin-no-5-glutathione-txa-advanced-dark-spot-ampoule-concentrate/info.html/pid.1136148776",
+      "evidence": "Ampolla TXA específica: pigmentación y tono. Un test de irritación no se convierte en etiqueta sensible.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/numbuzin-no5-glutathione-txa-advanced-dark-spot-ampoule-concentrate-10/98323/category/9490/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        92
+      ],
+      "skin": "A,S",
+      "needs": "blemish,calm,exfol,hyd",
+      "url": "https://www.yesstyle.com/en/nineless-a-control-azelaic-acid-cream-50ml/info.html/pid.1130342423",
+      "evidence": "Crema: aptitud explícita para todos los tipos incluida sensible; imperfecciones, calma y humedad.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        133
+      ],
+      "skin": "A,S,O",
+      "needs": "calm,hyd,barrier",
+      "url": "https://www.yesstyle.com/en/purito-oatin-calming-gel-cream/info.html/pid.1105145092",
+      "evidence": "La ficha recomienda todos los tipos, especialmente sensible y grasa; calma, hidratación y barrera.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        110
+      ],
+      "skin": "A",
+      "needs": "clean,exfol,pores,hyd,calm",
+      "url": "https://www.yesstyle.com/en/purito-seoul-oat-in-gentle-exfoliating-face-cleanser-150ml/info.html/pid.1134705112",
+      "evidence": "Limpieza exfoliante, poros, humedad y calma explícitos; no se asigna tipo desde descamación.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/purito-oat-in-gentle-exfoliating-face-cleanser-150ml/93630"
+      ]
+    },
+    {
+      "ids": [
+        170
+      ],
+      "skin": "S",
+      "needs": "calm,blemish",
+      "url": "https://www.yesstyle.com/en/purito-seoul-hypochlorous-acid-rescue-spray-100ml/info.html/pid.1136733342",
+      "evidence": "El texto dirige el spray a piel delicada y a calma e imperfecciones; sin promesas antibacterianas clínicas.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        33
+      ],
+      "skin": "S",
+      "needs": "blemish,spots,calm",
+      "url": "https://www.yesstyle.com/en/purito-seoul-azelaic-acid-10-kojic-tea-tree-serum-30ml/info.html/pid.1135835098",
+      "evidence": "La ficha menciona ingredientes suaves para sensible, marcas postimperfección y calma.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        137
+      ],
+      "skin": "A,S,D",
+      "needs": "barrier,hyd,calm,spots",
+      "url": "https://www.yesstyle.com/en/purito-seoul-crema-mighty-bamboo-panthenol-cream-100ml/info.html/pid.1129733663",
+      "evidence": "Indica todos los tipos, piel sensible y muy seca; barrera, humedad, calma y apariencia de marcas.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        171
+      ],
+      "skin": "S",
+      "needs": "calm,hyd,barrier",
+      "url": "https://www.yesstyle.com/en/purito-seoul-wonder-releaf-centella-cream-unscented-50ml/info.html/pid.1127264625",
+      "evidence": "Crema Unscented específica: aptitud sensible, calma de rojeces, humedad y apoyo de barrera.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        49
+      ],
+      "skin": "A,S",
+      "needs": "barrier,hyd,calm",
+      "url": "https://www.yesstyle.com/en/realbarrier-extreme-cream-light-50ml/info.html/pid.1131107106",
+      "evidence": "La ficha indica todos los tipos y sensible; barrera, hidratación y calma.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        12
+      ],
+      "skin": "A,S,O",
+      "needs": "clean,hyd,barrier,calm",
+      "url": "https://www.yesstyle.com/en/info.html/pid.1074113181",
+      "evidence": "Todos los tipos y sensible explícitos; FAQ aptitud grasa. Limpieza, humedad y barrera.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        34
+      ],
+      "skin": "S",
+      "needs": "spots,bright,barrier",
+      "url": "https://www.yesstyle.com/es/purito-seoul-s%25C3%25A9rum-txa/info.html/pid.1135835099",
+      "evidence": "La ficha española menciona sensible y beneficios para manchas, tono y barrera. No se infiere otra indicación por retinal.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        51
+      ],
+      "skin": "S",
+      "needs": "sun,age,pores",
+      "url": "https://www.yesstyle.com/en/round-lab-camellia-deep-collagen-firming-sun-serum-50ml/info.html/pid.1134196805",
+      "evidence": "La ficha de Camellia declara aptitud sensible, SPF, elasticidad y poros.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        167
+      ],
+      "skin": "A",
+      "needs": "hyd,barrier,age,spots",
+      "url": "https://www.yesstyle.com/en/info.html/pid.1137306877",
+      "evidence": "La ficha indica hidratación, barrera, elasticidad y tono uniforme; apta para todos los tipos de piel.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        165
+      ],
+      "skin": "A",
+      "needs": "hyd,barrier,age,bright,spots",
+      "url": "https://www.yesstyle.com/en/info.html/pid.1137306876",
+      "evidence": "Esencia con beneficios declarados de luminosidad, tono uniforme, elasticidad e hidratación de la barrera; todos los tipos de piel.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        127
+      ],
+      "skin": "A",
+      "needs": "age,calm,barrier,hyd,spots",
+      "url": "https://www.yesstyle.com/en/info.html/pid.1134538838",
+      "evidence": "La ficha identifica retinol 0,2 % con microespículas, todos los tipos; firmeza, textura, barrera y calma. Advierte prueba de parche si hay sensibilidad.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        126
+      ],
+      "skin": "A",
+      "needs": "age,hyd,barrier,calm",
+      "url": "https://www.yesstyle.com/en/info.html/pid.1134538836",
+      "evidence": "Ampolla Matrixyl 10 con microespículas, indicada para todos los tipos: hidratación, firmeza, barrera y calma; requiere prueba de parche si hay sensibilidad.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        164
+      ],
+      "skin": "A",
+      "needs": "age,hyd,barrier,bright",
+      "url": "https://jolse.com/product/skin1004-madagascar-centella-hyalu-teca-firming-cream-50ml/101339/category/9239/display/1/",
+      "evidence": "Jolse declara todos los tipos, elasticidad, arrugas, barrera de hidratación y luminosidad.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        128
+      ],
+      "skin": "A",
+      "needs": "pores,bright,spots,calm,barrier,hyd",
+      "url": "https://www.yesstyle.com/en/skin1004-ampolla-facial-lab-in-nature-madagascar-centella-niacinamide/info.html/pid.1134538837",
+      "evidence": "La ficha recomienda todos los tipos y describe poros, tono uniforme, luminosidad, calma y barrera; advierte prueba de parche por microespículas.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        166
+      ],
+      "skin": "",
+      "needs": "pores,age,hyd,bright",
+      "url": "https://www.yesstyle.com/en/skin1004-madagascar-centella-poremizing-glow-wrapping-mask-100ml/info.html/pid.1137585563",
+      "evidence": "Mascarilla envolvente: poros, firmeza, hidratación y brillo. La prueba de irritación no establece aptitud específica para piel sensible.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        143
+      ],
+      "skin": "A,S",
+      "needs": "hyd,calm,exfol",
+      "url": "https://www.yesstyle.com/en/skin-1004-%D8%B3%D9%83%D9%8A%D9%861004-%D9%88%D8%B3%D8%A7%D8%AF%D8%A9/info.html/pid.1113064808",
+      "evidence": "Pads con hidratación, efecto calmante y retirada suave de células muertas; sin tipo de piel explícito.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/skin1004-madagascar-centella-quick-calming-pad-70ea/52792/category/8674/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        135
+      ],
+      "skin": "A",
+      "needs": "hyd,calm,barrier",
+      "url": "https://www.yesstyle.com/en/skin-1004-madagascar-centella-tea-trica-b5-cream-75ml/info.html/pid.1123474313",
+      "evidence": "Crema Tea-Trica B5: hidratación, protección de barrera y calma. No se infiere tipo de piel desde los ingredientes.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/skin1004-madagascar-centella-tea-trica-b5-cream-75ml/72829/category/6149/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        117
+      ],
+      "skin": "S",
+      "needs": "calm,hyd,exfol,bright,age",
+      "url": "https://www.yesstyle.com/en/skin-1004-%D8%B3%D9%83%D9%8A%D9%861004-%D8%AA%D9%88%D9%86%D8%B1/info.html/pid.1077182357",
+      "evidence": "Tónico con PHA: calma, hidratación, exfoliación, luminosidad y líneas finas; explícitamente apto para piel sensible.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        88
+      ],
+      "skin": "D,S",
+      "needs": "hyd,calm",
+      "url": "https://www.yesstyle.com/en/skin1004-%E9%A6%AC%E9%81%94%E5%8A%A0%E6%96%AF%E5%8A%A0%E7%A9%8D%E9%9B%AA%E8%8D%89-%E7%8E%BB%E5%B0%BF%E9%85%B8%E8%97%8D%E8%89%B2%E7%B2%BE%E8%8F%AF%E6%B6%B2/info.html/pid.1102658856",
+      "evidence": "La ficha del Blue Serum especifica piel seca, deshidratada y sensible; hidratación y alivio de molestias.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        109
+      ],
+      "skin": "S",
+      "needs": "clean,hyd,barrier",
+      "url": "https://www.yesstyle.com/en/skin-1004-leche-limpiadora-madagascar-centella-hyalu-cica-gentle-cleansing/info.html/pid.1135118652",
+      "evidence": "Leche limpiadora para retirar impurezas sin resecar; refuerzo de barrera e hidratación. La nota editorial indica piel sensible.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        50
+      ],
+      "skin": "A",
+      "needs": "sun,hyd",
+      "url": "https://www.yesstyle.com/en/skin-1004-%E9%A6%AC%E9%81%94%E5%8A%A0%E6%96%AF%E5%8A%A0%E7%A9%8D%E9%9B%AA%E8%8D%89-%E7%8E%BB%E5%B0%BF%E9%85%B8%E6%9F%94%E9%9C%A7%E9%98%B2%E6%9B%AC%E6%A3%92/info.html/pid.1124363689",
+      "evidence": "Stick SPF50+ PA++++ hidratante; no se extrapolan tipos de piel ni beneficios terapéuticos.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://www.jolse.com/product/skin1004-madagascar-centella-hyalu-cica-silky-fit-sun-stick-20g/69430/category/25/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        39
+      ],
+      "skin": "A,S",
+      "needs": "hyd,calm,barrier",
+      "url": "https://www.yesstyle.com/fr/skin-1004-ampolla-madagascar-centella-asiatica-100-ampoule-100-ml/info.html/pid.1067114915",
+      "evidence": "Ampolla Centella 100 ml: la ficha declara todos los tipos, incluida piel sensible, hidratación, calma y refuerzo de barrera.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        2
+      ],
+      "skin": "A,S,N",
+      "needs": "clean,pores,hyd,calm,barrier",
+      "url": "https://www.yesstyle.com/fr/info.html/pid.1077182367",
+      "evidence": "Limpiador con retirada de impurezas y sebo, hidratación y barrera; recomendado para todos los tipos, especialmente normal y sensible.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        99
+      ],
+      "skin": "A",
+      "needs": "sun,hyd,calm",
+      "url": "https://www.yesstyle.com/en/skin-1004-madagascar-centella-hyalu-cica-water-fit-sun-serum-50ml/info.html/pid.1113888108",
+      "evidence": "Versión original Water-Fit, no UV OTC: protección SPF50+ PA++++, hidratación y calma; sin asumir equivalencia entre versiones.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://www.jolse.com/product/skin1004-madagascar-centella-hyalu-cica-water-fit-sun-serum-50ml-spf50/63673/category/1/display/22/"
+      ]
+    },
+    {
+      "ids": [
+        149,
+        83
+      ],
+      "skin": "A",
+      "needs": "pores,exfol,calm",
+      "url": "https://www.yesstyle.com/en/skin1004-madagascar-centella-poremizing-clarifying-mask-gesichtsmaske/info.html/pid.1131992176",
+      "evidence": "Mascarilla Poremizing Clarifying, ficha para todos los tipos: poros, exfoliación y calma. Ambos registros corresponden al mismo producto.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        3
+      ],
+      "skin": "S",
+      "needs": "clean,pores,exfol,calm,barrier",
+      "url": "https://www.yesstyle.com/en/skin-1004-madagascar-centella-poremizing-deep-cleansing-foam-125ml/info.html/pid.1116073910",
+      "evidence": "Espuma Poremizing: limpieza de poros, retirada suave de células muertas, calma de piel sensible y barrera.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        37
+      ],
+      "skin": "A,O",
+      "needs": "pores,hyd,calm,age,exfol",
+      "url": "https://www.yesstyle.com/en/skin1004-ampolla-facial-madagascar-centella-poremizing-fresh-jumbo/info.html/pid.1113064817",
+      "evidence": "Ampolla Jumbo recomendada para todos los tipos, destacando grasa; poros, sebo, células muertas, hidratación, calma y firmeza.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        103
+      ],
+      "skin": "A,O,C",
+      "needs": "pores,calm,barrier,bright,age,hyd",
+      "url": "https://www.yesstyle.com/en/skin1004-madagascar-centella-poremizing-light-gel-cream-gelcreme-75/info.html/pid.1116073911",
+      "evidence": "Gel recomendado para todos los tipos, especialmente grasa y mixta; poros, brillo excesivo, calma, hidratación, barrera y firmeza.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        43
+      ],
+      "skin": "A",
+      "needs": "age",
+      "url": "https://www.yesstyle.com/en/skin1004-madagascar/info.html/pid.1124363690",
+      "evidence": "Contorno de ojos con beneficio explícito antiedad y arrugas; no se inventan beneficios para ojeras o bolsas.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://www.jolse.com/product/skin1004-madagascar-centella-probio-cica-bakuchiol-eye-cream-20ml/68510/category/25/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        46
+      ],
+      "skin": "D,S",
+      "needs": "barrier,calm,hyd,age",
+      "url": "https://www.yesstyle.com/en/skin1004-madagascar-centella-probio-cica-enrich-cream-50ml/info.html/pid.1120208637",
+      "evidence": "La ficha recomienda piel seca y sensible; hidratación, barrera, rojeces y líneas finas. No se reproducen porcentajes de eficacia.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        11
+      ],
+      "skin": "A",
+      "needs": "clean,pores,exfol,calm,blemish",
+      "url": "https://www.yesstyle.com/en/skin-1004-madagascar-centella-tea-trica-bha-foam-mousse-detergente/info.html/pid.1116073912",
+      "evidence": "Espuma dirigida a piel con imperfecciones: limpieza, exceso de sebo, células muertas y calma; no se asume tipo graso.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/skin1004-madagascar-centella-tea-trica-bha-foam-125ml/72828"
+      ]
+    },
+    {
+      "ids": [
+        124
+      ],
+      "skin": "A",
+      "needs": "blemish,calm,pores",
+      "url": "https://www.yesstyle.com/en/skin-1004-%E9%A6%AC%E9%81%94%E5%8A%A0%E6%96%AF%E5%8A%A0%E7%A9%8D%E9%9B%AA%E8%8D%89-%E8%8C%B6%E6%A8%B9%E6%8E%A7%E6%B2%B9%E8%AA%BF%E7%90%86%E7%B2%BE%E8%8F%AF%E6%B6%B2/info.html/pid.1113888114",
+      "evidence": "Ampolla para piel con tendencia a imperfecciones: calma, control del sebo y apariencia de poros.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/skin1004-madagascar-centella-tea-trica-relief-ampoule-30ml/81310/"
+      ]
+    },
+    {
+      "ids": [
+        81
+      ],
+      "skin": "A",
+      "needs": "sun,calm",
+      "url": "https://www.yesstyle.com/en/skin1004-madagascar-centella-tea-trica-soothing-sun-milk-sonnenlotion/info.html/pid.1129356821",
+      "evidence": "Protector Tea-Trica indicado para todos los tipos, incluso con imperfecciones; protección solar y calma.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        41
+      ],
+      "skin": "A",
+      "needs": "spots,bright,hyd,calm,barrier",
+      "url": "https://www.yesstyle.com/en/skin1004-%E9%A6%AC%E9%81%94%E5%8A%A0%E6%96%AF%E5%8A%A0%E7%A9%8D%E9%9B%AA%E8%8D%89-%E7%BE%8E%E7%99%BD%E5%BE%AE%E7%B2%92%E7%B2%BE%E8%8F%AF%E6%B6%B2/info.html/pid.1107199865",
+      "evidence": "Ampolla Jumbo indicada para todos los tipos; manchas, tono desigual, luminosidad, hidratación, calma y barrera.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        152
+      ],
+      "skin": "A",
+      "needs": "sun,spots",
+      "url": "https://www.yesstyle.com/en/skin1004-madagascar-centella-tone-brightening-tone-up-sunscreen-50ml/info.html/pid.1113888111",
+      "evidence": "Protector con color: protección solar y cuidado de pigmentación declarados; no se confunde tono de maquillaje con tipo de piel.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/skin1004-madagascar-centella-tone-brightening-tone-up-sunscreen-50ml/63676/category/7009/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        150,
+        70
+      ],
+      "skin": "A",
+      "needs": "hyd,calm,pores",
+      "url": "https://www.yesstyle.com/en/skin-1004-madagascar-centella-watergel-sheet-ampoule-mask/info.html/pid.1107199854",
+      "evidence": "Mascarilla Watergel: hidratación, calma y cuidado del sebo; misma fórmula en unidad y presentación de varias unidades.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/skin1004-madagascar-centella-watergel-sheet-ampoule-mask-25ml-5ea/28753/category/1738/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        116
+      ],
+      "skin": "A,D,S",
+      "needs": "hyd,calm,barrier",
+      "url": "https://www.yesstyle.com/en/skin-1004-%E9%A6%AC%E9%81%94%E5%8A%A0%E6%96%AF%E5%8A%A0%E7%A9%8D%E9%9B%AA%E8%8D%89-%E7%9B%8A%E7%94%9F%E8%8F%8C/info.html/pid.1120208639",
+      "evidence": "Tónico Probio-Cica: todos los tipos, incluida piel seca y sensible; hidratación, calma y barrera.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        125
+      ],
+      "skin": "A",
+      "needs": "sun,calm,barrier,hyd,bright",
+      "url": "https://www.yesstyle.com/en/skin-1004-madagascar-centella-probio-cica-glow-sun-ampoule-50ml/info.html/pid.1129962267",
+      "evidence": "Ampolla solar: protección SPF50+ PA++++, calma, barrera, hidratación y acabado luminoso. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/skin1004-madagascar-centella-probio-cica-glow-sun-ampoule-50ml/86510/"
+      ]
+    },
+    {
+      "ids": [
+        40
+      ],
+      "skin": "D,N,C",
+      "needs": "calm,barrier,age,hyd",
+      "url": "https://www.yesstyle.com/en/skin-1004-madagascar-centella-probio-cica-intensive-ampoule-50ml/info.html/pid.1120208638",
+      "evidence": "La ficha recomienda seca, normal y mixta; calma, barrera, elasticidad e hidratación.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        153
+      ],
+      "skin": "",
+      "needs": "sun",
+      "url": "https://www.yesstyle.com/en/skin-1004-madagascar-centella-poremizing-velvet-finish-sunscreen-crema/info.html/pid.1134308336",
+      "evidence": "Protector Poremizing Velvet: protección solar con color y efecto óptico sobre poros; no se etiqueta como tratamiento del sebo.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        111
+      ],
+      "skin": "N,D,S,O",
+      "needs": "clean,hyd,calm,barrier,pores",
+      "url": "https://www.yesstyle.com/en/skin1004-%E9%A6%AC%E9%81%94%E5%8A%A0%E6%96%AF%E5%8A%A0%E7%A9%8D%E9%9B%AA%E8%8D%89-%E6%B4%97%E5%8D%B8%E6%BD%94%E9%9D%A2%E7%B5%84/info.html/pid.1129356822",
+      "evidence": "Dúo de aceite y espuma Centella. Ficha para normal, seca y sensible; FAQ incluye grasa. Limpieza, hidratación, calma y poros.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        77
+      ],
+      "skin": "",
+      "needs": "hyd,pores,age,exfol,spots,bright",
+      "url": "https://www.yesstyle.com/en/skinfood-rice-brightening-daily-mask-30-sheets/info.html/pid.1133649474",
+      "evidence": "Mascarillas diarias de arroz, no versión lavable: hidratación, poros, elasticidad, retirada de células muertas y tono uniforme.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        32
+      ],
+      "skin": "S",
+      "needs": "age,hyd",
+      "url": "https://www.yesstyle.com/en/some-by-mi-s%C3%A9rum-intensivo/info.html/pid.1126717154",
+      "evidence": "Sérum de retinol declarado para piel sensible; elasticidad e hidratación. La ficha indica introducción gradual, no ausencia de irritación.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        54
+      ],
+      "skin": "A",
+      "needs": "sun,calm,hyd",
+      "url": "https://www.yesstyle.com/en/some-by-mi-protetor/info.html/pid.1128160794",
+      "evidence": "Protector químico con acabado hidratante y efecto calmante de cica respaldados.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://www.jolse.com/product/some-by-mi-v10-hyal-airfit-sun-screen-50ml/79158/"
+      ]
+    },
+    {
+      "ids": [
+        28
+      ],
+      "skin": "A",
+      "needs": "bright,spots,calm,hyd,age",
+      "url": "https://www.yesstyle.com/en/some-by-mi-s%C3%A9rum-galactomyces/info.html/pid.1128335646",
+      "evidence": "Sérum Galactomyces: luminosidad, tono uniforme, calma, hidratación y elasticidad; sin tipo explícito.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/some-by-mi-galactomyces-pure-vitamin-c-glow-serum-30ml/19668/"
+      ]
+    },
+    {
+      "ids": [
+        158
+      ],
+      "skin": "A",
+      "needs": "sun,hyd,calm,bright,age",
+      "url": "https://www.yesstyle.com/de/tage-cica-tree-shaking-glow-sun-fixer-50ml/info.html/pid.1137389049",
+      "evidence": "Fijador con SPF50+ PA++++, hidratación, calma, luminosidad y beneficios antiedad descritos por la ficha.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://www.jolse.com/product/tage-cica-tree-shaking-glow-sun-fixer-50ml/102892/"
+      ]
+    },
+    {
+      "ids": [
+        157
+      ],
+      "skin": "A",
+      "needs": "sun,hyd",
+      "url": "https://www.yesstyle.com/de/tage-cica-tree-water-jelly-sun-serum-50ml/info.html/pid.1137389052",
+      "evidence": "El sérum solar Water Jelly declara protección SPF50+ PA++++ e hidratación; no se asumen tipos de piel.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/tage-cica-tree-water-jelly-sun-serum-50ml/102782/"
+      ]
+    },
+    {
+      "ids": [
+        114
+      ],
+      "skin": "",
+      "needs": "exfol,bright",
+      "url": "https://www.yesstyle.com/en/the-ordinary-t%C3%B3nico/info.html/pid.1112381309",
+      "evidence": "Tónico glicólico: exfoliación y luminosidad. La ficha contraindica piel sensible, descamada o comprometida; no se marca como sensible.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        22
+      ],
+      "skin": "A",
+      "needs": "hyd",
+      "url": "https://www.yesstyle.com/en/tiam-hyaluronic-water-plumping-serum-renewed-40ml/info.html/pid.1106412899",
+      "evidence": "Sérum hialurónico con hidratación explícita para piel deshidratada; deshidratación no se convierte automáticamente en tipo seco.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/tiam-hyaluronic-water-plumping-serum-40ml/18292/category/2785/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        58
+      ],
+      "skin": "A,D,S",
+      "needs": "sun,hyd,calm,barrier,spots,pores",
+      "url": "https://www.yesstyle.com/nl/tocobo-bio-watery-sun/info.html/pid.1114237602",
+      "evidence": "Protector Bio Watery, no versión UV OTC; todos los tipos, especialmente seca y sensible. Protección, hidratación, calma, barrera y equilibrio del sebo.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        57
+      ],
+      "skin": "A,O,C,S",
+      "needs": "sun,hyd,pores,calm",
+      "url": "https://www.yesstyle.com/en/tocobo-cotton-soft-sun-stick-19g/info.html/pid.1114237600",
+      "evidence": "Cotton Soft Sun Stick: la ficha recomienda todos los tipos, incluida grasa, mixta y sensible; protección, hidratación, control del sebo y calma.",
+      "status": "verified",
+      "additional_sources": [
+        "https://dev.yesstyle.com/pl/tocobo-%D8%B3%D8%AA%D9%8A%D9%83-%D9%88%D8%A7%D9%82%D9%8A-%D8%A7%D9%84%D8%B4%D9%85%D8%B3/info.html/pid.1114237600"
+      ]
+    },
+    {
+      "ids": [
+        10
+      ],
+      "skin": "A",
+      "needs": "clean,calm,exfol",
+      "url": "https://www.yesstyle.com/en/vt-%D0%BE%D1%87%D0%B8%D1%89%D0%B0%D1%8E%D1%89%D0%B5%D0%B5-%D0%BC%D0%B0%D1%81%D0%BB%D0%BE-az/info.html/pid.1134869266",
+      "evidence": "Aceite AZ Care: desmaquillado, calma y exfoliación con complejo de ácidos; no se asume aptitud para piel sensible.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/vt-az-care-cleansing-oil-200ml/103586/category/1014/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        69
+      ],
+      "skin": "A",
+      "needs": "pores,calm,exfol",
+      "url": "https://www.yesstyle.com/en/vt-az-care-toner-pad-tonerpads-60-pads/info.html/pid.1134869267",
+      "evidence": "Pads AZ Care con control del sebo, calma y exfoliación declarados; sin tipo específico.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://www.jolse.com/product/vt-az-care-toner-pad-60ea/85960/"
+      ]
+    },
+    {
+      "ids": [
+        13
+      ],
+      "skin": "S",
+      "needs": "clean,pores,calm,age",
+      "url": "https://www.yesstyle.com/en/vt-cica-mask-cleanser-120ml/info.html/pid.1135377301",
+      "evidence": "Limpiador y mascarilla de arcilla: impurezas, sebo y puntos negros, calma de piel sensible y apariencia firme.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        160
+      ],
+      "skin": "A",
+      "needs": "sun,hyd,bright,calm",
+      "url": "https://www.yesstyle.com/en/vt-cica-no-sebum-uv-powder-5g/info.html/pid.1121413150",
+      "evidence": "Polvo con protección SPF20 PA++, hidratación, luminosidad y calma; no se presenta como sustituto de un protector SPF50.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/vt-cica-no-sebum-uv-powder-5g/75889/"
+      ]
+    },
+    {
+      "ids": [
+        145
+      ],
+      "skin": "",
+      "needs": "bright,spots,pores,hyd",
+      "url": "https://www.yesstyle.com/en/vt-vitamin-c-reedle-shot-1300-8ml/info.html/pid.1137549938",
+      "evidence": "Reedle Shot Vitamina C 1300: luminosidad, manchas, poros e hidratación. No se marca piel sensible por contener microespículas.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        73
+      ],
+      "skin": "",
+      "needs": "calm,hyd",
+      "url": "https://www.yesstyle.com/en/vt-mild-31-skin-pack-masque-en-tissu-100-sheets/info.html/pid.1133960341",
+      "evidence": "Skin Pack Cica 31: calma e hidratación; no se deduce tipo seco desde la sola referencia a descamación.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        151
+      ],
+      "skin": "",
+      "needs": "hyd,calm,bright",
+      "url": "https://www.yesstyle.com/en/vt-cryo-ice-mask-30-sheets/info.html/pid.1137471753",
+      "evidence": "Cryo Ice Mask: hidratación refrescante, calma y luminosidad; prueba de irritación no equivale a tipo sensible.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        71
+      ],
+      "skin": "",
+      "needs": "age,hyd",
+      "url": "https://www.yesstyle.com/en/vt-collagen-reedle-shot-100-2step-mask-1-5g-25g-x-1-sheet/info.html/pid.1137842967",
+      "evidence": "Mascarilla Collagen Reedle Shot de dos pasos: elasticidad, firmeza e hidratación; sin tipo de piel explícito.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        42
+      ],
+      "skin": "",
+      "needs": "",
+      "url": "https://www.yesstyle.com/en/vt-pdrn-reedle-shot/info.html/pid.1132203163",
+      "evidence": "Ampolla capilar, no tratamiento facial. Variantes 300/700 no se clasifican por tipos de piel del rostro.",
+      "status": "not_applicable"
+    },
+    {
+      "ids": [
+        139
+      ],
+      "skin": "A",
+      "needs": "bright,barrier,hyd,age",
+      "url": "https://www.yesstyle.com/en/vt-%D9%83%D8%A8%D8%B3%D9%88%D9%84-%D9%83%D8%B1%D9%8A%D9%85-%D8%A8%D9%8A-%D8%AF%D9%8A/info.html/pid.1134869264",
+      "evidence": "PDRN Capsule Cream 100: luminosidad, barrera, hidratación y firmeza según ficha.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/%F0%9F%92%9811-vt-pdrn-capsule-cream-100-50ml/109487/category/8674/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        20
+      ],
+      "skin": "A",
+      "needs": "bright,age,barrier",
+      "url": "https://www.yesstyle.com/en/vt-esencia-facial-pdrn-100-30ml/info.html/pid.1128725437",
+      "evidence": "PDRN Essence 100: luminosidad, elasticidad y barrera de hidratación declaradas. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/vt-pdrn-essence-100-30ml/79388/category/8674/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        121
+      ],
+      "skin": "A",
+      "needs": "age,bright",
+      "url": "https://www.yesstyle.com/en/vt-pdrn-essence-stick-balm-essenz-balsamstick-9-5g/info.html/pid.1134397039",
+      "evidence": "PDRN Essence Stick Balm: firmeza y revitalización de piel apagada explícitas; solo beneficios visibles en la ficha consultada.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/vt-pdrn-essence-stick-balm-95g/88024/category/8674/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        23
+      ],
+      "skin": "A",
+      "needs": "calm,age,bright",
+      "url": "https://www.yesstyle.com/en/vt-red-booster-reedle-shot-100-ampulle-50ml/info.html/pid.1132115270",
+      "evidence": "Red Booster 100: calma, firmeza, elasticidad y luminosidad; la ficha advierte suspender ante irritación.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/vt-red-booster-reedle-shot-100-50ml/82461"
+      ]
+    },
+    {
+      "ids": [
+        25
+      ],
+      "skin": "S",
+      "needs": "exfol,pores,calm,hyd,blemish",
+      "url": "https://www.yesstyle.com/en/vt-%D1%81%D1%8B%D0%B2%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D0%B0-%D0%B1%D1%83%D1%81%D1%82%D0%B5%D1%80/info.html/pid.1121413155",
+      "evidence": "Reedle Shot 100: exfoliación, poros, calma e hidratación; ficha incluye sensible y tendencia a imperfecciones, con introducción cuidadosa.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        118
+      ],
+      "skin": "A",
+      "needs": "age,hyd,calm",
+      "url": "https://www.yesstyle.com/en/info.html/pid.1127631957",
+      "evidence": "Contorno Lifting: elasticidad, hidratación y calma; no se inventan efectos sobre bolsas u ojeras.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/vt-reedle-shot-lifting-eye-cream-15ml/74002/category/9362/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        140
+      ],
+      "skin": "A",
+      "needs": "age,pores,hyd,bright",
+      "url": "https://www.yesstyle.com/en/vt-retinal-peptide-capsule-cream-crema-viso-anti-age-50ml/info.html/pid.1137225529",
+      "evidence": "Crema Retinal Peptide: elasticidad, apariencia de líneas, regulación de sebo y poros, hidratación y luminosidad.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/vt-retinal-peptide-capsule-cream-50ml/99313/"
+      ]
+    },
+    {
+      "ids": [
+        141
+      ],
+      "skin": "A",
+      "needs": "bright,spots,hyd",
+      "url": "https://www.yesstyle.com/en/vt-vitamin-c-astaxanthin-capsule-cream-50ml/info.html/pid.1137427621",
+      "evidence": "Crema Vitamina C Astaxantina: tono desigual, luminosidad e hidratación. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://www.jolse.com/product/vt-vitamin-c-astaxanthin-capsule-cream-50ml/99595/"
+      ]
+    },
+    {
+      "ids": [
+        156
+      ],
+      "skin": "",
+      "needs": "",
+      "url": "https://www.yesstyle.com/es/info.html/pid.1129872750",
+      "evidence": "Iluminador de maquillaje; el brillo óptico no equivale a tratamiento facial de luminosidad.",
+      "status": "not_applicable"
+    },
+    {
+      "ids": [
+        60
+      ],
+      "skin": "",
+      "needs": "lips",
+      "url": "https://www.yesstyle.com/en/apieu-honey-milk-lip-oil-5g/info.html/pid.1064442449",
+      "evidence": "Aceite Honey & Milk para hidratación y cuidado de labios; no se asignan tipos de piel facial.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        74
+      ],
+      "skin": "",
+      "needs": "",
+      "url": "https://www.yesstyle.com/en/growus-sea-salt-therapy-scalp-scaler-120g/info.html/pid.1128790263",
+      "evidence": "Exfoliante del cuero cabelludo, no de la piel del rostro; la presentación no cambia su carácter capilar.",
+      "status": "not_applicable"
+    },
+    {
+      "ids": [
+        132
+      ],
+      "skin": "",
+      "needs": "",
+      "url": "https://www.yesstyle.com/en/nineless-root-biome-caffeine-scalp-ampoule-20ml/info.html/pid.1137362897",
+      "evidence": "Root-Biome Caffeine Scalp Ampoule es un tratamiento del cuero cabelludo, no facial.",
+      "status": "not_applicable"
+    },
+    {
+      "ids": [
+        64
+      ],
+      "skin": "",
+      "needs": "lips",
+      "url": "https://www.yesstyle.com/en/tirtir-waterism-glow-tint-mini-30-colors-29-eveny/info.html/pid.1132432569",
+      "evidence": "Tinte Waterism Mini: hidratación de labios explícita; los colores de la ficha incluyen Mauve Rose, Sand Mond y Grapen.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        63
+      ],
+      "skin": "",
+      "needs": "lips",
+      "url": "https://www.yesstyle.com/en/info.html/pid.1131156361",
+      "evidence": "Aceite labial Juicy Berry: retención de hidratación y cuidado de labios, no tipos de piel facial.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        61
+      ],
+      "skin": "",
+      "needs": "",
+      "url": "https://www.yesstyle.com/en/unleashia-glitterpedia/info.html/pid.1113711174",
+      "evidence": "Paleta de sombras de ojos, no producto de cuidado facial; no corresponde asignar necesidades cutáneas.",
+      "status": "not_applicable"
+    },
+    {
+      "ids": [
+        98
+      ],
+      "skin": "",
+      "needs": "",
+      "url": "https://www.yesstyle.com/en/unleashia-shaper-pomade-eyebrow-fixer-8-5g/info.html/pid.1115860720",
+      "evidence": "Fijador de cejas de maquillaje, no cuidado facial; sin filtros de necesidades o tipos de piel.",
+      "status": "not_applicable"
+    },
+    {
+      "ids": [
+        47
+      ],
+      "skin": "A",
+      "needs": "age,barrier",
+      "url": "https://jolse.com/product/some-by-mi-retinol-bakuchiol-dual-cream-50ml/94143/category/2785/display/1/",
+      "evidence": "Jolse declara todos los tipos: cuidado antiedad y apoyo de barrera, sin prometer ausencia de irritación por retinol.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        93
+      ],
+      "skin": "A",
+      "needs": "hyd,barrier",
+      "url": "https://www.yesstyle.com/en/frudia-blueberry-hydrating-intensive-cream-mini-10g/info.html/pid.1090168545",
+      "evidence": "Solo la variante Blueberry Hydrating Intensive Cream Mini: hidratación y barrera; no extrapola otras cremas Frudia.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/en/product/md-frudia-blueberry-hydrating-intensive-cream-55g-exp270512/107182/category/3836/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        38
+      ],
+      "skin": "A",
+      "needs": "hyd,calm,bright,age",
+      "url": "https://www.yesstyle.com/en/celimax-the-real-noni-energy-ampule-30ml/info.html/pid.1087597597",
+      "evidence": "La ficha de The Real Noni Energy Ampule 30 ml declara hidratación, calma, luminosidad y líneas finas; no se utiliza la mascarilla Noni.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/celimax-the-real-noni-energy-ampoule-30ml/75705/category/8674/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        15
+      ],
+      "skin": "A",
+      "needs": "hyd,age,pores",
+      "url": "https://jolse.com/product/its-skin-snail-collagen-active-toner-120ml/87685/",
+      "evidence": "Jolse declara todos los tipos: hidratación, elasticidad y apariencia de poros en el tónico Snail Collagen.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        62
+      ],
+      "skin": "",
+      "needs": "lips",
+      "url": "https://www.yesstyle.com/en/%E6%9F%94%E9%AD%85%E5%BE%97-dewyful-water-tint/info.html/pid.1109576108",
+      "evidence": "Tinte Dewyful, incluido tono 02 Salty Peach: cuidado y acabado hidratado de labios; sin tipos de piel facial.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        65
+      ],
+      "skin": "A",
+      "needs": "hyd,calm",
+      "url": "https://www.yesstyle.com/en/tcuc.ILS/coc.IL/info.html/pid.1137894471",
+      "evidence": "Cushion Cicamanu con hidratación y calma explícitas. Ficha de pack de dos, misma fórmula; no se equipara cobertura de rojeces con tratamiento.. Tipos contrastados también con la ficha adicional de Jolse.",
+      "status": "verified",
+      "additional_sources": [
+        "https://jolse.com/product/parnell-cicamanu-serum-cushion-15g/75002/category/7009/display/1/"
+      ]
+    },
+    {
+      "ids": [
+        66
+      ],
+      "skin": "",
+      "needs": "lips",
+      "url": "https://www.yesstyle.com/en/2an-glaze-bouncing-tint-12-colors-01-nudy-coco/info.html/pid.1133945230",
+      "evidence": "Tinte labial con efecto de volumen declarado; se clasifica solo en cuidado de labios, no en necesidades faciales.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        84
+      ],
+      "skin": "A",
+      "needs": "hyd,pores,age,exfol,spots,bright",
+      "url": "https://www.jolse.com/product/skinfood-rice-brightening-pad-60ea/83089/",
+      "evidence": "Pads de arroz 60 unidades: Jolse indica todos los tipos, hidratación, poros, elasticidad, exfoliación y tono uniforme.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        87
+      ],
+      "skin": "A",
+      "needs": "spots,bright",
+      "url": "https://m.jolse.com/product/tiam-vita-b3-source-40ml/18290/category/5136/display/1/category/milk-touch/4716/",
+      "evidence": "Vita B3 Source: Jolse declara todos los tipos, manchas y luminosidad. No se infiere hidratación por ingredientes aislados.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        17
+      ],
+      "skin": "A,D",
+      "needs": "hyd,barrier,age",
+      "url": "https://jolse.com/product/real-barrier-extreme-essence-toner-200ml/66222/",
+      "evidence": "Tónico original, no Light: todos los tipos, con indicación para piel seca; hidratación, barrera y firmeza.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        76
+      ],
+      "skin": "A",
+      "needs": "calm",
+      "url": "https://jolse.com/product/vt-cica-daily-soothing-mask-350g-30ea/57955/category/1/display/46/",
+      "evidence": "Mascarillas Cica Daily de 30 unidades: todos los tipos y cuidado calmante explícitos; no se añaden beneficios no visibles.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        29
+      ],
+      "skin": "S",
+      "needs": "pores,age,bright,spots,blemish",
+      "url": "https://www.yesstyle.com/en/numbuzin-no-3-blue-bio-retinol-pore-refining-serum-siero-viso-astringente/info.html/pid.1135064255",
+      "evidence": "Sérum 30 ml, no formato vial: poros, sebo, manchas y tono; la ficha menciona uso con irritación mínima en sensible.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        161
+      ],
+      "skin": "A",
+      "needs": "sun,bright,hyd,age",
+      "url": "https://jolse.com/product/unleashia-niacinamide-banana-sun-serum-40ml/93745/category/9362/display/1/",
+      "evidence": "Jolse declara todos los tipos y protección solar, luminosidad, hidratación y firmeza.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        119
+      ],
+      "skin": "A",
+      "needs": "age,hyd,eyesdark,bright",
+      "url": "https://jolse.com/product/vt-pdrn-reedle-shot-eye-lifter-15ml/96459/category/8867/display/1/",
+      "evidence": "Contorno PDRN: todos los tipos, elasticidad, hidratación y luminosidad del área bajo los ojos; sin afirmar tratamiento de bolsas.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        163
+      ],
+      "skin": "",
+      "needs": "calm,barrier,hyd,bright",
+      "url": "https://www.yesstyle.com/en/skin1004-madagascar-centella-pdrn-1-5-cream-30ml/info.html/pid.1137784736",
+      "evidence": "PDRN 1.5 Cream: calma, barrera, hidratación y luminosidad. Una prueba de irritación no establece tipo sensible.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        86
+      ],
+      "skin": "A",
+      "needs": "age,hyd,bright",
+      "url": "https://jolse.com/product/sungboon-editor-deep-collagen-power-boosting-mask-renewal-37g4ea/66711/category/8134/display/1/",
+      "evidence": "Jolse indica todos los tipos, elasticidad, hidratación y luminosidad; puede enviar envase anterior o renovado, se conservan solo beneficios comunes.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        79
+      ],
+      "skin": "A",
+      "needs": "blemish",
+      "url": "https://www.jolse.com/product/ariul-true-ac-point-spot-cover-patch-30-patches/80492/",
+      "evidence": "Parche localizado para imperfecciones; Jolse indica todos los tipos. No se reproducen promesas de curar heridas.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        169
+      ],
+      "skin": "A",
+      "needs": "hyd,age,bright,calm",
+      "url": "https://www.yesstyle.com/en/info.html/pid.1137372821",
+      "evidence": "NIDA Youthful Formula: todos los tipos, hidratación, efecto de relleno, luminosidad y calma explícitos.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        144
+      ],
+      "skin": "",
+      "needs": "age,calm,hyd",
+      "url": "https://www.yesstyle.com/en/vt-retinal-reedle-shot-1300-8ml/info.html/pid.1137549937",
+      "evidence": "Retinal Reedle Shot 1300: foto del catálogo confirma envase; ficha declara firmeza, líneas, calma e hidratación, sin tipos específicos.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        148
+      ],
+      "skin": "",
+      "needs": "hyd,bright,age,exfol",
+      "url": "https://www.yesstyle.com/en/info.html/pid.1137842978",
+      "evidence": "PDRN Glow Lock Mask: hidratación nocturna, luminosidad, firmeza, elasticidad y retirada superficial de células muertas.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        78
+      ],
+      "skin": "",
+      "needs": "lips",
+      "url": "https://www.yesstyle.com/es/info.html/pid.1132203151",
+      "evidence": "La foto del catálogo identifica Lip Plumper Expert, nivel 90; ficha confirma volumen, exfoliación e hidratación labial. No tipos faciales.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        56
+      ],
+      "skin": "A",
+      "needs": "sun,hyd",
+      "url": "https://www.jolse.com/product/round-lab-birch-juice-moisturizing-sunscreen-spf-50-pa-50ml/40013/category/1/display/28/",
+      "evidence": "Birch Juice original, no Tone-Up/UVLock: Jolse indica todos los tipos, protección solar e hidratación.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        112
+      ],
+      "skin": "D,N,C",
+      "needs": "hyd,calm,barrier,sun,age",
+      "url": "https://www.yesstyle.com/en/skin-1004-madagascar-centella-probio-cica-intensive-ampoule-50ml/info.html/pid.1120208638",
+      "additional_sources": [
+        "https://www.yesstyle.com/en/skin-1004-madagascar-centella-hyalu-cica-water-fit-sun-serum-50ml/info.html/pid.1113888108",
+        "https://www.jolse.com/product/skin1004-madagascar-centella-hyalu-cica-water-fit-sun-serum-50ml-spf50/63673/category/1/display/22/"
+      ],
+      "evidence": "Foto del set: Probio-Cica Intensive Ampoule y Water-Fit Sun Serum. Tipos comunes según ambas fichas: seca, normal y mixta; beneficios de los componentes, no una fórmula única.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        53
+      ],
+      "skin": "A",
+      "needs": "sun,bright,age",
+      "url": "https://jolse.com/product/menthology-super-cool-sun-block-spf50-pa-50ml/78031/",
+      "evidence": "Jolse identifica el mismo Super Cool Sun Block de la foto; todos los tipos, protección, luminosidad y arrugas. No se infiere piel sensible por efecto frío.",
+      "status": "verified"
+    },
+    {
+      "ids": [
+        48
+      ],
+      "skin": "",
+      "needs": "",
+      "url": null,
+      "evidence": "El nombre dice Panthenol 10% Post-Acne Cream, pero catalogo-047.png muestra Mighty Bamboo. No se asume que sean el mismo producto.",
+      "search_queries": [
+        "PURITO \"Panthenol 10%\" \"Post\" site:yesstyle.com"
+      ],
+      "status": "needs_identity"
+    },
+    {
+      "ids": [
+        67
+      ],
+      "skin": "",
+      "needs": "",
+      "url": null,
+      "evidence": "No se encontró una ficha coincidente de Hero Mighty Patch Surface en los tres comercios permitidos; no se transfieren etiquetas de otros parches.",
+      "search_queries": [
+        "Hero \"Mighty Patch Surface\" YesStyle Jolse OliveYoung"
+      ],
+      "status": "not_found"
+    },
+    {
+      "ids": [
+        82
+      ],
+      "skin": "",
+      "needs": "",
+      "url": null,
+      "evidence": "Sin ficha coincidente de La Bonita Golden Cocoon Foam Cleanser en las fuentes permitidas. NatureONE Cocoon Cleanser es otra marca.",
+      "search_queries": [
+        "La Bonita \"Golden Cocoon Foam Cleanser\" site:jolse.com",
+        "La Bonita Golden Cocoon Foam Cleanser site:yesstyle.com"
+      ],
+      "status": "not_found"
+    },
+    {
+      "ids": [
+        113
+      ],
+      "skin": "",
+      "needs": "",
+      "url": null,
+      "evidence": "Sin ficha coincidente de Petite Maison Tónico Visage en las fuentes permitidas. No se utiliza el tónico Petitfee de otra marca.",
+      "search_queries": [
+        "Petite Maison Toner Visage yesstyle jolse"
+      ],
+      "status": "not_found"
+    },
+    {
+      "ids": [
+        130
+      ],
+      "skin": "",
+      "needs": "",
+      "url": null,
+      "evidence": "La foto muestra PDRN CICA EXOSOME 31 Radiance & Moisture. Las fichas encontradas son R5 Firming Ampoule, no una coincidencia verificable.",
+      "search_queries": [
+        "VT PDRN CICA EXOSOME 31 site:yesstyle.com",
+        "VT \"PDRN\" \"31\" \"exosome\" site:jolse.com"
+      ],
+      "status": "needs_identity"
+    },
+    {
+      "ids": [
+        155
+      ],
+      "skin": "",
+      "needs": "",
+      "url": null,
+      "evidence": "La descripción dice protector solar, pero la foto muestra Air Cloud compacto, no PDRN Air Cloud Sunscreen. Requiere confirmar envase y producto.",
+      "search_queries": [
+        "VT Air Cloud Pact cushion site:yesstyle.com",
+        "VT \"Air Cloud\" \"Pact\" YesStyle Jolse OliveYoung"
+      ],
+      "status": "needs_identity"
+    }
+  ]
+}

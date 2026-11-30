@@ -63,6 +63,14 @@ bloomskin/
 
 ## Desarrollo local
 
+### Clasificación del catálogo
+
+La revisión del 30-11-2026 cubre 171 productos. Las etiquetas de necesidades y tipos de piel, las fuentes de YesStyle/Jolse y las excepciones están documentadas en [database/research/README.md](database/research/README.md). No se deducen etiquetas desde ingredientes, marcas o descripciones locales.
+
+La herramienta `backend/src/scripts/classify-catalog-attributes.js` solo modifica las dos columnas de atributos, conserva etiquetas manuales y respalda sus valores originales antes de aplicar la transacción. Desde `backend/`, `node src/scripts/classify-catalog-attributes.js --check` valida sin escribir; `--apply` requiere que todos los productos estén revisados y mantengan su identidad. Los costos, precios y stock no cambian.
+
+Pruebas: `node --test backend/src/scripts/classify-catalog-attributes.test.js`. El smoke de catálogo real `frontend/tests/catalogClassification.browser.cjs` es de solo lectura y comprueba los filtros combinados en Chromium y WebKit móvil; usa `CATALOG_QA_URL` y, cuando corresponda, `PLAYWRIGHT_MODULE_PATH`.
+
 ### Navidad 2026
 
 El interruptor se encuentra en **Admin > Mi tienda > Navidad Bloomskin**. El modo solo modifica la presentación pública y agrega una selección por presupuesto con productos disponibles; no crea descuentos ni promete fechas de entrega. El aviso navideño de despacho es opcional y editable.
