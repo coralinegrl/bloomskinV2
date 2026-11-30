@@ -136,6 +136,8 @@ import { useCartStore } from '../stores/cart.js'
 import { useCustomerAuthStore } from '../stores/customerAuth.js'
 import { useUiStore } from '../stores/ui.js'
 import {useStoreConfig} from '../stores/storeConfig.js'
+import {useProductSearchStore} from '../stores/productSearch.js'
+const productSearch=useProductSearchStore()
 const storeConfig=useStoreConfig()
 
 const route = useRoute()
@@ -215,7 +217,7 @@ const filteredProducts = computed(() => {
   if (searchQuery.value.trim()) {
     const query = normalizeSearch(searchQuery.value)
     list = list.filter(product =>
-      query.split(/\s+/).every(term => normalizeSearch([product.nombre, product.marca, product.categoria, product.descripcion].join(' ')).includes(term))
+      query.split(/\s+/).every(term => normalizeSearch([product.nombre, product.marca, product.categoria, product.descripcion, ...(product.tipos_piel || []), ...(product.necesidades || [])].join(' ')).includes(term))
     )
   }
   if (brandFilter.value !== 'all') list = list.filter(product => product.marca === brandFilter.value)
@@ -247,6 +249,7 @@ async function loadCatalog() {
     await customerAuth.refreshProfile()
     const { data } = await productosApi.listar()
     productos.value = data.map(product => ({ ...product, categoria: normalizeCategory(product.categoria) }))
+    productSearch.setProducts(productos.value)
     applyRouteFilters()
   } catch (error) {
     catalogError.value = true
@@ -262,6 +265,7 @@ async function refreshCatalogProducts() {
   try {
     const { data } = await productosApi.listar()
     productos.value = data.map(product => ({ ...product, categoria: normalizeCategory(product.categoria) }))
+    productSearch.setProducts(productos.value)
   } catch (error) {
     console.error('No pudimos refrescar el catálogo.', error)
   }

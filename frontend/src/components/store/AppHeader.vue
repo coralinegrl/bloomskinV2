@@ -57,22 +57,9 @@
       </RouterLink>
 
       <div id="store-header-actions" class="header-right" :class="{ open: mobileMenuOpen }">
-        <form class="search-bar" role="search" @submit.prevent="emitSearchSubmit">
-          <button class="search-submit" type="submit" aria-label="Buscar" title="Buscar">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.35-4.35" />
-            </svg>
-          </button>
-          <input
-            :value="searchTerm"
-            type="search"
-            aria-label="Buscar productos"
-            :placeholder="searchPlaceholder"
-            @input="$emit('update:searchTerm', $event.target.value)"
-            @keydown.enter.prevent="emitSearchSubmit"
-          />
-        </form>
+        <ProductSearch :model-value="searchTerm" :placeholder="searchPlaceholder"
+          @update:model-value="$emit('update:searchTerm', $event)" @submit="emitSearchSubmit"
+          @select="openSuggestedProduct" @focus="closeMobileMenu" />
 
         <button class="account-btn" type="button" :aria-label="isAuthenticated ? accountLabel : 'Ingresar o crear cuenta'" :title="isAuthenticated ? accountLabel : 'Ingresar o crear cuenta'" @click="$emit('account-click'); closeMobileMenu()">
           <span class="account-copy">
@@ -103,6 +90,7 @@
         <RouterLink v-if="showAdminLink" to="/admin/login" class="admin-link" title="Admin" @click="closeMobileMenu">Panel</RouterLink>
       </div>
     </div>
+    <ProductQuickViewModal :product="suggestedProduct" @close="suggestedProduct = null" />
   </header>
 </template>
 
@@ -111,6 +99,8 @@ import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { Menu, X, Gift, TreePine, Star } from 'lucide-vue-next'
 import {useStoreConfig} from '../../stores/storeConfig.js'
+import ProductSearch from './ProductSearch.vue'
+import ProductQuickViewModal from './ProductQuickViewModal.vue'
 const storeConfig=useStoreConfig()
 
 const props = defineProps({
@@ -134,6 +124,7 @@ const emit = defineEmits([
 ])
 
 const mobileMenuOpen = ref(false)
+const suggestedProduct = ref(null)
 const menuButton = ref(null)
 const route = useRoute()
 
@@ -154,6 +145,11 @@ function dismissMobileMenu(event) {
 function emitSearchSubmit() {
   emit('search-submit')
   closeMobileMenu()
+}
+
+function openSuggestedProduct(product) {
+  closeMobileMenu()
+  suggestedProduct.value = product
 }
 </script>
 
@@ -287,47 +283,11 @@ function emitSearchSubmit() {
   padding: 0 10px;
 }
 
-.search-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.product-search {
   width: 170px;
   min-width: 170px;
   max-width: 170px;
-  padding: 9px 14px;
-  border-radius: 999px;
-  border: 1px solid #e9d6dc;
-  background: linear-gradient(180deg, #fffafc, #fdf1f5);
-  color: var(--text-muted);
   flex: 0 0 170px;
-}
-
-.search-submit {
-  background: none;
-  border: none;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: inherit;
-}
-
-.search-bar input {
-  width: 100%;
-  border: none;
-  outline: none;
-  background: transparent;
-  color: var(--dark);
-  font-size: 12px;
-}
-
-.search-bar input::placeholder {
-  color: var(--text-muted);
-}
-
-.search-bar:focus-within {
-  outline: 2px solid var(--rose-dark);
-  outline-offset: 2px;
 }
 
 .account-btn {
@@ -470,7 +430,7 @@ function emitSearchSubmit() {
   }
 
   .header-right { display: flex; }
-  .header-right > :not(.search-bar) { display: none; }
+  .header-right > :not(.product-search) { display: none; }
   .header-right.open > .account-btn { display: block; }
 
   .header-nav.open,
@@ -493,7 +453,7 @@ function emitSearchSubmit() {
     justify-content: flex-start;
   }
 
-  .search-bar {
+  .product-search {
     order: -1;
     width: 100%;
     min-width: 0;
@@ -502,8 +462,6 @@ function emitSearchSubmit() {
     min-height: 44px;
   }
 
-  .search-bar input { font-size: 16px; min-width: 0; }
-  .search-submit { min-width: 28px; min-height: 28px; }
   .icon-btn { min-width: 44px; min-height: 44px; }
   .header-nav { display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .header-nav.open { display: grid; }
@@ -561,7 +519,7 @@ function emitSearchSubmit() {
   .app-header--christmas .header-inner{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;gap:0 32px;padding:14px 32px 0;min-height:0}
   .app-header--christmas .desktop-logo{grid-column:1;grid-row:1;order:1;justify-self:start}
   .app-header--christmas .header-right{grid-column:2;grid-row:1;order:2;min-width:0;gap:14px;min-height:54px;flex-wrap:nowrap}
-  .app-header--christmas .search-bar{flex:1 1 auto;width:auto;min-width:180px;max-width:460px;margin-right:auto;min-height:44px}
+  .app-header--christmas .product-search{flex:1 1 auto;width:auto;min-width:180px;max-width:460px;margin-right:auto;min-height:44px}
   .app-header--christmas .header-nav{grid-column:1/-1;grid-row:2;order:3;display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:32px;margin-top:14px;padding:4px 0;min-height:56px;border-top:1px solid #eed9e1}
   .app-header--christmas .nav-link{flex-shrink:0;white-space:nowrap;min-height:46px;padding:8px 6px;font-size:14px;line-height:1.4}
   .app-header--christmas .christmas-nav-link{gap:8px}
@@ -570,7 +528,7 @@ function emitSearchSubmit() {
   .app-header--christmas .header-inner{padding:12px 24px 0;gap:0 24px}
   .app-header--christmas .header-nav{gap:20px}
   .app-header--christmas .header-right{gap:8px}
-  .app-header--christmas .search-bar{min-width:160px;padding:10px 12px}
+  .app-header--christmas .product-search{min-width:160px}
 }
 @media(max-width:720px){
   .app-header--christmas .header-nav.open{gap:8px 12px;margin-top:16px;padding-top:12px;border-top:1px solid #eed9e1}

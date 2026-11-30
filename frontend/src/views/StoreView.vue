@@ -293,6 +293,8 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import {useStoreConfig} from '../stores/storeConfig.js'
+import {useProductSearchStore} from '../stores/productSearch.js'
+const productSearch=useProductSearchStore()
 const storeConfig=useStoreConfig()
 import { defaultHomeSections, defaultWhatsappClub } from '../constants/storeContent.js'
 import RecentlyViewed from '../components/store/RecentlyViewed.vue'
@@ -493,6 +495,7 @@ async function loadStoreData() {
       ...product,
       categoria: normalizeCategory(product.categoria),
     }))
+    productSearch.setProducts(productos.value)
     siteSettings.value = settingsData || siteSettings.value
     productsLoading.value = false
     if (sectionVisibility.value.reviews) await loadHomeReviews()
@@ -522,6 +525,7 @@ async function handleVisibilityRefresh() {
       ...product,
       categoria: normalizeCategory(product.categoria),
     }))
+    productSearch.setProducts(productos.value)
     await loadHomeReviews()
   } catch (error) {
     console.error('No se pudo refrescar la portada', error)
