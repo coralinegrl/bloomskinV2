@@ -67,6 +67,7 @@ const products=[10000,22000,40000,12000].map((price,index)=>({id:9901+index,nomb
       assert.equal(settings.operations.christmas_enabled,false);assert.deepEqual(settings.home.hero,baselineHero)
       await page.goto(base,{waitUntil:'networkidle'});await page.locator('.hero-title').waitFor()
       assert.equal(await page.locator('.christmas-hero').count(),0);assert.equal(await page.locator('.christmas-gifts').count(),0);assert.equal(await page.locator('html').getAttribute('data-season'),null)
+      assert.equal(await page.locator('[data-christmas-decoration]').count(),0,'All seasonal icons must disappear with the switch')
       assert.match(await page.locator('.hero-title').innerText(),new RegExp(baselineHero.title))
       settings.operations.christmas_enabled=true
       await page.reload({waitUntil:'networkidle'});await page.locator('.christmas-hero').waitFor()
@@ -74,6 +75,7 @@ const products=[10000,22000,40000,12000].map((price,index)=>({id:9901+index,nomb
       await page.waitForTimeout(1100);assert.equal(await page.locator('.christmas-hero').count(),1)
       serverNow=end;await page.evaluate(now=>{window.__qaNow=now},serverNow)
       await page.locator('.hero-title').waitFor();assert.equal(await page.locator('.christmas-hero').count(),0);assert.equal(await page.locator('html').getAttribute('data-season'),null)
+      assert.equal(await page.locator('[data-christmas-decoration]').count(),0,'All ornaments must disappear at the cutoff')
       await page.reload({waitUntil:'networkidle'});await page.locator('.hero-title').waitFor()
       assert.equal(await page.locator('.christmas-hero').count(),0,'Server clock must prevent reactivation on an incorrectly dated device')
       assert.deepEqual(errors,[]);assert.deepEqual(writes,['/api/settings/site']);await fits(page)

@@ -5,7 +5,7 @@
         <div class="drawer-header">
           <div>
             <div class="drawer-eyebrow">{{ currentStepLabel }}</div>
-            <div class="drawer-title">{{ currentTitle }}</div>
+            <div class="drawer-title" :class="{'drawer-title--christmas':storeConfig.christmasActive}"><Gift v-if="storeConfig.christmasActive" :size="21" :stroke-width="1.7" class="drawer-season-icon" data-christmas-decoration aria-hidden="true"/>{{ currentTitle }}</div>
           </div>
           <button class="drawer-close" type="button" aria-label="Cerrar carrito" @click="closeDrawer"><X :size="20" aria-hidden="true" /></button>
         </div>
@@ -381,7 +381,7 @@
 
 <script setup>
 import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
-import { X } from 'lucide-vue-next'
+import { X, Gift } from 'lucide-vue-next'
 import { checkoutSessionApi } from '../../api/index.js'
 import { useRouter } from 'vue-router'
 import { descuentosApi, pedidosApi, productosApi, settingsApi } from '../../api/index.js'
@@ -1068,6 +1068,7 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+.drawer-title.drawer-title--christmas{display:flex;align-items:center;gap:10px}.drawer-season-icon{color:#315b47;flex-shrink:0}
 .shipping-estimator { margin-bottom: 18px; }
 .shipping-estimator summary { cursor: pointer; min-height: 44px; font-weight: 600; }
 .shipping-estimator .form-grid { margin: 16px 0; }

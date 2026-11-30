@@ -1,6 +1,6 @@
 <template>
   <section id="regalitos-navidad" class="christmas-gifts" aria-labelledby="christmas-gifts-title">
-    <div class="christmas-gifts-heading"><div><p class="gift-eyebrow"><Gift :size="16" aria-hidden="true"/> Detallitos que se disfrutan</p><h2 id="christmas-gifts-title">Regalitos Bloomskin</h2></div><RouterLink :to="catalogLink" class="gift-catalog-link">Ver catálogo <ArrowUpRight :size="18" aria-hidden="true"/></RouterLink></div>
+    <div class="christmas-gifts-heading"><div><p class="gift-eyebrow"><TreePine :size="17" aria-hidden="true"/> Detallitos que se disfrutan <CandyCane :size="16" data-christmas-decoration aria-hidden="true"/></p><h2 id="christmas-gifts-title">Regalitos Bloomskin</h2></div><ChristmasAccent compact class="gift-heading-ornaments"/><RouterLink :to="catalogLink" class="gift-catalog-link">Ver catálogo <ArrowUpRight :size="18" aria-hidden="true"/></RouterLink></div>
     <div class="gift-budgets" role="radiogroup" aria-label="Presupuesto para regalos"><button v-for="(option,index) in budgets" :key="option.value" type="button" role="radio" :aria-checked="budget===option.value" :tabindex="budget===option.value?0:-1" :class="{active:budget===option.value}" @click="budget=option.value" @keydown="changeBudget($event,index)">{{ option.label }}</button></div>
     <div v-if="gifts.length" class="gift-products"><ProductCard v-for="product in gifts" :key="product.id" :producto="product" quick-view @quick-view="$emit('quick-view',$event)"/></div>
     <p v-else class="gift-empty" role="status">{{ loading ? 'Buscando regalitos…' : 'Por ahora no hay productos disponibles en este presupuesto.' }} <RouterLink v-if="!loading" to="/catalogo?stock=in">Ver productos disponibles</RouterLink></p>
@@ -9,7 +9,8 @@
 <script setup>
 import {computed,ref} from 'vue'
 import {RouterLink} from 'vue-router'
-import {Gift,ArrowUpRight} from 'lucide-vue-next'
+import {TreePine,CandyCane,ArrowUpRight} from 'lucide-vue-next'
+import ChristmasAccent from './ChristmasAccent.vue'
 import ProductCard from './ProductCard.vue'
 import {catalogProductPrice,matchesPriceFilter} from '../../utils/catalogFilters.mjs'
 const props=defineProps({products:{type:Array,default:()=>[]},loading:{type:Boolean,default:false}})
@@ -28,6 +29,7 @@ const gifts=computed(()=>props.products.filter(p=>Number(p.stock)>0 && matchesPr
 <style scoped>
 .christmas-gifts{max-width:1264px;margin:0 auto;padding:36px 24px 44px;scroll-margin-top:110px}
 .christmas-gifts-heading{display:flex;gap:18px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.gift-heading-ornaments{align-self:center;margin-left:auto;margin-right:28px}
 .gift-eyebrow{display:flex;align-items:center;gap:8px;color:#315a46;font-size:13px;font-weight:500;margin:0 0 8px}
 h2{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:400;line-height:1.15;color:var(--dark);margin:0;letter-spacing:0}
 .gift-catalog-link{display:flex;align-items:center;gap:6px;font-size:13px;min-height:44px;white-space:nowrap;color:#8c304c}
@@ -38,4 +40,5 @@ h2{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:400;line-he
 .gift-empty{font-size:14px;color:var(--dark-mid);padding:24px 0;line-height:1.8}.gift-empty a{text-decoration:underline}
 @media(max-width:960px){.gift-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
 @media(max-width:600px){.christmas-gifts{padding:26px 16px 32px}.christmas-gifts-heading{gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}h2{font-size:30px}.gift-eyebrow{font-size:12px}.gift-catalog-link{font-size:12px;min-height:36px}.gift-budgets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:20px}.gift-budgets button{min-height:44px;padding:8px;font-size:12px}.gift-products{gap:12px}}
+@media(max-width:720px){.gift-heading-ornaments{display:none}}
 </style>

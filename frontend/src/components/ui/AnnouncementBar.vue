@@ -3,6 +3,7 @@
     <div class="announcement-track">
       <div v-for="loop in 2" :key="loop" class="announcement-row" aria-hidden="true">
         <span v-for="(item, index) in items" :key="`${loop}-${index}`" class="announcement-item">
+          <component v-if="config.christmasActive" :is="festiveIcons[index%festiveIcons.length]" :size="15" :stroke-width="1.8" class="announcement-season-icon" data-christmas-decoration/>
           {{ item }}
         </span>
       </div>
@@ -12,8 +13,10 @@
 
 <script setup>
 import {computed} from 'vue'
+import {TreePine,CandyCane,Bell,Star} from 'lucide-vue-next'
 import {useStoreConfig} from '../../stores/storeConfig.js'
 const config=useStoreConfig()
+const festiveIcons=[TreePine,CandyCane,Bell,Star]
 const items = computed(()=>[
   ...(config.christmasActive ? ['Navidad en Bloomskin','Regalitos de K-Beauty para compartir'] : []),
   config.operations.free_shipping_enabled && config.operations.delivery_enabled ? `Envío gratis desde $${Number(config.operations.free_shipping_threshold).toLocaleString('es-CL')}` : '',
@@ -26,6 +29,7 @@ const items = computed(()=>[
 </script>
 
 <style scoped>
+.announcement-season-icon{flex-shrink:0}
 .announcement-bar {
   background: linear-gradient(90deg, #bf547a, #cf6d8f, #bf547a);
   color: #fff;

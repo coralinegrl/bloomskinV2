@@ -10,4 +10,3 @@ html[data-season='christmas'] .product-card .badge-hot{background:#315b47;color:
 html[data-season='christmas'] .product-card .add-to-cart{background:#fff4f6;border-color:#deb1c1;color:#932c49}
 html[data-season='christmas'] .product-card .add-to-cart:hover:not(:disabled){background:#a73756;color:white}
 html[data-season='christmas'] .section-tag{color:#315b47}
-@media(min-width:1181px){html[data-season='christmas'] .header-nav{display:grid;grid-template-columns:repeat(3,max-content);gap:0 18px;justify-content:start}}

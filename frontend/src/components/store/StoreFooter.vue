@@ -1,6 +1,7 @@
 <template>
   <footer class="store-footer">
     <div class="footer-shell">
+      <div v-if="storeConfig.christmasActive" class="footer-christmas"><ChristmasAccent/><p>Que esta Navidad tenga un poquito de glow.</p></div>
       <div class="footer-main">
         <div class="footer-brand-block">
           <div class="footer-brand-lockup">
@@ -64,6 +65,9 @@
 import { onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { settingsApi } from '../../api/index.js'
+import {useStoreConfig} from '../../stores/storeConfig.js'
+import ChristmasAccent from './ChristmasAccent.vue'
+const storeConfig=useStoreConfig()
 
 const footer = ref({
   brand_sub: 'K-Beauty - Chile',
@@ -88,6 +92,7 @@ onMounted(async () => {
 </script>
 
 <style scoped>
+.footer-christmas{max-width:1280px;margin:0 auto 26px;padding:12px 0 24px;border-bottom:1px solid #e6cbd5;text-align:center}.footer-christmas p{font-family:'Cormorant Garamond',serif;color:#315b47;font-size:26px;line-height:1.3;margin:0}.footer-christmas .christmas-accent{margin-bottom:10px}@media(max-width:600px){.footer-christmas p{font-size:23px}.footer-christmas{padding-top:6px}}
 .store-footer {
   margin-top: 40px;
   background:

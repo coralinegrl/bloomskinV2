@@ -1,5 +1,5 @@
 <template>
-  <header class="app-header">
+  <header class="app-header" :class="{'app-header--christmas':storeConfig.christmasActive}">
     <div class="header-inner">
       <div class="mobile-bar">
         <button ref="menuButton" class="mobile-menu-btn" type="button" :aria-expanded="mobileMenuOpen" aria-controls="store-navigation store-header-actions" :aria-label="mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'" :title="mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'" @click="mobileMenuOpen = !mobileMenuOpen">
@@ -12,7 +12,8 @@
             <img src="/brand/bloomskin-logo.png" alt="Bloomskin" class="logo-image" />
             <span class="logo-wording">
               <span class="logo-text">bloomskin</span>
-              <span class="logo-sub">K-Beauty - Chile</span>
+              <span v-if="storeConfig.christmasActive" class="logo-season" data-christmas-decoration><TreePine :size="14" aria-hidden="true"/> Edición Navidad <Star :size="10" aria-hidden="true"/></span>
+              <span v-else class="logo-sub">K-Beauty - Chile</span>
             </span>
           </span>
         </RouterLink>
@@ -49,7 +50,8 @@
           <img src="/brand/bloomskin-logo.png" alt="Bloomskin" class="logo-image" />
           <span class="logo-wording">
             <span class="logo-text">bloomskin</span>
-            <span class="logo-sub">K-Beauty - Chile</span>
+            <span v-if="storeConfig.christmasActive" class="logo-season" data-christmas-decoration><TreePine :size="15" aria-hidden="true"/> Edición Navidad <Star :size="11" aria-hidden="true"/></span>
+            <span v-else class="logo-sub">K-Beauty - Chile</span>
           </span>
         </span>
       </RouterLink>
@@ -107,7 +109,7 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { Menu, X, Gift } from 'lucide-vue-next'
+import { Menu, X, Gift, TreePine, Star } from 'lucide-vue-next'
 import {useStoreConfig} from '../../stores/storeConfig.js'
 const storeConfig=useStoreConfig()
 
@@ -157,6 +159,7 @@ function emitSearchSubmit() {
 
 <style scoped>
 .nav-link.christmas-nav-link{display:inline-flex;align-items:center;gap:5px;color:#315b47}
+.logo-season{display:inline-flex;align-items:center;gap:5px;margin-top:6px;color:#315b47;font-size:10px;line-height:1.4;letter-spacing:0;white-space:nowrap}
 .app-header {
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(16px);
@@ -552,5 +555,27 @@ function emitSearchSubmit() {
     display: inline-flex;
     align-items: center;
   }
+}
+
+@media(min-width:721px){
+  .app-header--christmas .header-inner{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;gap:0 32px;padding:14px 32px 0;min-height:0}
+  .app-header--christmas .desktop-logo{grid-column:1;grid-row:1;order:1;justify-self:start}
+  .app-header--christmas .header-right{grid-column:2;grid-row:1;order:2;min-width:0;gap:14px;min-height:54px;flex-wrap:nowrap}
+  .app-header--christmas .search-bar{flex:1 1 auto;width:auto;min-width:180px;max-width:460px;margin-right:auto;min-height:44px}
+  .app-header--christmas .header-nav{grid-column:1/-1;grid-row:2;order:3;display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:32px;margin-top:14px;padding:4px 0;min-height:56px;border-top:1px solid #eed9e1}
+  .app-header--christmas .nav-link{flex-shrink:0;white-space:nowrap;min-height:46px;padding:8px 6px;font-size:14px;line-height:1.4}
+  .app-header--christmas .christmas-nav-link{gap:8px}
+}
+@media(min-width:721px) and (max-width:960px){
+  .app-header--christmas .header-inner{padding:12px 24px 0;gap:0 24px}
+  .app-header--christmas .header-nav{gap:20px}
+  .app-header--christmas .header-right{gap:8px}
+  .app-header--christmas .search-bar{min-width:160px;padding:10px 12px}
+}
+@media(max-width:720px){
+  .app-header--christmas .header-nav.open{gap:8px 12px;margin-top:16px;padding-top:12px;border-top:1px solid #eed9e1}
+  .app-header--christmas .header-nav .nav-link{padding:10px 12px;min-height:48px;border-bottom:1px solid #f0dfe5;border-radius:0;justify-content:flex-start}
+  .app-header--christmas .logo-season{font-size:9px;gap:4px;margin-top:4px}
+  .app-header--christmas .logo-season svg:last-child{display:none}
 }
 </style>

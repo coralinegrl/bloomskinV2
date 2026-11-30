@@ -13,12 +13,13 @@
       @category-select="setCategory"
     />
 
-    <section class="catalog-hero">
+    <section class="catalog-hero" :class="{'catalog-hero--christmas':storeConfig.christmasActive}">
       <div>
-        <div class="section-tag">{{ storeConfig.christmasActive ? 'Navidad Bloomskin' : 'Catálogo Bloomskin' }}</div>
+        <div class="section-tag" :class="{'catalog-season-label':storeConfig.christmasActive}"><TreePine v-if="storeConfig.christmasActive" :size="18" data-christmas-decoration aria-hidden="true"/>{{ storeConfig.christmasActive ? 'Navidad Bloomskin' : 'Catálogo Bloomskin' }}</div>
         <h1>{{ storeConfig.christmasActive ? 'Regalos y favoritos' : 'Tu próximo favorito' }}</h1>
         <p>{{ storeConfig.christmasActive ? 'Un detalle para regalar o un favorito para tu rutina.' : 'Skincare y maquillaje coreano para tu rutina.' }}</p>
       </div>
+      <ChristmasAccent v-if="storeConfig.christmasActive" class="catalog-season-ornaments"/>
     </section>
 
     <section class="catalog-shell">
@@ -120,7 +121,8 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { SlidersHorizontal, X } from 'lucide-vue-next'
+import { SlidersHorizontal, X, TreePine } from 'lucide-vue-next'
+import ChristmasAccent from '../components/store/ChristmasAccent.vue'
 import { normalizeSearch } from '../utils/browserStorage.js'
 import { attributeKey, attributeFilterOptions, matchesProductAttributes, matchesPriceFilter, catalogProductPrice } from '../utils/catalogFilters.mjs'
 import { productosApi } from '../api/index.js'
@@ -385,6 +387,7 @@ function sortProducts(list, mode) {
 </script>
 
 <style scoped>
+.catalog-hero.catalog-hero--christmas{grid-template-columns:minmax(0,1fr) minmax(160px,280px)}.catalog-hero .catalog-season-label{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:0}.catalog-season-ornaments{width:100%;margin:0 0 18px}@media(max-width:720px){.catalog-hero.catalog-hero--christmas{grid-template-columns:minmax(0,1fr);gap:12px}.catalog-season-ornaments{width:230px;margin:0;height:44px}.catalog-hero.catalog-hero--christmas{padding-top:28px}}
 .catalog-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; font-size: 14px; }
 .filters-toggle { display: none; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; background: white; color: var(--dark); border: 1px solid var(--line-soft); border-radius: 6px; font-size: 14px; }
 .filter-count { background: var(--rose-dark); color: white; border-radius: 50%; min-width: 22px; }

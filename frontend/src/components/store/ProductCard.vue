@@ -25,7 +25,7 @@
     </div>
 
     <div class="product-body">
-      <div class="product-brand">{{ producto.marca }}</div>
+      <div class="product-brand" :class="{'product-brand--festive':storeConfig.christmasActive}"><span>{{ producto.marca }}</span><Gift v-if="storeConfig.christmasActive" :size="17" :stroke-width="1.7" class="product-gift-mark" data-christmas-decoration aria-hidden="true"/></div>
       <div class="product-name">{{ producto.nombre }}</div>
       <div class="product-stars">
         <StarRating :value="producto.estrellas" />
@@ -47,7 +47,9 @@
 
 <script setup>
 import { computed, ref } from 'vue'
-import { Heart } from 'lucide-vue-next'
+import { Heart, Gift } from 'lucide-vue-next'
+import {useStoreConfig} from '../../stores/storeConfig.js'
+const storeConfig=useStoreConfig()
 import { variantDisplay } from '../../utils/productVariants.js'
 import { useRouter } from 'vue-router'
 import { useCartStore } from '../../stores/cart.js'
@@ -125,6 +127,7 @@ function openProduct() {
 </script>
 
 <style scoped>
+.product-brand.product-brand--festive{display:flex;justify-content:space-between;align-items:center;gap:8px;letter-spacing:0}.product-brand--festive span{min-width:0;overflow-wrap:anywhere}.product-gift-mark{color:#315b47;flex-shrink:0}
 .product-card {
   display: flex;
   flex-direction: column;

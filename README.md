@@ -57,6 +57,8 @@ bloomskin/
 
 El interruptor se encuentra en **Admin > Mi tienda > Navidad Bloomskin**. El modo solo modifica la presentación pública y agrega una selección por presupuesto con productos disponibles; no crea descuentos ni promete fechas de entrega. El aviso navideño de despacho es opcional y editable.
 
+Los iconos de temporada aparecen en la marca, anuncios, secciones, tarjetas de productos, carrito y pie de página. En escritorio, la navegación ocupa una fila propia debajo de la marca y la búsqueda. Las pruebas de espaciado y legibilidad están en `frontend/tests/festiveLayout.browser.cjs`.
+
 El cierre es el **26 de diciembre de 2026 a las 00:00 en America/Santiago** (`2026-12-26T03:00:00.000Z`). Se comprueba en el servidor y en las pestañas abiertas con un reloj sincronizado al servidor. El mantenimiento persiste el interruptor apagado. La portada y los contenidos originales no se sustituyen.
 
 Las fotos decorativas de campaña fueron generadas con la herramienta integrada `image_gen` y optimizadas a JPEG. Recursos: `frontend/public/seasonal/bloomskin-christmas-2026.jpg` y `bloomskin-christmas-mobile-2026.jpg`. Los prompts completos y su procedencia están en `frontend/public/seasonal/christmas-2026.asset.json`.

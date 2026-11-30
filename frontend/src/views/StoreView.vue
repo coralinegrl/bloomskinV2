@@ -89,6 +89,7 @@
     </div>
 
     <section class="showcase-section showcase-section-centered" id="mas-vendidos">
+      <ChristmasAccent v-if="storeConfig.christmasActive"/>
       <div class="section-header section-header-centered">
         <div>
           <div class="section-tag">{{ homeContent.bestSellers.tag }}</div>
@@ -305,6 +306,7 @@ import StoreFooter from '../components/store/StoreFooter.vue'
 import AnnouncementBar from '../components/ui/AnnouncementBar.vue'
 import ChristmasHero from '../components/store/ChristmasHero.vue'
 import ChristmasGifts from '../components/store/ChristmasGifts.vue'
+import ChristmasAccent from '../components/store/ChristmasAccent.vue'
 import { useCartStore } from '../stores/cart.js'
 import { useCustomerAuthStore } from '../stores/customerAuth.js'
 import { useUiStore } from '../stores/ui.js'
