@@ -149,6 +149,7 @@ async function quoteShipping({ ciudad, direccion, subtotal_clp }) {
     return {
       city,
       method: 'free_shipping',
+      delivery_scope: local ? 'local' : 'national',
       provider: 'Despacho gratis',
       fee_clp: 0,
       distance_km: null,
@@ -162,6 +163,7 @@ async function quoteShipping({ ciudad, direccion, subtotal_clp }) {
     return {
       city,
       method: 'blue_express',
+      delivery_scope: 'national',
       provider: config.national_carrier,
       fee_clp: config.national_fee,
       distance_km: null,
@@ -186,6 +188,7 @@ async function quoteShipping({ ciudad, direccion, subtotal_clp }) {
   return {
     city,
     method: free ? 'free_shipping' : isBlueExpressFallback ? 'blue_express' : 'local_delivery',
+    delivery_scope: isBlueExpressFallback ? 'national' : 'local',
     provider: free ? 'Despacho gratis' : isBlueExpressFallback ? config.national_carrier : 'Despacho Bloomskin',
     fee_clp: free ? 0 : tier.fee,
     distance_km: Number(distanceKm.toFixed(2)),

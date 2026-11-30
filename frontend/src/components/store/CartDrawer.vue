@@ -62,7 +62,7 @@
                 <summary>Calcular despacho o elegir retiro</summary>
                 <div class="payment-options"><label v-if="operations.delivery_enabled"><input v-model="deliveryMode" type="radio" value="delivery"> Despacho a domicilio</label><label v-if="operations.pickup_enabled"><input v-model="deliveryMode" type="radio" value="pickup"> Retiro sin costo</label></div>
                 <div v-if="deliveryMode === 'delivery'" class="form-grid">
-                  <label class="field-block"><span>Región</span><select v-model="shippingForm.region"><option value="">Selecciona una región</option><option v-for="region in CHILE_REGIONS" :key="region" :value="region">{{ region }}</option></select></label>
+                  <label class="field-block"><span>Región</span><select v-model="shippingForm.region" aria-label="Región"><option value="">Selecciona una región</option><option v-for="region in CHILE_REGIONS" :key="region" :value="region">{{ region }}</option></select></label>
                   <label class="field-block"><span>Comuna / ciudad</span><input v-model.trim="shippingForm.city" autocomplete="address-level2"></label>
                   <label class="field-block"><span>Calle</span><input v-model.trim="shippingForm.street" autocomplete="address-line1"></label>
                   <label class="field-block"><span>Número</span><input v-model.trim="shippingForm.number" inputmode="numeric"></label>
@@ -71,6 +71,7 @@
                 <p v-else class="panel-copy">Retiro en {{ operations.pickup_address }}, {{ operations.pickup_city }}. {{ operations.pickup_hours }}.</p>
                 <p v-if="shippingError" role="alert" class="panel-error">{{ shippingError }}</p>
                 <p v-if="shippingQuote" class="panel-ok">{{ shippingQuote.provider }} · {{ shippingQuote.tier_label }}</p>
+                <DeliveryEstimate v-if="shippingQuote || deliveryMode==='pickup'" :operations="operations" :scope="deliveryScope" />
               </details>
               <div class="summary-row">
                 <span>Subtotal</span>
@@ -191,7 +192,7 @@
                 <div class="form-grid">
                   <label class="field-block">
                     <span>Región</span>
-                    <select v-model="shippingForm.region" :disabled="submitting || shippingLoading">
+                    <select v-model="shippingForm.region" aria-label="Región" :disabled="submitting || shippingLoading">
                       <option value="">Selecciona una región</option>
                       <option v-for="region in CHILE_REGIONS" :key="region" :value="region">{{ region }}</option>
                     </select>
@@ -233,6 +234,7 @@
                   {{ shippingQuote.provider }} - {{ shippingQuote.tier_label }}
                   <span v-if="shippingQuote.distance_km !== null"> - {{ shippingQuote.distance_km }} km</span>
                 </p>
+                <DeliveryEstimate v-if="shippingQuote" :operations="operations" :scope="deliveryScope" />
                 <p v-if="shippingError" class="panel-error">{{ shippingError }}</p>
               </div>
 
@@ -243,6 +245,7 @@
                   Tu dirección personal puede seguir guardada en tu cuenta para futuras compras con despacho.
                 </p>
                 <p class="panel-ok">No se cobrará envío en este pedido.</p>
+                <DeliveryEstimate :operations="operations" scope="pickup" />
               </div>
 
               <div class="checkout-panel">
@@ -383,6 +386,7 @@
 import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { X, Gift } from 'lucide-vue-next'
 import { checkoutSessionApi } from '../../api/index.js'
+import DeliveryEstimate from './DeliveryEstimate.vue'
 import { useRouter } from 'vue-router'
 import { descuentosApi, pedidosApi, productosApi, settingsApi } from '../../api/index.js'
 import { variantDisplay } from '../../utils/productVariants.js'
@@ -419,6 +423,7 @@ const checkoutOk = ref(null)
 const checkoutNotas = ref('')
 const paymentConfig = ref(null)
 const shippingQuote = ref(null)
+const deliveryScope = computed(()=>deliveryMode.value==='pickup' ? 'pickup' : shippingQuote.value?.delivery_scope || (shippingQuote.value?.method==='blue_express' ? 'national' : 'local'))
 const discountCode = ref('')
 const appliedDiscount = ref(null)
 const proofFile = ref(null)

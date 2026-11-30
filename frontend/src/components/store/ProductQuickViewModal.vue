@@ -26,6 +26,7 @@
             <p v-if="preview" class="preview-label">Vista previa · sin publicar cambios</p>
             <h2 :id="titleId">{{ product.nombre }}</h2>
             <div class="quick-view-brand">{{ product.marca }}</div>
+            <p v-if="product.details?.contenido || product.details?.textura" class="quick-view-product-facts">{{ [product.details?.contenido,product.details?.textura].filter(Boolean).join(' · ') }}</p>
 
             <div class="quick-view-rating">
               <StarRating :value="product.estrellas" />
@@ -79,6 +80,7 @@
             <button v-if="!preview" class="quick-view-detail" type="button" @click="goToDetail">
               Ver detalle completo
             </button>
+            <ProductInformation v-if="preview" :product="product" />
           </div>
         </article>
       </div>
@@ -88,6 +90,7 @@
 
 <script setup>
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import ProductInformation from './ProductInformation.vue'
 import { useRouter } from 'vue-router'
 import { useCartStore } from '../../stores/cart.js'
 import { useUiStore } from '../../stores/ui.js'

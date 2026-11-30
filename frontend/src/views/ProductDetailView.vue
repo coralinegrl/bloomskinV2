@@ -83,6 +83,7 @@
             </div>
 
             <RestockAlert :product="producto" />
+            <ProductDelivery :operations="storeConfig.operations" />
             <div class="detail-notes">
               <div v-if="storeConfig.operations.free_shipping_enabled && storeConfig.operations.delivery_enabled">Envío gratis desde {{ fmt(storeConfig.operations.free_shipping_threshold) }}</div>
               <div>Compra con tu cuenta o como invitada</div>
@@ -91,6 +92,7 @@
           </div>
         </div>
 
+        <ProductInformation :product="producto" />
         <section class="reviews-section">
           <div class="reviews-head">
             <div>
@@ -139,6 +141,8 @@
 
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import ProductInformation from '../components/store/ProductInformation.vue'
+import ProductDelivery from '../components/store/ProductDelivery.vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import AppHeader from '../components/store/AppHeader.vue'
 import StoreFooter from '../components/store/StoreFooter.vue'

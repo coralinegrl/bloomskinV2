@@ -1,4 +1,5 @@
 async function ensureManagementSchema(pool) {
+  await require('./productCommerce').ensureCommerceSchema(pool);
   await pool.request().batch(`
     IF OBJECT_ID('dbo.admin_activity','U') IS NULL CREATE TABLE dbo.admin_activity (
       id INT IDENTITY PRIMARY KEY, admin_id INT NULL, action NVARCHAR(20) NOT NULL,

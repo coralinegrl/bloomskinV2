@@ -1341,6 +1341,7 @@
           </template>
           <template v-if="activeSection==='configuracion'"><div class="section-actions content-actions"><h2 class="section-h2">Mi tienda</h2><div class="actions-row"><span class="save-status">{{ siteSettingsDirty ? 'Cambios sin guardar' : 'Sin cambios pendientes' }}</span><button class="btn-ghost" type="button" :disabled="savingSiteSettings || !siteSettingsDirty" @click="siteSettings=JSON.parse(savedSiteSettings)">Descartar</button><button class="btn-primary" type="button" :disabled="savingSiteSettings || !siteSettingsDirty" @click="guardarSiteSettings"><Save :size="18"/> Guardar cambios</button></div></div><StoreOperationsEditor :model-value="siteSettings.operations" /></template>
           <AdminInventory v-if="activeSection==='inventario'" @updated="refreshAll" />
+          <AdminFinance v-if="activeSection==='finanzas'" ref="financePanel" />
           <AdminRecovery v-if="activeSection==='historial'" :has-unsaved="siteSettingsDirty" @restored="applyRestoredContent" />
         </template>
       </div>
@@ -1420,6 +1421,7 @@
 
           <ProductAttributeEditor v-model="form.tipos_piel" label="Tipo de piel" :suggestions="productSkinLabels" />
           <ProductAttributeEditor v-model="form.necesidades" label="Necesidad" :suggestions="productNeedLabels" />
+          <ProductCommerceEditor :model-value="form" :tones="form.usa_tonos ? formToneList : []" />
 
           <div class="form-row">
             <div class="form-group">
@@ -1843,6 +1845,8 @@ import { useAuthStore } from '../stores/auth.js'
 import { CHILE_REGIONS, buildApiCustomerPayload, buildProfileForm, formatPhoneInput, formatRutInput } from '../utils/customerFields.js'
 import { validateCustomerProfile } from '../utils/validation.js'
 import ProductAttributeEditor from '../components/admin/ProductAttributeEditor.vue'
+import ProductCommerceEditor from '../components/admin/ProductCommerceEditor.vue'
+import AdminFinance from '../components/admin/AdminFinance.vue'
 import { attributeLabels, attributeOptions, skinTypeLabels } from '../utils/catalogFilters.mjs'
 
 const auth = useAuthStore()
@@ -1850,9 +1854,10 @@ const router = useRouter()
 
 const activeSection = ref(sessionStorage.getItem('bs_admin_section') || 'dashboard')
 const adminMenuOpen = ref(false)
+const financePanel = ref(null)
 const contentPanels={inicio:'Inicio y productos destacados',contacto:'Contacto, redes y pie de página',nosotros:'Quiénes somos y tu foto',pagos:'Transferencias',google:'Google y enlaces',politicas:'Políticas'}
 const contentPanel=ref('inicio'),previewProduct=ref(null),productoEstadoFilter=ref('all'),showMetrics=ref(false)
-const navIcons={dashboard:LayoutDashboard,productos:Package,pedidos:ShoppingBag,inventario:Boxes,descuentos:Tag,clientes:Users,mensajes:Inbox,newsletter:Mail,home:FileText,integraciones:CreditCard,configuracion:Settings,historial:History}
+const navIcons={dashboard:LayoutDashboard,productos:Package,pedidos:ShoppingBag,inventario:Boxes,descuentos:Tag,clientes:Users,mensajes:Inbox,newsletter:Mail,home:FileText,integraciones:CreditCard,configuracion:Settings,historial:History,finanzas:CreditCard}
 function scrollAdminTop(){document.querySelector('.admin-main')?.scrollTo({top:0,behavior:'smooth'});window.scrollTo({top:0,behavior:'smooth'})}
 watch(activeSection,()=>nextTick(scrollAdminTop))
 function previewContent(){try{openContentPreview(siteSettings.value,null,contentPanel.value==='nosotros' ? '/quienes-somos' : '/')}catch(e){showToast(e.message,'error')}}
@@ -1919,6 +1924,8 @@ titleMap.newsletter = 'Campañas por correo'
 navItems.push({ section: 'home', icon: 'S', label: 'Contenido' })
 navItems.push({ section: 'integraciones', icon: '@', label: 'Correos y pagos' })
 navItems.push({section:'inventario',label:'Inventario'},{section:'configuracion',label:'Mi tienda'},{section:'historial',label:'Historial y respaldos'})
+navItems.splice(3,0,{section:'finanzas',label:'Márgenes'})
+titleMap.finanzas='Ventas y márgenes'
 Object.assign(titleMap,{inventario:'Inventario',configuracion:'Mi tienda',historial:'Historial y respaldos'})
 titleMap.integraciones = 'Correos y pagos'
 if (!navItems.some(item => item.section === activeSection.value)) activeSection.value = 'dashboard'
@@ -2401,6 +2408,8 @@ async function saveBulkAttributes() {
 
 function resetForm() {
   form.value = {
+    details:{contenido:'',textura:'',paso_rutina:'',modo_uso:'',ingredientes:'',precauciones:''},
+    costs:{base_clp:'',variants:{}},
     publication_status:'draft',
     marca: '',
     nombre: '',
@@ -2457,6 +2466,8 @@ function openProductoModal(producto = null) {
     const existingBrand = findExistingBrand(producto.marca)
     form.value = {
       ...producto,
+      details:{...(producto.details || {})},
+      costs:{base_clp:producto.costs?.base_clp ?? '',variants:{...(producto.costs?.variants || {})}},
       publication_status:producto.activo===false ? 'draft' : producto.publication_status || 'published',
       expected_stock:producto.stock,expected_tones_json:producto.tonos_stock_json || '',
       tipos_piel: attributeLabels(producto.tipos_piel),
@@ -2747,6 +2758,7 @@ async function guardarProducto() {
     )
     const payload = {
       ...form.value,
+      costs:{base_clp:form.value.costs.base_clp,variants:Object.fromEntries((form.value.usa_tonos ? tonos : []).map(tone=>[tone,form.value.costs.variants[tone] ?? null]))},
       activo:true,
       precio_usd: 0,
       precio_clp: Number(form.value.precio_clp || 0),
@@ -3196,7 +3208,7 @@ async function refreshAll() {
   refreshing.value = true
   error.value = ''
   try {
-    await Promise.all([cargarProductos(), cargarPedidos(), cargarDescuentos(), cargarStats(), cargarClientesYMensajes(), cargarHomeSettings()])
+    await Promise.all([cargarProductos(), cargarPedidos(), cargarDescuentos(), cargarStats(), cargarClientesYMensajes(), cargarHomeSettings(), financePanel.value?.refresh()])
     lastSync.value = new Date()
   } catch (err) {
     error.value = err.response?.data?.error || 'No se pudieron cargar los datos.'

@@ -8,6 +8,7 @@ const { requireAdminAuth } = require('../middleware/auth');
 const { normalizeVariantMeta } = require('../lib/variants');
 const { hydrateProductAttributes, attributeUpdateJson, validateBulkAttributes, mergeProductAttributes } = require('../lib/productAttributes');
 const { validatePublication } = require('../lib/productPublication');
+const { hydrateCommerce, ensureCommerceSchema } = require('../lib/productCommerce');
 
 const uploadsRoot = process.env.UPLOADS_DIR
   ? path.resolve(process.env.UPLOADS_DIR)
@@ -223,12 +224,12 @@ function serializeToneOptions(product) {
   };
 }
 
-function hydrateProduct(product) {
+function hydrateProduct(product, admin = false) {
   const tones = normalizeToneOptions(product?.tonos_json ? JSON.parse(product.tonos_json) : product?.tonos);
   const usesTones = Boolean(product?.usa_tonos && tones.length);
   const toneStock = usesTones ? buildToneStock(product, tones) : {};
   return {
-    ...product,
+    ...hydrateCommerce(product, admin),
     ...hydrateProductAttributes(product),
     usa_tonos: usesTones,
     tonos: tones,
@@ -239,6 +240,7 @@ function hydrateProduct(product) {
 }
 
 async function ensureProductSchema(pool) {
+  await ensureCommerceSchema(pool);
   await pool.request().batch(`
     IF COL_LENGTH('productos', 'tipos_piel_json') IS NULL ALTER TABLE productos ADD tipos_piel_json NVARCHAR(MAX) NULL;
     IF COL_LENGTH('productos', 'necesidades_json') IS NULL ALTER TABLE productos ADD necesidades_json NVARCHAR(MAX) NULL;
@@ -271,12 +273,12 @@ router.get('/', async (req, res) => {
     const result = await pool.request().query(`
       SELECT id, marca, nombre, descripcion, categoria, precio_clp, precio_oferta_clp,
              oferta_hasta, stock, badge, estrellas, resenas, img_clase, imagen_url,
-             usa_tonos, tonos_json, tonos_stock_json, variant_meta_json, tipos_piel_json, necesidades_json
+             usa_tonos, tonos_json, tonos_stock_json, variant_meta_json, tipos_piel_json, necesidades_json, details_json
       FROM productos
       WHERE activo = 1 AND publication_status = 'published'
       ORDER BY creado_en DESC
     `);
-    res.json(result.recordset.map(hydrateProduct));
+    res.json(result.recordset.map(product => hydrateProduct(product)));
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Error al obtener productos' });
@@ -288,7 +290,7 @@ router.get('/admin', requireAdminAuth, async (req, res) => {
     const pool = await getPool();
     await ensureProductSchema(pool);
     const result = await pool.request().query('SELECT * FROM productos ORDER BY creado_en DESC');
-    res.json(result.recordset.map(hydrateProduct));
+    res.json(result.recordset.map(product => hydrateProduct(product, true)));
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Error al obtener productos' });
@@ -412,7 +414,7 @@ router.put('/catalogo-json', requireAdminAuth, async (req, res) => {
     res.json({ ok: true, total: sanitized.length });
   } catch (err) {
     console.error(err);
-    res.status(err.code === 'INVALID_ATTRIBUTE' ? 400 : 500).json({ error: err.code === 'INVALID_ATTRIBUTE' ? err.message : 'No se pudo guardar el catalogo JSON' });
+    res.status(['INVALID_ATTRIBUTE','INVALID_COMMERCE'].includes(err.code) ? 400 : 500).json({ error: ['INVALID_ATTRIBUTE','INVALID_COMMERCE'].includes(err.code) ? err.message : 'No se pudo guardar el catalogo JSON' });
   }
 });
 
@@ -442,7 +444,7 @@ router.post('/catalogo-json/import', requireAdminAuth, async (req, res) => {
       }
     }
     console.error(err);
-    res.status(err.code === 'INVALID_ATTRIBUTE' ? 400 : 500).json({ error: err.code === 'INVALID_ATTRIBUTE' ? err.message : 'No se pudo importar el catalogo JSON a la base' });
+    res.status(['INVALID_ATTRIBUTE','INVALID_COMMERCE'].includes(err.code) ? 400 : 500).json({ error: ['INVALID_ATTRIBUTE','INVALID_COMMERCE'].includes(err.code) ? err.message : 'No se pudo importar el catalogo JSON a la base' });
   }
 });
 
@@ -468,10 +470,10 @@ router.post('/', requireAdminAuth, async (req, res) => {
     product.marca = product.marca || '';
 
     const result = await insertProduct(pool.request(), product);
-    res.status(201).json(hydrateProduct(result.recordset[0]));
+    res.status(201).json(hydrateProduct(result.recordset[0], true));
   } catch (err) {
     console.error(err);
-    res.status(['INVALID_VARIANT', 'INVALID_ATTRIBUTE'].includes(err.code) ? 400 : 500).json({ error: ['INVALID_VARIANT', 'INVALID_ATTRIBUTE'].includes(err.code) ? err.message : 'Error al crear producto' });
+    res.status(['INVALID_VARIANT', 'INVALID_ATTRIBUTE', 'INVALID_COMMERCE'].includes(err.code) ? 400 : 500).json({ error: ['INVALID_VARIANT', 'INVALID_ATTRIBUTE', 'INVALID_COMMERCE'].includes(err.code) ? err.message : 'Error al crear producto' });
   }
 });
 
@@ -491,6 +493,8 @@ router.put('/:id', requireAdminAuth, async (req, res) => {
 
     const result = await pool.request()
       .input('id', sql.Int, req.params.id)
+      .input('details_json', sql.NVarChar(sql.MAX), Object.hasOwn(req.body,'details') ? JSON.stringify(product.details) : null)
+      .input('costs_json', sql.NVarChar(sql.MAX), Object.hasOwn(req.body,'costs') ? JSON.stringify(product.costs) : null)
       .input('marca', sql.NVarChar, product.marca)
       .input('nombre', sql.NVarChar, product.nombre)
       .input('descripcion', sql.NVarChar, product.descripcion)
@@ -517,6 +521,8 @@ router.put('/:id', requireAdminAuth, async (req, res) => {
       .input('expected_tones', sql.NVarChar(sql.MAX), req.body.expected_tones_json ?? null)
       .query(`
         UPDATE productos SET
+          details_json=COALESCE(@details_json,details_json),
+          costs_json=COALESCE(@costs_json,costs_json),
           marca=@marca,
           nombre=@nombre,
           descripcion=@descripcion,
@@ -552,11 +558,11 @@ router.put('/:id', requireAdminAuth, async (req, res) => {
       return res.status(404).json({ error: 'Producto no encontrado' });
     }
 
-    res.json(hydrateProduct(result.recordset[0]));
+    res.json(hydrateProduct(result.recordset[0], true));
   } catch (err) {
     if (err.number===51000 || err.originalError?.info?.number===51000) return res.status(409).json({error:'El stock cambió o hay reservas/pedidos que necesitan los tipos actuales. Recarga el catálogo antes de guardar.'});
     console.error(err);
-    res.status(['INVALID_VARIANT', 'INVALID_ATTRIBUTE'].includes(err.code) ? 400 : 500).json({ error: ['INVALID_VARIANT', 'INVALID_ATTRIBUTE'].includes(err.code) ? err.message : 'Error al actualizar producto' });
+    res.status(['INVALID_VARIANT', 'INVALID_ATTRIBUTE', 'INVALID_COMMERCE'].includes(err.code) ? 400 : 500).json({ error: ['INVALID_VARIANT', 'INVALID_ATTRIBUTE', 'INVALID_COMMERCE'].includes(err.code) ? err.message : 'Error al actualizar producto' });
   }
 });
 
@@ -683,6 +689,8 @@ router.get('/:id', async (req, res) => {
 async function insertProduct(request, product, index = 0) {
   const toneConfig = serializeToneOptions(product);
   return request
+    .input('details_json', sql.NVarChar(sql.MAX), JSON.stringify(product.details || {}))
+    .input('costs_json', sql.NVarChar(sql.MAX), JSON.stringify(product.costs || {}))
     .input('marca', sql.NVarChar, product.marca)
     .input('nombre', sql.NVarChar, product.nombre)
     .input('descripcion', sql.NVarChar, product.descripcion)
@@ -706,9 +714,9 @@ async function insertProduct(request, product, index = 0) {
     .input('publication_status', sql.NVarChar, product.publication_status || 'published')
     .query(`
       INSERT INTO productos
-      (marca, nombre, descripcion, categoria, precio_usd, precio_clp, precio_oferta_clp, oferta_hasta, stock, badge, estrellas, resenas, img_clase, imagen_url, usa_tonos, tonos_json, tonos_stock_json, variant_meta_json, tipos_piel_json, necesidades_json, publication_status)
+      (marca, nombre, descripcion, categoria, precio_usd, precio_clp, precio_oferta_clp, oferta_hasta, stock, badge, estrellas, resenas, img_clase, imagen_url, usa_tonos, tonos_json, tonos_stock_json, variant_meta_json, tipos_piel_json, necesidades_json, publication_status, details_json, costs_json)
       VALUES
-      (@marca, @nombre, @descripcion, @categoria, @precio_usd, @precio_clp, @precio_oferta_clp, @oferta_hasta, @stock, @badge, @estrellas, @resenas, @img_clase, @imagen_url, @usa_tonos, @tonos_json, @tonos_stock_json, @variant_meta_json, @tipos_piel_json, @necesidades_json, @publication_status);
+      (@marca, @nombre, @descripcion, @categoria, @precio_usd, @precio_clp, @precio_oferta_clp, @oferta_hasta, @stock, @badge, @estrellas, @resenas, @img_clase, @imagen_url, @usa_tonos, @tonos_json, @tonos_stock_json, @variant_meta_json, @tipos_piel_json, @necesidades_json, @publication_status, @details_json, @costs_json);
       SELECT * FROM productos WHERE id=SCOPE_IDENTITY();
     `);
 }

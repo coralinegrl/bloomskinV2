@@ -39,6 +39,16 @@ Incluye pagos online con Flow y transferencia manual. La confirmación de Flow s
 
 Las clientas pueden solicitar un aviso de reposición por tipo y volver a comprar un pedido con precios y disponibilidad actuales. Los avisos de reposición no reservan unidades ni suscriben al newsletter.
 
+### Fichas, Entrega y Márgenes
+
+- **Catálogo > editar producto > Ficha del producto**: contenido/tamaño, textura, paso de rutina, uso, ingredientes y precauciones. Los campos vacíos no se publican. Completa solo información verificada del fabricante; el análisis de fotos no inventa estos datos.
+- **Costos privados** en ese mismo modal: costo unitario base y excepciones por tipo. Un campo vacío no equivale a costo cero. Los costos nunca forman parte de las respuestas públicas del catálogo.
+- **Mi tienda > Plazos estimados**: mínimo y máximo de preparación desde el pago confirmado, transporte local y transporte nacional después del despacho. Ambos extremos pueden quedar vacíos; no se inventan plazos ni fechas garantizadas. Se muestran en la ficha, el carrito y checkout.
+- El plazo nacional también puede contarse desde el pago confirmado, sin volver a sumar la preparación. Los días de reparto local se pueden indicar como texto de coordinación, sin convertir fines de semana en días hábiles.
+- **Márgenes**: solo ventas pagadas, enviadas o entregadas, excluyendo canceladas y eliminadas. Se conservan costos y comisión estimada al crear el pedido, incluidos pedidos invitados y ventas externas. Las ediciones posteriores no reescriben el historial. Los pedidos anteriores sin registro aparecen como incompletos.
+- **Márgenes > Comisión estimada de Flow**: registra la tarifa total de tu contrato (porcentaje y cargo fijo, incluidos los impuestos de la comisión); no se asumen tarifas. La configuración solo afecta pedidos nuevos. Otros medios externos sin comisión conocida quedan sin estimación.
+- El margen de productos usa ingresos de productos después de descuentos menos costo de compra y comisión estimada del pago completo. Excluye ingresos/gastos de despacho, embalaje, impuestos del negocio y otros gastos; no es utilidad neta ni conciliación de la liquidación de Flow. El informe indica cuántas ventas tienen datos completos.
+
 Pruebas aisladas de gestión: `cd backend` y `node src/scripts/qa-management.js`. No usa pedidos reales ni envía correos.
 
 ## Estructura

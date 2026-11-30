@@ -168,6 +168,9 @@ export const settingsApi = {
 }
 
 export const managementApi = {
+  finance: params => adminApi.get('/management/finance', {params}),
+  financeConfig: () => adminApi.get('/management/finance/config'),
+  saveFinanceConfig: data => adminApi.put('/management/finance/config',data),
   inventory: () => adminApi.get('/management/inventory'),
   inventoryHistory: id => adminApi.get('/management/inventory/history', { params: id ? { producto_id:id } : {} }),
   adjustInventory: data => adminApi.post('/management/inventory/adjust', data),

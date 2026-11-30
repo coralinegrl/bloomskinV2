@@ -9,6 +9,35 @@ const { readSettings, writeSettings, sanitizeSiteSettings } = require('../lib/si
 const { readCustomization, writeCustomization, states } = require('../lib/mailCustomization');
 router.use(requireAdminAuth);
 router.use((_req,res,next)=>{res.set('Cache-Control','no-store');next();});
+router.get('/finance/config',async(_req,res)=>{try{res.json(await require('../lib/commerceFinance').readFinanceConfig(await getPool()));}catch(error){fail(res,error);}});
+router.put('/finance/config',async(req,res)=>{
+  try{
+    const config=require('../lib/commerceFinance').sanitizeFinanceConfig(req.body),pool=await getPool();
+    await pool.request().input('config',sql.NVarChar(sql.MAX),JSON.stringify(config)).query(`
+      SET XACT_ABORT ON; BEGIN TRANSACTION;
+      IF NOT EXISTS(SELECT 1 FROM commerce_finance_config WITH(UPDLOCK,HOLDLOCK) WHERE id=1) INSERT INTO commerce_finance_config(id,config_json) VALUES(1,@config);
+      ELSE UPDATE commerce_finance_config SET config_json=@config WHERE id=1;
+      COMMIT;
+    `);
+    res.json(config);
+  }catch(error){fail(res,error);}
+});
+router.get('/finance',async(req,res)=>{
+  try{
+    const {from,to}=req.query;
+    if(![from,to].every(value=>typeof value==='string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10)===value)
+      || from>to || Date.parse(to)-Date.parse(from)>366*86400000) invalid('Elige un período válido de hasta un año.');
+    const pool=await getPool();
+    const orders=(await pool.request().input('from',sql.Date,from).input('to',sql.Date,to).query(`
+      SELECT p.id,p.creado_en,p.estado,p.origen,p.metodo_pago,p.total_clp,p.subtotal_clp,p.subtotal_pagado_clp,p.descuento_clp,p.envio_clp,
+        f.cost_total_clp,f.missing_costs,f.fee_clp,f.captured_at
+      FROM pedidos p LEFT JOIN order_financials f ON f.pedido_id=p.id
+      WHERE p.eliminado_en IS NULL AND p.estado IN ('paid','shipped','delivered') AND p.creado_en>=@from AND p.creado_en<DATEADD(DAY,1,@to)
+      ORDER BY p.creado_en DESC,p.id DESC;
+    `)).recordset;
+    res.json(require('../lib/commerceFinance').summarizeFinance(orders));
+  }catch(error){fail(res,error);}
+});
 const positiveId = value => Number.isSafeInteger(Number(value)) && Number(value)>0 ? Number(value) : null;
 function fail(res,error) { if(!error.status || error.status>=500) console.error('Gestión:',error.code || error.name); return res.status(error.status || 500).json({ error:error.status ? error.message : 'No pudimos completar la operación. Intenta nuevamente.' }); }
 function invalid(message,status=400) { const error = new Error(message); error.status=status; throw error; }

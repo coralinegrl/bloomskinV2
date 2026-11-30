@@ -39,7 +39,7 @@ async function run() {
   const all = Array.isArray(products) ? products : products.productos;
   const normal = all.find(p=>p.nombre==='Serum piel sensible'), variant = all.find(p=>p.nombre==='Labial con tipos');
   assert(normal && variant, 'QA products missing');
-  await qa.request().query(`UPDATE productos SET variant_meta_json=N'{"Rosa":{"precio_clp":15000},"Rojo":{"precio_clp":17000}}' WHERE id=${variant.id}`);
+  await qa.request().query(`UPDATE productos SET variant_meta_json=N'{"Rosa":{"precio_clp":15000},"Rojo":{"precio_clp":17000}}',costs_json=N'{"base_clp":4000,"variants":{"Rosa":3500}}' WHERE id=${variant.id}`);
   const contact = {nombre:'Compradora QA', email:'qa@example.invalid',rut:'12.345.678-5',telefono:'+56912345678'};
   const guest = await api('/checkout/session',contact); assert.equal(guest.status,200,JSON.stringify(guest.data));
   const token = guest.data.token;
@@ -56,6 +56,8 @@ async function run() {
   assert.equal(created.status,201,JSON.stringify(created.data));
   assert.equal(created.data.total_clp,15000,'Server must use variant price');
   const order=created.data;
+  const financeSnapshot=(await qa.request().input('id',sql.Int,order.id).query('SELECT cost_total_clp,fee_clp FROM order_financials WHERE pedido_id=@id')).recordset[0];
+  assert.equal(Number(financeSnapshot.cost_total_clp),3500,'Guest checkout must snapshot variant costs inside the order transaction');assert.equal(Number(financeSnapshot.fee_clp),0);
   assert.equal((await api(`/pedidos/${order.id}/access`,null,order.access_token)).status,200);
   assert.equal((await api(`/pedidos/${order.id+1}/access`,null,order.access_token)).status,403,'Order token must be scoped');
   const second=await api('/checkout/session',contact);

@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { sanitizeProductAttributes } = require('./productAttributes');
+const { sanitizeDetails, sanitizeCosts } = require('./productCommerce');
 
 const catalogPath = path.resolve(__dirname, '../../../database/catalogo-2026.json');
 
@@ -19,6 +20,8 @@ function sanitizeProduct(product, index = 0) {
       .filter(Boolean);
 
   return {
+    details: sanitizeDetails(product.details),
+    costs: sanitizeCosts(product.costs, product.usa_tonos ? tonos : []),
     publication_status: product.publication_status === 'draft' ? 'draft' : 'published',
     ...sanitizeProductAttributes(product),
     marca: product.marca,

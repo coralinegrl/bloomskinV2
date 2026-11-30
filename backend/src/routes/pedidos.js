@@ -237,6 +237,7 @@ async function adjustProductStock(transaction, { productoId, cantidad, tonoSelec
 }
 
 async function ensurePedidosSchema(pool) {
+  await require('../lib/productCommerce').ensureCommerceSchema(pool);
   await ensureDiscountSchema(pool);
   await pool.request().batch(`
     IF COL_LENGTH('pedidos', 'origen') IS NULL
@@ -1254,6 +1255,7 @@ router.post('/', requireCheckoutAuth, async (req, res) => {
         `);
     }
 
+    await require('../lib/commerceFinance').captureOrderFinance(transaction, pedidoId);
     await new sql.Request(transaction)
       .input('reservation_id', sql.Int, activeReservation.id)
       .query(`
@@ -1485,6 +1487,7 @@ router.post('/manual', requireAdminAuth, async (req, res) => {
       }
     }
 
+    await require('../lib/commerceFinance').captureOrderFinance(transaction, pedidoId);
     await transaction.commit();
     transactionClosed = true;
     res.status(201).json({
