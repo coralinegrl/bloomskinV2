@@ -594,12 +594,15 @@ function formatReviewDate(value) {
   color: var(--rose-dark);
 }
 .add-btn {
+  min-height: 52px;
+  padding: 12px 16px;
+  line-height: 1.4;
   border: none;
   background: var(--rose-dark);
   color: white;
   border-radius: 999px;
-  font-size: 12px;
-  letter-spacing: .1em;
+  font-size: 14px;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 .detail-notes {

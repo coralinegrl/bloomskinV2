@@ -32,6 +32,7 @@ const report={summary:{sales_clp:21000,product_revenue_clp:19000,estimated_contr
    try{
     const page=await context.newPage();page.setDefaultTimeout(12000);page.on('pageerror',error=>errors.push(error.message));page.on('dialog',dialog=>dialog.accept())
     await page.goto(base+'/producto/9901',{waitUntil:'networkidle'});await page.locator('.detail-card h1').waitFor()
+    assert((await page.locator('.detail-actions .add-btn').boundingBox()).height>=51,'The main purchase button must keep its touch height on mobile')
     const info=page.getByRole('region',{name:'Ficha del producto'});await info.waitFor();await info.getByText('30 ml',{exact:true}).waitFor();await info.getByText('Gel ligero',{exact:true}).waitFor()
     await info.locator('summary').filter({hasText:'Ingredientes'}).click();await info.locator('summary').filter({hasText:'Precauciones'}).click();assert.equal(await info.locator('script').count(),0);await info.getByText(product.details.precauciones,{exact:true}).waitFor()
     await page.locator('.product-delivery').getByText('Repartos los sábados o domingos, previa coordinación.',{exact:true}).waitFor()
