@@ -10,3 +10,25 @@ html[data-season='christmas'] .product-card .badge-hot{background:#315b47;color:
 html[data-season='christmas'] .product-card .add-to-cart{background:#fff4f6;border-color:#deb1c1;color:#932c49}
 html[data-season='christmas'] .product-card .add-to-cart:hover:not(:disabled){background:#a73756;color:white}
 html[data-season='christmas'] .section-tag{color:#315b47}
+html[data-season='christmas'] .product-gift-mark{transform-origin:50% 75%}
+html[data-season='christmas'] .christmas-gifts .product-gift-mark,
+html[data-season='christmas'] #mas-vendidos .product-gift-mark{animation:christmas-gift-wiggle 7s ease-in-out infinite}
+html[data-season='christmas'] .product-card:nth-child(even) .product-gift-mark{animation-delay:-3s}
+html[data-season='christmas'] .product-card:hover .product-gift-mark{animation:christmas-gift-wiggle 1s ease-in-out;animation-delay:0s}
+html[data-season='christmas'] .logo-season .lucide-star-icon{animation:christmas-star-twinkle 5s ease-in-out infinite}
+html[data-season-motion='paused'] [data-season-animate],
+html[data-season-motion='paused'] .product-gift-mark,
+html[data-season-motion='paused'] .logo-season .lucide-star-icon,
+html[data-season-motion='paused'] .announcement-track{animation-play-state:paused!important}
+html[data-season='christmas']:has([role='dialog']) [data-season-animate],
+html[data-season='christmas']:has([role='dialog']) .product-gift-mark,
+html[data-season='christmas']:has([role='dialog']) .logo-season .lucide-star-icon,
+html[data-season='christmas']:has([role='dialog']) .announcement-track{animation-play-state:paused!important}
+@keyframes christmas-gift-wiggle{0%,76%,100%{transform:rotate(0)}81%{transform:rotate(-12deg)}86%{transform:rotate(9deg)}91%{transform:rotate(-5deg)}}
+@keyframes christmas-star-twinkle{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce){
+  html[data-season='christmas'] [data-season-animate],
+  html[data-season='christmas'] .product-gift-mark,
+  html[data-season='christmas'] .logo-season .lucide-star-icon,
+  html[data-season='christmas'] .announcement-track{animation:none!important}
+}

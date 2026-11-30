@@ -1,21 +1,32 @@
 <template>
   <section class="christmas-hero" aria-labelledby="christmas-title">
     <picture class="christmas-hero-picture"><source media="(max-width:600px)" srcset="/seasonal/bloomskin-christmas-mobile-2026.jpg"><img class="christmas-hero-photo" src="/seasonal/bloomskin-christmas-2026.jpg" alt="" width="1774" height="887" fetchpriority="high" decoding="async"></picture>
+    <ChristmasSnow />
+    <ChristmasAccent compact class="christmas-hero-ornaments" />
     <div class="christmas-hero-inner">
       <div class="christmas-hero-copy">
         <p class="christmas-eyebrow"><Gift :size="17" aria-hidden="true"/> Un diciembre muy Bloomskin</p>
         <h1 id="christmas-title">Navidad en<br><em>Bloomskin</em></h1>
         <p class="christmas-description">Un poquito de glow para regalar.<br>Y otro poquito para ti.</p>
-        <div class="christmas-hero-actions"><a href="#regalitos-navidad" class="christmas-primary">Encontrar mi regalito <ArrowDown :size="18" aria-hidden="true"/></a><RouterLink to="/catalogo" class="christmas-secondary">Ver todo el catálogo <ArrowUpRight :size="17" aria-hidden="true"/></RouterLink></div>
+        <div class="christmas-hero-actions"><a href="#regalitos-navidad" class="christmas-primary">Encontrar mi regalito <ArrowDown :size="18" data-season-animate aria-hidden="true"/></a><RouterLink to="/catalogo" class="christmas-secondary">Ver todo el catálogo <ArrowUpRight :size="17" aria-hidden="true"/></RouterLink></div>
         <p v-if="deliveryNote" class="christmas-delivery"><Truck :size="17" aria-hidden="true"/><span>{{ deliveryNote }}</span></p>
         <RouterLink v-else to="/envios" class="christmas-shipping">Consulta tiempos y opciones de envío <ArrowUpRight :size="14" aria-hidden="true"/></RouterLink>
       </div>
     </div>
+    <button class="christmas-motion-control" type="button" :aria-label="motionLabel" :title="motionLabel" :aria-pressed="storeConfig.christmasMotionPaused" @click="storeConfig.toggleChristmasMotion()">
+      <Play v-if="storeConfig.christmasMotionPaused" :size="17" aria-hidden="true"/><Pause v-else :size="17" aria-hidden="true"/>
+    </button>
   </section>
 </template>
 <script setup>
 import {RouterLink} from 'vue-router'
-import {Gift,ArrowDown,ArrowUpRight,Truck} from 'lucide-vue-next'
+import {computed} from 'vue'
+import {Gift,ArrowDown,ArrowUpRight,Truck,Pause,Play} from 'lucide-vue-next'
+import ChristmasAccent from './ChristmasAccent.vue'
+import ChristmasSnow from './ChristmasSnow.vue'
+import {useStoreConfig} from '../../stores/storeConfig.js'
+const storeConfig=useStoreConfig()
+const motionLabel=computed(()=>storeConfig.christmasMotionPaused?'Activar animaciones navideñas':'Pausar animaciones navideñas')
 defineProps({deliveryNote:{type:String,default:''}})
 </script>
 <style scoped>
@@ -23,6 +34,16 @@ defineProps({deliveryNote:{type:String,default:''}})
 .christmas-hero-picture{position:absolute;inset:0;z-index:-1}.christmas-hero-photo{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .christmas-hero-inner{width:100%;max-width:1264px;margin:0 auto;padding:42px 24px}
 .christmas-hero-copy{max-width:540px}
+.christmas-hero-inner{position:relative;z-index:1;pointer-events:none}.christmas-hero-copy{pointer-events:auto}
+.christmas-hero-ornaments{position:absolute;right:max(28px,calc((100% - 1160px)/2));top:0;width:190px;max-width:190px;height:76px;gap:34px}
+.christmas-hero-ornaments :deep(.christmas-ornament){padding-top:27px}.christmas-hero-ornaments :deep(.christmas-ornament::before){height:23px}.christmas-hero-ornaments :deep(svg){width:28px;height:28px}
+.christmas-hero-ornaments :deep(.christmas-ornament--1){padding-top:16px}.christmas-hero-ornaments :deep(.christmas-ornament--1::before){height:12px}
+.christmas-motion-control{position:absolute;right:18px;bottom:14px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border:1px solid #d7a8ba;border-radius:50%;background:#fff9fbed;color:#86334f;cursor:pointer;transition:background .2s}
+.christmas-motion-control:hover{background:#fff}.christmas-motion-control:focus-visible{outline:2px solid #315b47;outline-offset:3px}
+.christmas-primary svg{animation:christmas-arrow 3.6s ease-in-out infinite}
+@keyframes christmas-arrow{0%,65%,100%{transform:translateY(0)}78%{transform:translateY(4px)}88%{transform:translateY(0)}}
+@media(max-width:600px){.christmas-hero-ornaments{right:8px;max-width:90px;width:90px;gap:12px}.christmas-hero-ornaments :deep(.christmas-ornament:last-child){display:none}.christmas-hero-ornaments :deep(svg){width:20px;height:20px}.christmas-motion-control{right:12px;bottom:12px}}
+@media(prefers-reduced-motion:reduce){.christmas-motion-control{display:none}}
 .christmas-eyebrow{display:flex;gap:9px;align-items:center;color:#305942;font-size:13px;font-weight:600;margin:0 0 16px;letter-spacing:0}
 h1{font-family:'Cormorant Garamond',serif;font-size:66px;font-weight:400;line-height:.99;margin:0;color:#57283a;letter-spacing:0}
 h1 em{color:#a62e50;font-weight:400}

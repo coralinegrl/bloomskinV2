@@ -1,0 +1,72 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const {chromium,webkit}=require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
+const base=process.env.QA_BASE_URL || 'http://127.0.0.1:4186';
+const output=fs.mkdtempSync(path.join(os.tmpdir(),'bloomskin-christmas-motion-'));
+const widths=process.env.QA_WIDTHS?process.env.QA_WIDTHS.split(',').map(Number):[320,390,768,1440];
+const products=[1,2,3,4].map(id=>({id:9900+id,nombre:`Regalo Bloomskin ${id}`,marca:'Bloomskin QA',categoria:'Serums',precio_clp:10000,stock:4,badge:'hot',imagen_url:'/catalogo/catalogo-001.png',usa_tonos:false,tonos:[],variant_meta:{},resenas:0}));
+(async()=>{
+  const original=await fetch(base+'/api/settings/site').then(r=>r.json());
+  for(const [engine,launch] of [[chromium,{executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'}],[webkit,{}]]){
+    const browser=await engine.launch({...launch,headless:true,timeout:30000});
+    try{for(const width of widths){
+      const context=await browser.newContext({viewport:{width,height:width===320?640:900},reducedMotion:'no-preference'});
+      let active=true;
+      const settings=structuredClone(original);
+      settings.operations={...settings.operations,christmas_enabled:true,christmas_ends_at:'2026-12-26T03:00:00.000Z'};
+      settings.home.sections.news=false;settings.seo.ga_measurement_id='';
+      const writes=[],errors=[];
+      await context.route(url=>url.pathname.startsWith('/api/'),async route=>{
+        const request=route.request(),p=new URL(request.url()).pathname;let body=[];
+        if(!['GET','HEAD','OPTIONS'].includes(request.method()))writes.push(p);
+        if(p==='/api/settings/site')body={...settings,operations:{...settings.operations,christmas_enabled:active},season:{server_now:active?'2026-12-01T12:00:00.000Z':'2026-12-26T03:00:00.000Z'}};
+        else if(p==='/api/productos')body=products;
+        else if(p==='/api/flow/config')body={enabled:false};
+        await route.fulfill({json:body});
+      });
+      const page=await context.newPage();page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(e.message));
+      await page.goto(base,{waitUntil:'networkidle'});
+      const snow=page.locator('.christmas-snowflake').first();
+      await page.locator('.christmas-snow--visible').waitFor();
+      assert.equal(await page.locator('.christmas-light').count(),24);
+      assert.equal(await page.locator('.christmas-hero-photo').evaluate(el=>el.complete&&el.naturalWidth>0),true);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      const heroBox=await page.locator('.christmas-hero').boundingBox();
+      assert.ok(heroBox.y+heroBox.height<(width===320?640:900),'next section remains visible');
+      const before=await snow.evaluate(el=>getComputedStyle(el).transform);
+      await page.waitForTimeout(350);
+      assert.notEqual(await snow.evaluate(el=>getComputedStyle(el).transform),before,'snow actually moves');
+      await page.screenshot({path:path.join(output,`${engine.name()}-${width}.png`)});
+      await page.getByRole('button',{name:'Pausar animaciones navideñas',exact:true}).click();
+      assert.equal(await snow.evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
+      assert.equal(await page.locator('.christmas-light').first().evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
+      const frozen=await snow.evaluate(el=>getComputedStyle(el).transform);
+      await page.waitForTimeout(250);assert.equal(await snow.evaluate(el=>getComputedStyle(el).transform),frozen);
+      await page.reload({waitUntil:'networkidle'});
+      await page.getByRole('button',{name:'Activar animaciones navideñas',exact:true}).waitFor();
+      assert.equal(await snow.evaluate(el=>getComputedStyle(el).animationPlayState),'paused','pause preference survives reload');
+      await page.getByRole('button',{name:'Activar animaciones navideñas',exact:true}).click();
+      await page.locator('.christmas-snow--visible').waitFor();
+      assert.equal(await snow.evaluate(el=>getComputedStyle(el).animationPlayState),'running');
+      await page.getByRole('button',{name:'Carrito',exact:true}).filter({visible:true}).click();
+      await page.getByRole('dialog',{name:'Carrito de compras'}).waitFor();
+      assert.equal(await page.locator('.christmas-light').first().evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
+      await page.getByRole('button',{name:'Cerrar carrito',exact:true}).click();
+      await page.locator('.footer-christmas').scrollIntoViewIfNeeded();
+      await page.waitForFunction(()=>!document.querySelector('.christmas-snow--visible'));
+      assert.equal(await snow.evaluate(el=>getComputedStyle(el).animationPlayState),'paused','offscreen snow pauses');
+      await page.evaluate(()=>scrollTo(0,0));
+      await page.emulateMedia({reducedMotion:'reduce'});
+      assert.equal(await page.locator('.christmas-snow').isVisible(),false);
+      assert.equal(await page.locator('.christmas-light').first().evaluate(el=>getComputedStyle(el).animationName),'none');
+      assert.equal(await page.getByRole('button',{name:'Pausar animaciones navideñas',exact:true}).isVisible(),false);
+      active=false;await page.reload({waitUntil:'networkidle'});
+      await page.locator('.hero-title').waitFor();
+      assert.equal(await page.locator('[data-christmas-decoration]').count(),0);
+      assert.equal(await page.locator('html').getAttribute('data-season-motion'),null);
+      assert.deepEqual(errors,[]);assert.deepEqual(writes,[]);
+      console.log(`PASS ${engine.name()} ${width}: visible motion, pause/reload/resume, dialog pause, offscreen pause, reduced motion, normal restoration`);
+      await context.close();
+    }}finally{await browser.close()}
+  }
+  console.log('Christmas motion screenshots: '+output);
+})().catch(error=>{console.error(error);process.exitCode=1});

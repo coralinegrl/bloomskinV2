@@ -90,6 +90,7 @@
         <RouterLink v-if="showAdminLink" to="/admin/login" class="admin-link" title="Admin" @click="closeMobileMenu">Panel</RouterLink>
       </div>
     </div>
+    <ChristmasLights v-if="storeConfig.christmasActive" />
     <ProductQuickViewModal :product="suggestedProduct" @close="suggestedProduct = null" />
   </header>
 </template>
@@ -101,6 +102,7 @@ import { Menu, X, Gift, TreePine, Star } from 'lucide-vue-next'
 import {useStoreConfig} from '../../stores/storeConfig.js'
 import ProductSearch from './ProductSearch.vue'
 import ProductQuickViewModal from './ProductQuickViewModal.vue'
+import ChristmasLights from './ChristmasLights.vue'
 const storeConfig=useStoreConfig()
 
 const props = defineProps({

@@ -30,9 +30,11 @@ const ui = useUiStore()
 const router = useRouter()
 const route = useRoute()
 function updateSeasonClock(){storeConfig.tick()}
-watch([()=>storeConfig.christmasActive,()=>route.path],([active,path])=>{
+watch([()=>storeConfig.christmasActive,()=>route.path,()=>storeConfig.christmasMotionPaused],([active,path,paused])=>{
   if(active && !String(path).startsWith('/admin'))document.documentElement.dataset.season='christmas'
   else delete document.documentElement.dataset.season
+  if(active && !String(path).startsWith('/admin'))document.documentElement.dataset.seasonMotion=paused?'paused':'running'
+  else delete document.documentElement.dataset.seasonMotion
 },{immediate:true})
 const siteSettings = ref({
   seo: {
@@ -159,6 +161,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('focus',updateSeasonClock)
   document.removeEventListener('visibilitychange',updateSeasonClock)
   delete document.documentElement.dataset.season
+  delete document.documentElement.dataset.seasonMotion
   window.removeEventListener('focus',loadSiteSettings)
   clearInterval(settingsRefresh)
   window.removeEventListener(adminUnauthorizedEvent, handleAdminUnauthorized)

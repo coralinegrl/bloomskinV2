@@ -77,6 +77,10 @@ El interruptor se encuentra en **Admin > Mi tienda > Navidad Bloomskin**. El mod
 
 Los iconos de temporada aparecen en la marca, anuncios, secciones, tarjetas de productos, carrito y pie de página. En escritorio, la navegación ocupa una fila propia debajo de la marca y la búsqueda. Las pruebas de espaciado y legibilidad están en `frontend/tests/festiveLayout.browser.cjs`.
 
+La guirnalda del encabezado ilumina suavemente, los adornos colgantes se balancean y en la foto de portada caen copos y estrellas. Los indicadores de regalo y la flecha de la portada tienen movimientos suaves. El botón de pausa de la portada detiene las animaciones y recuerda la preferencia local, sin modificar la configuración de la tienda. Se respeta `prefers-reduced-motion`, la nieve y los adornos fuera de pantalla se pausan y al abrir un diálogo se detiene la decoración de fondo. No hay nieve sobre textos, filtros o botones de compra.
+
+`frontend/tests/christmasMotion.browser.cjs` comprueba movimiento real, pausa persistente, reanudación, diálogos, ahorro fuera de pantalla, preferencia de movimiento reducido y regreso al diseño normal en Chromium y WebKit, a 320, 390, 768 y 1440 px. No crea pedidos ni modifica ajustes reales.
+
 El cierre es el **26 de diciembre de 2026 a las 00:00 en America/Santiago** (`2026-12-26T03:00:00.000Z`). Se comprueba en el servidor y en las pestañas abiertas con un reloj sincronizado al servidor. El mantenimiento persiste el interruptor apagado. La portada y los contenidos originales no se sustituyen.
 
 Las fotos decorativas de campaña fueron generadas con la herramienta integrada `image_gen` y optimizadas a JPEG. Recursos: `frontend/public/seasonal/bloomskin-christmas-2026.jpg` y `bloomskin-christmas-mobile-2026.jpg`. Los prompts completos y su procedencia están en `frontend/public/seasonal/christmas-2026.asset.json`.
