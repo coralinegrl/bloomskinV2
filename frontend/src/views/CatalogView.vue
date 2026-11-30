@@ -15,9 +15,9 @@
 
     <section class="catalog-hero">
       <div>
-        <div class="section-tag">Catálogo Bloomskin</div>
-        <h1>Tu próximo favorito</h1>
-        <p>Skincare y maquillaje coreano para tu rutina.</p>
+        <div class="section-tag">{{ storeConfig.christmasActive ? 'Navidad Bloomskin' : 'Catálogo Bloomskin' }}</div>
+        <h1>{{ storeConfig.christmasActive ? 'Regalos y favoritos' : 'Tu próximo favorito' }}</h1>
+        <p>{{ storeConfig.christmasActive ? 'Un detalle para regalar o un favorito para tu rutina.' : 'Skincare y maquillaje coreano para tu rutina.' }}</p>
       </div>
     </section>
 
@@ -133,6 +133,8 @@ import AnnouncementBar from '../components/ui/AnnouncementBar.vue'
 import { useCartStore } from '../stores/cart.js'
 import { useCustomerAuthStore } from '../stores/customerAuth.js'
 import { useUiStore } from '../stores/ui.js'
+import {useStoreConfig} from '../stores/storeConfig.js'
+const storeConfig=useStoreConfig()
 
 const route = useRoute()
 const router = useRouter()

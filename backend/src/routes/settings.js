@@ -3,7 +3,9 @@ const { requireAdminAuth } = require('../middleware/auth');
 const { readSettings, writeSettings, sanitizeHomeSettings, sanitizeSiteSettings } = require('../lib/siteSettings');
 
 router.get('/site', (_req, res) => {
-  res.json(readSettings());
+  const site = readSettings();
+  res.set('Cache-Control', 'no-store');
+  res.json({ ...site, season: require('../lib/season').seasonStatus(site.operations) });
 });
 
 router.get('/home', (_req, res) => {
@@ -15,7 +17,10 @@ router.put('/site', requireAdminAuth, (req, res) => {
   try {
     const current = readSettings();
     const input = req.body || {};
-    const site = sanitizeSiteSettings({ ...input, operations:input.operations === undefined ? current.operations : input.operations });
+    if(input.operations !== undefined && (!input.operations || typeof input.operations !== 'object' || Array.isArray(input.operations))) {
+      return res.status(400).json({error:'La configuración de la tienda debe ser un objeto válido.'});
+    }
+    const site = sanitizeSiteSettings({ ...input, operations:{ ...current.operations, ...(input.operations === undefined ? {} : input.operations) } });
     require('../lib/adminFiles').saveRevision(current, req.user.id);
     writeSettings(site);
     res.json({ ok: true, site });

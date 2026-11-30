@@ -15,6 +15,7 @@ import {computed} from 'vue'
 import {useStoreConfig} from '../../stores/storeConfig.js'
 const config=useStoreConfig()
 const items = computed(()=>[
+  ...(config.christmasActive ? ['Navidad en Bloomskin','Regalitos de K-Beauty para compartir'] : []),
   config.operations.free_shipping_enabled && config.operations.delivery_enabled ? `Envío gratis desde $${Number(config.operations.free_shipping_threshold).toLocaleString('es-CL')}` : '',
   config.operations.delivery_enabled ? config.operations.national_enabled ? 'Envíos a todo Chile continental' : `Despacho local en ${config.operations.pickup_city}` : '',
   'Skincare coreano 100% original',

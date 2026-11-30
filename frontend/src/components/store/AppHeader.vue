@@ -38,6 +38,7 @@
       <nav id="store-navigation" class="header-nav" :class="{ open: mobileMenuOpen }" aria-label="Navegación principal">
         <RouterLink class="nav-link" :to="homeTo" @click="closeMobileMenu">Inicio</RouterLink>
         <RouterLink class="nav-link" :to="catalogTo" @click="closeMobileMenu">Catálogo</RouterLink>
+        <RouterLink v-if="storeConfig.christmasActive" class="nav-link christmas-nav-link" active-class="" exact-active-class="" :to="{path:'/',hash:'#regalitos-navidad'}" @click="closeMobileMenu"><Gift :size="15" aria-hidden="true"/> Regalitos</RouterLink>
         <RouterLink class="nav-link" to="/contacto" @click="closeMobileMenu">Contáctanos</RouterLink>
         <RouterLink class="nav-link" to="/quienes-somos" @click="closeMobileMenu">Quiénes somos</RouterLink>
         <RouterLink class="nav-link" to="/envios" @click="closeMobileMenu">Envíos</RouterLink>
@@ -106,7 +107,9 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { Menu, X } from 'lucide-vue-next'
+import { Menu, X, Gift } from 'lucide-vue-next'
+import {useStoreConfig} from '../../stores/storeConfig.js'
+const storeConfig=useStoreConfig()
 
 const props = defineProps({
   searchTerm: { type: String, default: '' },
@@ -153,6 +156,7 @@ function emitSearchSubmit() {
 </script>
 
 <style scoped>
+.nav-link.christmas-nav-link{display:inline-flex;align-items:center;gap:5px;color:#315b47}
 .app-header {
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(16px);

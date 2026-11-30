@@ -1,4 +1,5 @@
 const defaults = {
+  christmas_enabled: false, christmas_ends_at: require('./season').CHRISTMAS_END, christmas_delivery_note: '',
   accepting_orders: true, pause_message: 'Estamos preparando novedades. Vuelve pronto.',
   pickup_enabled: true, pickup_address: 'Oficina Lina 210', pickup_city: 'Antofagasta',
   pickup_hours: 'Retiro previa coordinación', delivery_enabled: true, national_enabled: true,
@@ -16,10 +17,14 @@ function integer(value, fallback, max = 10000000) {
 function sanitizeOperations(input = {}) {
   if(!input || typeof input!=='object' || Array.isArray(input)) invalid('La configuración de la tienda debe ser un objeto válido.');
   const result = {};
-  for (const key of ['accepting_orders', 'pickup_enabled', 'delivery_enabled', 'national_enabled', 'free_shipping_enabled']) {
+  for (const key of ['accepting_orders', 'pickup_enabled', 'delivery_enabled', 'national_enabled', 'free_shipping_enabled', 'christmas_enabled']) {
     if (input[key] !== undefined && typeof input[key] !== 'boolean') invalid('Los estados de la tienda deben ser activados o desactivados.');
     result[key] = input[key] ?? defaults[key];
   }
+  const seasonEnd = String(input.christmas_ends_at ?? defaults.christmas_ends_at);
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?(?:Z|[+-]\d{2}:\d{2})$/.test(seasonEnd) || !Number.isFinite(Date.parse(seasonEnd))) invalid('La fecha de término de Navidad debe incluir una zona horaria válida.');
+  result.christmas_ends_at = new Date(seasonEnd).toISOString();
+  result.christmas_delivery_note = text(input.christmas_delivery_note, '', 240);
   for (const [key, max] of [['pickup_address', 200], ['pickup_city', 100], ['pickup_hours', 300], ['pause_message', 400], ['national_carrier', 80]]) {
     result[key] = text(input[key], defaults[key], max);
     if (!result[key]) invalid('Completa la dirección, ciudad, horario, transportista y mensaje de la tienda.');

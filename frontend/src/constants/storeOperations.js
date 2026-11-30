@@ -1,4 +1,5 @@
 export const defaultOperations={
+  christmas_enabled:false,christmas_ends_at:'2026-12-26T03:00:00.000Z',christmas_delivery_note:'',
   accepting_orders:true,pause_message:'Estamos preparando novedades. Vuelve pronto.',
   pickup_enabled:true,pickup_address:'Oficina Lina 210',pickup_city:'Antofagasta',pickup_hours:'Retiro previa coordinación',
   delivery_enabled:true,national_enabled:true,national_carrier:'Blue Express',national_fee:3990,

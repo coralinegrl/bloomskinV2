@@ -19,15 +19,21 @@ import { useCustomerAuthStore } from './stores/customerAuth.js'
 import { useUiStore } from './stores/ui.js'
 import {useStoreConfig} from './stores/storeConfig.js'
 import {isContentPreview} from './utils/contentPreview.js'
+import './seasonal.css'
 const storeConfig=useStoreConfig(),previewMode=isContentPreview
 function closePreview(){window.close()}
-let settingsRefresh
+let settingsRefresh,seasonClock
 
 const adminAuth = useAuthStore()
 const customerAuth = useCustomerAuthStore()
 const ui = useUiStore()
 const router = useRouter()
 const route = useRoute()
+function updateSeasonClock(){storeConfig.tick()}
+watch([()=>storeConfig.christmasActive,()=>route.path],([active,path])=>{
+  if(active && !String(path).startsWith('/admin'))document.documentElement.dataset.season='christmas'
+  else delete document.documentElement.dataset.season
+},{immediate:true})
 const siteSettings = ref({
   seo: {
     site_name: 'Bloomskin',
@@ -141,11 +147,18 @@ onMounted(() => {
   window.addEventListener(adminUnauthorizedEvent, handleAdminUnauthorized)
   window.addEventListener(clientUnauthorizedEvent, handleClientUnauthorized)
   void loadSiteSettings()
+  seasonClock=setInterval(updateSeasonClock,1000)
+  window.addEventListener('focus',updateSeasonClock)
+  document.addEventListener('visibilitychange',updateSeasonClock)
   window.addEventListener('focus',loadSiteSettings)
   settingsRefresh=setInterval(()=>{if(document.visibilityState==='visible')void loadSiteSettings()},60000)
 })
 
 onBeforeUnmount(() => {
+  clearInterval(seasonClock)
+  window.removeEventListener('focus',updateSeasonClock)
+  document.removeEventListener('visibilitychange',updateSeasonClock)
+  delete document.documentElement.dataset.season
   window.removeEventListener('focus',loadSiteSettings)
   clearInterval(settingsRefresh)
   window.removeEventListener(adminUnauthorizedEvent, handleAdminUnauthorized)

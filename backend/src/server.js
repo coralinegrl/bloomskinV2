@@ -106,8 +106,12 @@ getPool()
     await require('./lib/orderAlerts').ensureAlertSchema(pool);
     await resenasRouter.ensureReviewsSchema(pool);
     await require('./lib/managementSchema').ensureManagementSchema(pool);
+    try { require('./lib/season').expireChristmas(); }
+    catch (err) { console.error('No se pudo actualizar el modo de temporada:', err.code || err.name); }
     pedidosRouter.runOrderMaintenance().catch(err => console.error('No se pudo completar el mantenimiento inicial:', err.message));
     setInterval(() => {
+      try { require('./lib/season').expireChristmas(); }
+      catch (err) { console.error('No se pudo actualizar el modo de temporada:', err.code || err.name); }
       pedidosRouter.runOrderMaintenance().catch(err => {
         console.error('No se pudo ejecutar el mantenimiento de pedidos:', err.message);
       });

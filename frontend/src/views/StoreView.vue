@@ -13,7 +13,8 @@
       @category-select="selectCategory"
     />
 
-    <section class="hero">
+    <ChristmasHero v-if="storeConfig.christmasActive" :delivery-note="storeConfig.operations.christmas_delivery_note"/>
+    <section v-else class="hero">
       <div class="hero-left">
         <div class="hero-tag">{{ homeContent.hero.tag }}</div>
         <h1 class="hero-title">{{ homeContent.hero.title }}<br /><em>{{ homeContent.hero.emphasis }}</em></h1>
@@ -51,6 +52,7 @@
       </div>
     </section>
 
+    <ChristmasGifts v-if="storeConfig.christmasActive" :products="productos" :loading="productsLoading" @quick-view="openQuickView"/>
     <div class="promo-band">
       <component
         :is="promoIconKey(promo.icon) === 'whatsapp' ? 'a' : 'div'"
@@ -301,6 +303,8 @@ import ProductQuickViewModal from '../components/store/ProductQuickViewModal.vue
 import StarRating from '../components/store/StarRating.vue'
 import StoreFooter from '../components/store/StoreFooter.vue'
 import AnnouncementBar from '../components/ui/AnnouncementBar.vue'
+import ChristmasHero from '../components/store/ChristmasHero.vue'
+import ChristmasGifts from '../components/store/ChristmasGifts.vue'
 import { useCartStore } from '../stores/cart.js'
 import { useCustomerAuthStore } from '../stores/customerAuth.js'
 import { useUiStore } from '../stores/ui.js'
@@ -311,6 +315,7 @@ const cart = useCartStore()
 const customerAuth = useCustomerAuthStore()
 
 const productos = ref([])
+const productsLoading = ref(true)
 const siteSettings = ref({
   home: {
     hero: {
@@ -487,6 +492,7 @@ async function loadStoreData() {
       categoria: normalizeCategory(product.categoria),
     }))
     siteSettings.value = settingsData || siteSettings.value
+    productsLoading.value = false
     if (sectionVisibility.value.reviews) await loadHomeReviews()
     if (!sectionVisibility.value.news) return
     newsLoading.value = true
@@ -501,6 +507,8 @@ async function loadStoreData() {
   } catch (error) {
     console.error('Error cargando home', error)
     ui.error('No pudimos cargar la portada. Intenta nuevamente.')
+  } finally {
+    productsLoading.value = false
   }
 }
 

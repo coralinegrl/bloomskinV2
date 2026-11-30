@@ -88,6 +88,15 @@ const router = createRouter({
   routes,
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) return savedPosition
+    if(to.hash==='#regalitos-navidad')return new Promise(resolve=>{
+      let attempts=0
+      const locate=()=>{
+        if(document.getElementById('regalitos-navidad'))return resolve({el:to.hash,top:110,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'})
+        if(++attempts>=30)return resolve({top:0})
+        setTimeout(locate,50)
+      }
+      locate()
+    })
     if (to.name === 'catalog' && from.name === 'catalog') return false
     return { top: 0 }
   },

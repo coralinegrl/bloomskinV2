@@ -1,0 +1,13 @@
+html[data-season='christmas']{
+  --rose-dark:#a73756;--rose:#c25e7a;--blush:#f2ced9;--blush-light:#fff3f6;
+  --sage:#bfd7c8;--sage-light:#edf5ef;--line-soft:#ead2db;
+}
+html[data-season='christmas'] body{background:#fffdfd}
+html[data-season='christmas'] .announcement-bar{background:#315b47;border-bottom-color:#315b47}
+html[data-season='christmas'] .app-header{border-bottom-color:#e6c6d1}
+html[data-season='christmas'] .app-header .logo-text{color:#a73756}
+html[data-season='christmas'] .product-card .badge-hot{background:#315b47;color:white}
+html[data-season='christmas'] .product-card .add-to-cart{background:#fff4f6;border-color:#deb1c1;color:#932c49}
+html[data-season='christmas'] .product-card .add-to-cart:hover:not(:disabled){background:#a73756;color:white}
+html[data-season='christmas'] .section-tag{color:#315b47}
+@media(min-width:1181px){html[data-season='christmas'] .header-nav{display:grid;grid-template-columns:repeat(3,max-content);gap:0 18px;justify-content:start}}
