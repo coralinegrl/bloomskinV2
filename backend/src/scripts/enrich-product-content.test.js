@@ -9,18 +9,40 @@ const product={id:1,nombre:'Product',marca:'Brand',categoria:'Serums',tonos_json
 const snapshot=p=>({...p,content_sha256:contentHash(p)});
 const fixture=()=>({version:1,products:[{ids:[1],status:'verified',note:'Reviewed exact identity.',sources:[{url:'https://www.yesstyle.com/en/info.html/pid.123',checked_at:'2026-12-05'}],descripcion:'New researched description.',details:{contenido:'30 ml',textura:'Gel',paso_rutina:'After toner',modo_uso:'Apply gently.',ingredientes:'Destacados: Glycerin.',precauciones:'External use only.'}}]});
 
-test('every catalog identity is reviewed and ambiguous products are not updated',()=>{
+test('all catalog identities are reviewed and have sourced ingredient information',()=>{
   const products=catalog.map(p=>({...p,descripcion:'Original',details_json:null}));
   const plan=contentPlan(research,products.map(snapshot),products);
   assert.equal(plan.reviewed,171);
-  assert.equal(plan.changes.length,168);
-  assert.deepEqual(plan.pending.sort((a,b)=>a-b),[48,130,155]);
-  assert.equal(plan.partial.length,17);
+  assert.equal(plan.changes.length,171);
+  assert.deepEqual(plan.pending,[]);
+  assert.equal(plan.partial.length,11);
   assert.deepEqual(plan.unreviewed,[]);
   for(const change of plan.changes){
     assert.ok(change.details.modo_uso&&change.details.precauciones);
-    assert.ok(!change.details.ingredientes||change.details.ingredientes.startsWith('Destacados:'));
+    assert.ok(change.details.ingredientes);
   }
+});
+
+test('published content can receive a sourced follow-up without rebasing the original snapshot',()=>{
+  const first=fixture(),change=contentPlan(first,[snapshot(product)],[product]).changes[0];
+  const published={...product,descripcion:change.descripcion,details_json:JSON.stringify(change.details)};
+  const followup=fixture(),row=followup.products[0];row.details.ingredientes='Water, Glycerin, Panthenol.';
+  assert.throws(()=>contentPlan(followup,[snapshot(product)],[published]),/edited after/);
+  row.previously_published_content_sha256=contentHash(published);row.previously_published_revision='6fd7355';
+  assert.equal(contentPlan(followup,[snapshot(product)],[published]).changes.length,1);
+  assert.throws(()=>contentPlan(followup,[snapshot(product)],[{...published,descripcion:'Owner changed this after publication'}]),/edited after/);
+  row.previously_published_content_sha256='invalid';assert.throws(()=>contentPlan(followup,[snapshot(product)],[published]),/audited content hash/);
+});
+
+test('new INCI lists retain version distinctions and makeup summaries never pretend to be full lists',()=>{
+  const get=id=>research.products.find(row=>row.ids.includes(id));
+  assert.deepEqual(research.ingredient_review.full_lists,[17,48,58,68,76,130,155]);
+  for(const id of research.ingredient_review.full_lists){assert.doesNotMatch(get(id).details.ingredientes,/^Destacados:/);assert.match(get(id).details.ingredientes,/envase/);}
+  assert.match(get(17).details.ingredientes,/Ceramide NP/);assert.doesNotMatch(get(17).details.ingredientes,/Lactobionic Acid/);
+  assert.match(get(58).details.ingredientes,/Vigna Radiata/);assert.doesNotMatch(get(58).details.ingredientes,/Homosalate/);
+  assert.match(get(68).details.ingredientes,/versión 2024/);assert.match(get(68).details.ingredientes,/BIOTIN/);
+  assert.match(get(61).details.ingredientes,/NO1 All of Glitter/);assert.match(get(61).details.ingredientes,/NO3 All of Coralpink/);assert.match(get(61).details.ingredientes,/resúmenes/);
+  assert.match(get(79).details.ingredientes,/calamina/);assert.match(get(79).details.ingredientes,/no es la composición completa/);
 });
 
 test('research sources require allowed HTTPS URLs without credentials or lookalikes',()=>{

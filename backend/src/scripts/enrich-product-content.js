@@ -12,6 +12,11 @@ const additionalSources=new Set([
   'https://www.herocosmetics.us/products/mighty-patch-surface',
   'https://salcobrand.cl/products/la-bonita-golden-cocoon-foam-cleanser',
   'https://www.beautyff.com/en/blog/discover-the-most-refreshing-step-of-your-skincare-routine-with-petite-maison-tonic',
+  'https://int.etude.com/shop/category/eye/my-lash-serum-9g/',
+  'https://globalvt-cosmetics.com/products/vt-cica-daily-soothing-mask-30pcs',
+  'https://globalvt-cosmetics.com/products/pdrn-r5-firming-ampoule',
+  'https://purito.com/product/mighty-bamboo-panthenol-cream/',
+  'https://www.ariul.com/global/item/detail/ARTR015/ARTR020',
 ]);
 function validSource(value){
   return validRetailerSource(value)||additionalSources.has(value);
@@ -24,6 +29,7 @@ function contentPlan(manifest,identities,products,strict=true){
   const seen=new Set(),changes=[],pending=[],partial=[];
   for(const row of manifest.products){
     if(!['verified','partial','pending'].includes(row.status)||!Array.isArray(row.ids)||!row.ids.length||typeof row.note!=='string'||!row.note.trim())throw Error('Each research row needs a status, identities and review note');
+    if(row.previously_published_content_sha256!==undefined&&(!/^[a-f0-9]{64}$/.test(row.previously_published_content_sha256)||!/^[a-f0-9]{7,40}$/.test(row.previously_published_revision||'')))throw Error('Published revisions need an audited content hash and Git revision');
     if(row.categoria_correcta!==undefined&&(row.status==='pending'||!categories.has(row.categoria_correcta)))throw Error('Category corrections require a researched identity and an existing category');
     if(row.status!=='pending'){
       if(!Array.isArray(row.sources)||!row.sources.length||row.sources.some(source=>!validSource(source.url)||!/^2026-\d{2}-\d{2}$/.test(source.checked_at)))throw Error('A researched product needs dated retailer evidence');
@@ -42,7 +48,8 @@ function contentPlan(manifest,identities,products,strict=true){
       const details=sanitizeDetails(row.details),description=row.descripcion.trim();
       const category=row.categoria_correcta;
       const equal=description===product.descripcion&&JSON.stringify(details)===JSON.stringify(hydrateCommerce(product).details)&&(!category||category===product.categoria);
-      if(!equal&&before.content_sha256!==contentHash(product))throw Error(`Product ${id} was edited after the research snapshot; do not overwrite owner changes`);
+      const currentHash=contentHash(product);
+      if(!equal&&before.content_sha256!==currentHash&&row.previously_published_content_sha256!==currentHash)throw Error(`Product ${id} was edited after the research snapshot; do not overwrite owner changes`);
       if(row.status==='partial')partial.push(id);
       if(!equal)changes.push({id,nombre:product.nombre,marca:product.marca,descripcion:description,details,...(category?{categoria:category}:{}),before:{descripcion:product.descripcion??null,details_json:product.details_json??null,...(category?{categoria:product.categoria}:{})},sources:row.sources});
     }

@@ -326,26 +326,30 @@
       "ids": [
         79
       ],
-      "status": "partial",
+      "status": "verified",
       "descripcion": "Parches decorativos para cubrir imperfecciones localizadas, con diseños de estrella y corazón. Ayudan a proteger visualmente la zona y evitan manipularla; no sustituyen el tratamiento de lesiones extensas o con signos de infección.",
       "details": {
         "contenido": "30 parches: 15 estrellas y 15 corazones.",
         "textura": "Parche adhesivo.",
         "paso_rutina": "Sobre la zona limpia y seca.",
         "modo_uso": "Lava y seca la zona antes de colocar un parche. Retíralo cuando se vuelva blanco y abultado. Utiliza uno nuevo cuando sea necesario y evita reutilizar el anterior.",
-        "ingredientes": "",
+        "ingredientes": "Destacados: Base hidrocoloide. La marca identifica vitamina C en los parches de estrella y calamina en los de corazón. Este resumen corresponde a los parches Point con formas; no es la composición completa del adhesivo.",
         "precauciones": "No aplicar cerca de los ojos ni sobre piel con una reacción al adhesivo. Si la zona empeora, deja de usarlo y consulta."
       },
       "sources": [
         {
           "url": "https://www.jolse.com/product/ariul-true-ac-point-spot-cover-patch-30-patches/80492/",
           "checked_at": "2026-11-30"
+        },
+        {
+          "url": "https://www.ariul.com/global/item/detail/ARTR015/ARTR020",
+          "checked_at": "2026-12-05"
         }
       ],
-      "missing_fields": [
-        "ingredientes"
-      ],
-      "note": "La ficha no publica la composición del adhesivo; no se inventa una lista de ingredientes."
+      "missing_fields": [],
+      "note": "El fabricante distingue explícitamente las formas corazón/calamina y estrella/vitamina C. No se presenta la composición de un parche transparente distinto como INCI completo de Point.",
+      "previously_published_content_sha256": "cfa26600a04e87ed55ed8b03292f93114877e01e732c42f20f5bf7375ec6c1bc",
+      "previously_published_revision": "6fd7355"
     },
     {
       "ids": [
@@ -764,14 +768,14 @@
       "ids": [
         68
       ],
-      "status": "partial",
+      "status": "verified",
       "descripcion": "Sérum acondicionador de pestañas que ayuda a mantenerlas suaves y con una apariencia cuidada. Es un producto de cuidado cosmético, no una máscara de pestañas ni una garantía de crecimiento o de prevención de la caída.",
       "details": {
         "contenido": "9 g",
         "textura": "Esencia para pestañas con cepillo.",
         "paso_rutina": "Sobre las pestañas limpias, sin maquillaje.",
         "modo_uso": "Después de desmaquillarte, pasa suavemente el cepillo desde la raíz hacia las puntas de las pestañas, sin tocar el interior del ojo. Mantén el aplicador limpio y cierra bien el envase.",
-        "ingredientes": "",
+        "ingredientes": "Fórmula actual de My Lash Serum 9 g (versión 2024):\nWATER, AQUA, EAU, BUTYLENE GLYCOL, GLYCERIN, 1,2-HEXANEDIOL, AMMONIUM ACRYLOYLDIMETHYLTAURATE/VP COPOLYMER, CAPRYLYL GLYCOL, ETHYLHEXYLGLYCERIN, ALCOHOL, PANTHENOL, ZINGIBER OFFICINALE (GINGER) ROOT EXTRACT, BIOTIN, TOCOPHEROL\n\nLa fórmula puede cambiar. Revisa la lista del envase de tu presentación, especialmente si tienes alergias.",
         "precauciones": "Evita el contacto directo con el interior del ojo. Mantén limpio el aplicador y suspende si irrita."
       },
       "sources": [
@@ -782,12 +786,20 @@
         {
           "url": "https://www.yesstyle.com/en/etude-s%C3%A9rum-my-lash/info.html/pid.1038750968",
           "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://int.etude.com/shop/category/eye/my-lash-serum-9g/",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://www.yesstyle.com/en/etude-my-lash-serum/info.html/pid.1129377100",
+          "checked_at": "2026-12-05"
         }
       ],
-      "missing_fields": [
-        "ingredientes"
-      ],
-      "note": "Las fichas de My Lash Serum muestran distintas composiciones/versiones. No se atribuye un INCI sin confirmar el envase del lote vendido."
+      "missing_fields": [],
+      "note": "INCI actual verificado en ETUDE y YesStyle (edición 2024), no versiones antiguas con otra composición. La foto catalogo-068.png muestra un aceite labial de A'PIEU: se conserva la imagen, pero queda registrada la discrepancia para revisión del catálogo.",
+      "previously_published_content_sha256": "45fa8d0454288f665c75e6649a106cabb5bfd3d29bf8406a03ff13944fad5841",
+      "previously_published_revision": "6fd7355"
     },
     {
       "ids": [
@@ -1961,26 +1973,30 @@
       "ids": [
         17
       ],
-      "status": "partial",
+      "status": "verified",
       "descripcion": "Tónico-esencia para aportar hidratación y confort después de la limpieza. Su textura combina absorción de tónico con un acabado más nutritivo que un agua facial ligera; puedes aplicar capas finas si la piel necesita más hidratación.",
       "details": {
         "contenido": "200 ml",
         "textura": "Tónico-esencia hidratante.",
         "paso_rutina": "Después de la limpieza; antes de la crema.",
         "modo_uso": "Después de limpiar, distribuye una cantidad adecuada con un algodón sin frotar. Si la piel está seca, aplica 2 a 3 capas finas, dejando absorber entre ellas. Continúa con crema.",
-        "ingredientes": "",
+        "ingredientes": "Purified Water, Glycerin, Propanediol, Dimethicone, Helianthus Annuus (Sunflower) Seed Oil, Glyceryl Stearate, Xylitol, Sodium Hyaluronate Crosspolymer, Hydrolyzed Glycosaminoglycans, Sodium Hyaluronate, Hydrolyzed Hyaluronic Acid, Hyaluronic Acid, Butylene Glycol, Sorbitan Laurate, Hydroxyethylcellulose, Acetyl Dipeptide-1 Cetyl Ester, Panthenol, Beta-Glucan, Madecassoside, Myristoyl/Palmitoyl Oxostearamide/Arachamide MEA, Ceramide NP, Bis-Capryloyloxypalmitamido Isopropanol, Xylitylglucoside, Anhydroxylitol, Glucose, Allantoin, Polyglyceryl-4 Caprate, Hydroxypropyl Methylcellulose, Carbomer, Sodium Polyacrylate, Caprylic Acid, Raspberry Ketone, Ethylhexylglycerin, Sodium Phytate, Benzyl Glycol, Caprylyl Glycol, 1,2-Hexanediol, Mentha Viridis (Spearmint) Leaf Oil, Mentha Viridis Extract, Citrus Nobilis (Mandarin Orange) Peel Extract, Pelargonium Graveolens Flower Oil, Thymus Vulgaris (Thyme) Oil, Eucalyptus Globulus Leaf Oil, Barosma Betulina Leaf Extract\n\nLa fórmula puede cambiar. Revisa la lista del envase de tu presentación, especialmente si tienes alergias.",
         "precauciones": "Uso externo. Evita el contacto directo con los ojos y suspende si aparece irritación."
       },
       "sources": [
         {
           "url": "https://jolse.com/product/real-barrier-extreme-essence-toner-200ml/66222/",
           "checked_at": "2026-11-30"
+        },
+        {
+          "url": "https://www.yesstyle.com/en/realbarrier-extreme-essence-toner-190ml/info.html/pid.1063200218",
+          "checked_at": "2026-12-05"
         }
       ],
-      "missing_fields": [
-        "ingredientes"
-      ],
-      "note": "No se encontró un INCI coincidente y legible para la versión original; no se usa el de Extreme Essence Toner Light."
+      "missing_fields": [],
+      "note": "INCI de Extreme Essence Toner original (200 ml), no Light. Confirmado en Major Ingredients de YesStyle.",
+      "previously_published_content_sha256": "48c0a226d026cebf8424fc88bc435384276dee548380832b90725474bb192f57",
+      "previously_published_revision": "6fd7355"
     },
     {
       "ids": [
@@ -3290,26 +3306,30 @@
       "ids": [
         58
       ],
-      "status": "partial",
+      "status": "verified",
       "descripcion": "Protector solar SPF50+ PA++++ de textura fluida y acabado hidratante. Esta ficha corresponde a Bio Watery Sun Cream original, no a la versión UV OTC.",
       "details": {
         "contenido": "50 ml",
         "textura": "Crema acuosa ligera.",
         "paso_rutina": "Último paso del cuidado diurno; antes del maquillaje.",
         "modo_uso": "Aplica una cantidad generosa y uniforme en rostro, cuello y zonas expuestas unos 15 minutos antes de salir. Reaplica según envase, especialmente tras sudar o mojarte.",
-        "ingredientes": "",
+        "ingredientes": "Purified Water, Dibutyl Adipate, Propanediol, Ethylhexyl Triazone, Terephthalylidene Dicamphor Sulfonic Acid, Polyglyceryl-3 Distearate, Niacinamide, Tromethamine, Cetearyl Alcohol, 1,2-Hexanediol, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Pentylene Glycol, Polysilicone-15, Vigna Radiata Seed Extract, Gossypium Herbaceum (cotton) Extract, Sophora Flavescens Root Extract, Rheum Palmatum Root/Stalk Extract, Scutellaria Baicalensis Root Extract, Phellodendron Amurense Bark Extract, Oenothera Biennis (evening primrose) Flower Extract, Ulmus Davidiana Root Extract, Pinus Palustris Leaf Extract, Pueraria Lobata Root Extract, Sodium Hyaluronate, Gossypium Herbaceum (cotton) Seed Oil, Polymethylsilsesquioxane, Sodium Polyacryloyldimethyl Taurate, Glyceryl Stearate, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Potassium Cetyl Phosphate, Glycerin, Glyceryl Stearate Citrate, Inulin Lauryl Carbamate, Ammonium Acryloyldimethyltaurate/Vp Copolymer, Ethylhexylglycerin, Adenosine, Butylene Glycol, Tocopherol, Fragrance\n\nLa fórmula puede cambiar. Revisa la lista del envase de tu presentación, especialmente si tienes alergias.",
         "precauciones": "Reaplica según las indicaciones del envase, especialmente tras sudar o mojarte. No reemplaza la sombra ni la ropa protectora."
       },
       "sources": [
         {
           "url": "https://www.yesstyle.com/nl/tocobo-bio-watery-sun/info.html/pid.1114237602",
           "checked_at": "2026-11-30"
+        },
+        {
+          "url": "https://www.yesstyle.com/en/tcuc.GBP/coc.GB/info.html/pid.1114237602",
+          "checked_at": "2026-12-05"
         }
       ],
-      "missing_fields": [
-        "ingredientes"
-      ],
-      "note": "Uso de versión original confirmado; no se transcribe INCI de la versión UV OTC."
+      "missing_fields": [],
+      "note": "INCI original de 50 ml SPF50+ PA++++ en YesStyle; no la reformulación estadounidense Bio Watery Sun Screen de 40 ml.",
+      "previously_published_content_sha256": "338110ed32ea69b476803f7a5d4f08226cc48a2965abba15f7f75ccd50abc8fc",
+      "previously_published_revision": "6fd7355"
     },
     {
       "ids": [
@@ -3365,26 +3385,34 @@
       "ids": [
         61
       ],
-      "status": "partial",
+      "status": "verified",
       "descripcion": "Paleta de nueve sombras con combinaciones de acabados según la versión. Permite crear looks luminosos con shimmer y glitter; los colores y proporción de acabados cambian entre All of Glitter y All of Coral Pink.",
       "details": {
         "contenido": "6,6 g",
         "textura": "Sombras prensadas; acabados según la paleta.",
         "paso_rutina": "Después del cuidado de la piel.",
         "modo_uso": "Aplica suavemente sobre el párpado con las yemas o una herramienta limpia, controlando la cantidad. Selecciona la paleta que quieres antes de comprar.",
-        "ingredientes": "",
+        "ingredientes": "Destacados:\nNO1 All of Glitter: borosilicatos de calcio y aluminio, sílice, polímeros de glitter, mica y dióxido de titanio; algunas sombras también contienen talco.\nNO3 All of Coralpink: mica, talco, borosilicatos, sílice, dimeticona y pigmentos como óxidos de hierro y dióxido de titanio.\nCada uno de los nueve colores tiene su propia composición. Son resúmenes por paleta, no un INCI único común a todas las sombras.\n\nINCI completo por sombra de NO1 All of Glitter:\nhttps://www.yesstyle.com/en/unleashia-glitterpedia-eye-palette-8-types-n-1-all-of-glitter/info.html/pid.1100580255\n\nINCI completo por sombra de NO3 All of Coralpink:\nhttps://www.yesstyle.com/en/unleashia-glitterpedia-eye-palette-7-types-n-3-all-of-coral-pink/info.html/pid.1100580255?cpid=1100580273",
         "precauciones": "Evita el interior del ojo y la línea de agua, especialmente con glitter. No compartir aplicadores y suspender si irrita."
       },
       "sources": [
         {
           "url": "https://www.yesstyle.com/en/unleashia-glitterpedia/info.html/pid.1113711174",
           "checked_at": "2026-11-30"
+        },
+        {
+          "url": "https://www.yesstyle.com/en/unleashia-glitterpedia-eye-palette-8-types-n-1-all-of-glitter/info.html/pid.1100580255",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://www.yesstyle.com/en/unleashia-glitterpedia-eye-palette-7-types-n-3-all-of-coral-pink/info.html/pid.1100580255?cpid=1100580273",
+          "checked_at": "2026-12-05"
         }
       ],
-      "missing_fields": [
-        "ingredientes"
-      ],
-      "note": "Cada sombra y variante tiene composición distinta; no se presenta la de un solo tono como INCI de toda la paleta."
+      "missing_fields": [],
+      "note": "Se contrastaron ambas paletas en YesStyle y sus listas por sombra. No se concatena una fórmula como si fuera un INCI único ni se declara ausencia de talco.",
+      "previously_published_content_sha256": "c309e86b485a5c117b14a944a67f57951ed3d24c858cd23a4d7defa13e0fc9c3",
+      "previously_published_revision": "6fd7355"
     },
     {
       "ids": [
@@ -3563,26 +3591,30 @@
       "ids": [
         76
       ],
-      "status": "partial",
+      "status": "verified",
       "descripcion": "Mascarillas de tela para un cuidado calmante con esencia de acabado fresco. El envase múltiple permite sacar una unidad por aplicación y debe cerrarse bien después.",
       "details": {
         "contenido": "30 mascarillas / 350 g",
         "textura": "Tela suave con esencia de ampolla.",
         "paso_rutina": "Después de la limpieza y el tónico.",
         "modo_uso": "Después de limpiar y preparar la piel, coloca una mascarilla en el rostro. Retira a los 10 a 15 minutos y da toques para absorber la esencia. Cierra la tapa inmediatamente.",
-        "ingredientes": "",
+        "ingredientes": "Water, Glycerin, Dipropylene Glycol, 1,2-Hexanediol, Polyglyceryl-4 Caprate, Propanediol, Caprylyl Glycol, Illicium Verum (Anise) Fruit Extract, Trehalose, Citrus Grandis (Grapefruit) Seed Extract, Sodium Hyaluronate, Arginine, Panthenol, Ethylhexylglycerin, Centella Asiatica Extract, Madecassoside, Madecassic Acid, Asiaticoside, Asiatic Acid, Propolis Extract, Carbomer, Xanthan Gum, Disodium EDTA, Dipotassium Glycyrrhizate, Butylene Glycol, Honey Extract, Portulaca Oleracea Extract, Royal Jelly Extract, Chamomilla Recutita (Matricaria) Flower Extract, Fructan, Xylitylglucoside, Anhydroxylitol, Xylitol, Glucose, Glycine, Serine, Glutamic Acid, Aspartic Acid, Leucine, Alanine, Lysine, Arginine, Tyrosine, Phenylalanine, Threonine, Proline, Valine, Isoleucine, Histidine, Methionine, Cysteine, Fragrance\n\nLa fórmula puede cambiar. Revisa la lista del envase de tu presentación, especialmente si tienes alergias.",
         "precauciones": "No dejar toda la noche. Evita ojos y boca; retira y suspende si aparece irritación."
       },
       "sources": [
         {
           "url": "https://jolse.com/product/vt-cica-daily-soothing-mask-350g-30ea/57955/category/1/display/46/",
           "checked_at": "2026-11-30"
+        },
+        {
+          "url": "https://globalvt-cosmetics.com/products/vt-cica-daily-soothing-mask-30pcs",
+          "checked_at": "2026-12-05"
         }
       ],
-      "missing_fields": [
-        "ingredientes"
-      ],
-      "note": "Ficha de uso y beneficios verificada; proveedor no publica composición, no se inventan ingredientes por el nombre Cica."
+      "missing_fields": [],
+      "note": "INCI completo publicado por VT para Cica Daily Soothing Mask 30pcs/350g. No se usa el INCI diferente de la página estadounidense de Olive Young ni el de Cica Reti-A.",
+      "previously_published_content_sha256": "17900f53016f546466dc6f3d9296ed2127bd49f420a8b4725e0022d79ec447b5",
+      "previously_published_revision": "6fd7355"
     },
     {
       "ids": [
@@ -4015,25 +4047,78 @@
       "ids": [
         48
       ],
-      "status": "pending",
-      "note": "El nombre dice Panthenol 10% Post-Acne Cream, pero catalogo-047.png muestra Mighty Bamboo. No se asume que sean el mismo producto.",
-      "sources": []
+      "status": "verified",
+      "note": "Identidad contrastada con la foto catalogo-047.png y la página oficial de Mighty Bamboo 100 ml/10% Panthenol. Su enlace Amazon USA apunta a ASIN B0D4Y6MNTF, también comercializado como Panthenol 10% Post-Acne Cream. Se usa únicamente el INCI del fabricante, no las composiciones contradictorias de agregadores.",
+      "sources": [
+        {
+          "url": "https://purito.com/product/mighty-bamboo-panthenol-cream/",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "descripcion": "Crema hidratante con pantenol al 10%, escualano y bambú para aportar confort y acompañar el cuidado de la barrera. Corresponde a Mighty Bamboo Panthenol Cream, el envase mostrado en esta ficha; no es un medicamento para el acné.",
+      "details": {
+        "contenido": "100 ml",
+        "textura": "Gel-crema hidratante.",
+        "paso_rutina": "Después del sérum; antes del protector solar por la mañana.",
+        "modo_uso": "Distribuye una cantidad moderada por rostro y cuello y da toques suaves. Puedes aplicar otra capa fina por la noche si necesitas más confort. De día, termina con protector solar.",
+        "ingredientes": "Lista de Mighty Bamboo Panthenol Cream, correspondiente al envase mostrado:\nWater, Panthenol (10%), Squalane, Butylene Glycol, 1,2-Hexanediol, Niacinamide, Bambusa Vulgaris Extract (3,497 ppm), Hydrolyzed Jojoba Esters, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Ammonium Acryloyldimethyltaurate/VP Copolymer, Hydroxyacetophenone, Tromethamine, Dipotassium Glycyrrhizate, Ethylhexylglycerin, Xanthan Gum, Disodium EDTA, Sodium Hyaluronate, Madecassoside, Asiaticoside, Asiatic Acid, Madecassic Acid, Copper Tripeptide-1\n\nLa fórmula puede cambiar. Revisa la lista del envase de tu presentación, especialmente si tienes alergias.",
+        "precauciones": "Uso externo. Evita el contacto con los ojos y la piel lesionada; suspende si aparece irritación."
+      },
+      "missing_fields": []
     },
     {
       "ids": [
         130
       ],
-      "status": "pending",
-      "note": "La foto muestra PDRN CICA EXOSOME 31 Radiance & Moisture. Las fichas encontradas son R5 Firming Ampoule, no una coincidencia verificable.",
-      "sources": []
+      "status": "verified",
+      "note": "La imagen R5.jpg de la página oficial de VT muestra el mismo frasco PDRN CICA EXOSOME / 31 VT PDRN / RADIANCE & MOISTURE de la ficha. Identidad resuelta por comparación visual; INCI y 30 ml contrastados en Jolse. No se afirma exosomas como ingrediente INCI ni una concentración de PDRN no declarada.",
+      "sources": [
+        {
+          "url": "https://globalvt-cosmetics.com/products/pdrn-r5-firming-ampoule",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://www.jolse.com/product/vt-r5-pdrn-firming-ampoule-30ml/85789/",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "descripcion": "Ampolla de textura lechosa para aportar hidratación, confort y una apariencia luminosa y elástica. Es PDRN R5 Firming Ampoule, cuyo envase también dice PDRN Cica Exosome y 31 VT PDRN; su uso es cosmético y superficial.",
+      "details": {
+        "contenido": "30 ml",
+        "textura": "Ampolla lechosa de rápida absorción.",
+        "paso_rutina": "Después de limpiar y tonificar; antes de la crema.",
+        "modo_uso": "Mañana o noche, distribuye una cantidad moderada por el rostro limpio y masajea suavemente hasta absorber. Continúa con hidratante y, de día, protector solar.",
+        "ingredientes": "Water, Isopropyl Myristate, Caprylic/Capric Triglyceride, Cetyl Ethylhexanoate, Propanediol, Glycerin, Polyglyceryl-2 Dipolyhydroxystearate, Polyglyceryl-3 Diisostearate, Peg-30 Dipolyhydroxystearate, 1,2-Hexanediol, Hydroxyacetophenone, Helianthus Annuus (Sunflower) Seed Oil, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Arginine, Tocopherol, Adenosine, Ceramide NP, Adansonia Digitata Seed Oil, Disodium Edta, Hydrogenated Lecithin, Squalane, Allantoin, Lactobacillus/Soymilk Ferment Filtrate, Panthenol, Polyglucuronic Acid, Collagen Amino Acids, Ceramide AS, Ceramide NS, Butylene Glycol, Pentylene Glycol, Ceramide AP, Ceramide Eop, Haematococcus Pluvialis Extract, Centella Asiatica Extract, Panax Ginseng Root Extract, Copper Tripeptide-1, Acetyl Hexapeptide-8, Sodium Dna\n\nLa fórmula puede cambiar. Revisa la lista del envase de tu presentación, especialmente si tienes alergias.",
+        "precauciones": "Uso externo. Evita los ojos y las zonas irritadas o lesionadas. Prueba primero en una zona pequeña y suspende si aparece irritación."
+      },
+      "missing_fields": []
     },
     {
       "ids": [
         155
       ],
-      "status": "pending",
-      "note": "La descripción dice protector solar, pero la foto muestra Air Cloud compacto, no PDRN Air Cloud Sunscreen. Requiere confirmar envase y producto.",
-      "sources": []
+      "status": "verified",
+      "note": "La imagen de producto de Jolse (06bedb0fd29a372b18a2ee135447c261.jpg) es la misma escena de modelo y compacto plateado de la ficha de Bloomskin. Identidad resuelta como Water Powder Sun Cushion 12g, no PDRN Air Cloud Sunscreen 50ml. Se conserva el nombre original y la foto.",
+      "sources": [
+        {
+          "url": "https://www.jolse.com/product/vt-air-cloud-water-powder-sun-cushion-12g/105656/category/1032/display/1/",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://www.yesstyle.com/fr/vt-air-cloud-water-powder-sun-cushion-12g/info.html/pid.1137963268",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "descripcion": "Protector solar compacto Air Cloud Water Powder Sun Cushion SPF50+ PA++++. Su textura pasa de crema húmeda a acabado tipo polvo y se aplica a toques con la borla; no es el protector PDRN Air Cloud en tubo.",
+      "details": {
+        "contenido": "12 g",
+        "textura": "Cushion hidratante de acabado tipo polvo.",
+        "paso_rutina": "Último paso del cuidado diurno; antes del maquillaje.",
+        "modo_uso": "Con la borla incluida, presiona suavemente la esponja y distribuye a toques una cantidad suficiente y uniforme por rostro y cuello. Asegura cobertura completa; unas pocas pasadas ligeras no garantizan la protección declarada.",
+        "ingredientes": "Water, Zinc Oxide, Dimethicone, Homosalate, Butylene Glycol, Butyloctyl Salicylate, Silica, Ethylhexyl Salicylate, Methyl Trimethicone, Isododecane, Niacinamide, Lauryl Peg-10 Tris(Trimethylsiloxy)Silylethyl Dimethicone, Caprylyl Methicone, Titanium Dioxide, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Trimethylsiloxysilicate, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Alcohol Denat., Lauryl Peg-8 Dimethicone, Vinyl Dimethicone/Methicone Silsesquioxane Crosspolymer, 1,2-Hexanediol, Magnesium Sulfate, Glyceryl Caprylate, Caprylyl Glycol, Triethoxycaprylylsilane, Disteardimonium Hectorite, C30-45 Alkyldimethylsilyl Polypropylsilsesquioxane, Stearic Acid, Aluminum Hydroxide, Ethylhexylglycerin, Methyl Diisopropyl Propionamide, Propylene Carbonate, Adenosine, Xanthan Gum, Ultramarines(Ci 77007), Sodium Hyaluronate, Hyaluronic Acid, Zinc Pca, Carbomer, Polymethylsilsesquioxane, Guaiazulene, Mentha Arvensis Powder, Tocopherol, Panax Ginseng Root Extract, Melaleuca Alternifolia (Tea Tree) Extract, Sodium Dna, Hydroxypropyltrimonium Hyaluronate, Sodium Acetylated Hyaluronate, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate Crosspolymer, Potassium Hyaluronate\n\nLa fórmula puede cambiar. Revisa la lista del envase de tu presentación, especialmente si tienes alergias.",
+        "precauciones": "Evita los ojos y suspende si irrita. Mantén limpia la borla. Reaplica según el envase, especialmente tras sudar o mojarte; acompaña con sombra y ropa protectora."
+      },
+      "missing_fields": []
     },
     {
       "ids": [
@@ -4083,5 +4168,34 @@
       ],
       "note": "Fuente del fabricante BFF Kozmetik confirma Petite Maison Facial Toner; tamaño de la presentación de tienda sin confirmar."
     }
-  ]
+  ],
+  "ingredient_review": {
+    "reviewed_at": "2026-12-05",
+    "previous_revision": "6fd7355",
+    "product_ids": [
+      17,
+      48,
+      58,
+      61,
+      68,
+      76,
+      79,
+      130,
+      155
+    ],
+    "full_lists": [
+      17,
+      48,
+      58,
+      68,
+      76,
+      130,
+      155
+    ],
+    "summaries": [
+      61,
+      79
+    ],
+    "note": "Se completan todos los campos de ingredientes antes vacíos. Los INCI son listas de composición publicadas, no garantía física del lote; se mantienen resumidas y rotuladas las dos paletas y los parches con formas."
+  }
 }

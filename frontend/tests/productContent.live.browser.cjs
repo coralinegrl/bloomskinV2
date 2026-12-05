@@ -13,7 +13,7 @@ const screenshots=fs.mkdtempSync(path.join(os.tmpdir(),'bloomskin-content-live-'
     if(row.categoria_correcta)assert.equal(product.categoria,row.categoria_correcta);
     assert.equal(Object.hasOwn(product,'costs'),false);assert.equal(Object.hasOwn(product,'costs_json'),false);verified++;
   }
-  assert.equal(verified,168);
+  assert.equal(verified,171);
   const reference=products.find(product=>product.id===96);
   for(const [engine,options,width]of [[chromium,{executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'},1440],[webkit,{},390]]){
     const browser=await engine.launch({headless:true,...options});
@@ -40,7 +40,19 @@ const screenshots=fs.mkdtempSync(path.join(os.tmpdir(),'bloomskin-content-live-'
       assert.ok(await modal.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
       await page.screenshot({path:path.join(screenshots,`${engine.name()}-${width}-quick-view.png`)});
       await modal.getByRole('button',{name:'Cerrar vista rápida',exact:true}).click();await modal.waitFor({state:'hidden'});
-      assert.equal(page.url(),url);assert.ok(Math.abs(await page.evaluate(()=>scrollY)-y)<3);assert.deepEqual(errors,[]);assert.deepEqual(writes,[]);
+      assert.equal(page.url(),url);assert.ok(Math.abs(await page.evaluate(()=>scrollY)-y)<3);
+      await page.goto(base+'/producto/58',{waitUntil:'domcontentloaded'});
+      const inci=page.getByRole('region',{name:'Ficha del producto'});await inci.getByText('Ingredientes',{exact:true}).click();
+      await inci.getByText(products.find(p=>p.id===58).details.ingredientes,{exact:true}).waitFor();
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await inci.screenshot({path:path.join(screenshots,`${engine.name()}-${width}-full-inci.png`)});
+      await page.goto(base+'/producto/61',{waitUntil:'domcontentloaded'});
+      const palette=page.getByRole('region',{name:'Ficha del producto'});await palette.getByText('Ingredientes destacados',{exact:true}).click();
+      const links=palette.getByRole('link',{name:'Ver lista INCI completa en YesStyle',exact:true});assert.equal(await links.count(),2);
+      assert.match(await links.nth(1).getAttribute('href'),/cpid=1100580273/);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await palette.screenshot({path:path.join(screenshots,`${engine.name()}-${width}-palette-inci-links.png`)});
+      assert.deepEqual(errors,[]);assert.deepEqual(writes,[]);
       console.log(`PASS ${engine.name()} ${width}: real product detail, public quick view, preserved catalog, safe layout and no writes`);
       await context.close();
     }finally{await browser.close();}

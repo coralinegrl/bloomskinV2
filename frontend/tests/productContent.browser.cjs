@@ -7,7 +7,7 @@ const base=process.env.QA_BASE_URL||'http://127.0.0.1:4186';
 const screenshots=fs.mkdtempSync(path.join(os.tmpdir(),'bloomskin-product-content-'));
 const get=id=>research.products.find(row=>row.ids.includes(id));
 const product=id=>({...identities.find(p=>p.id===id),...get(id),details:get(id).details,stock:5,precio_clp:19990,activo:true,publication_status:'published',usa_tonos:false,tonos:[],tonos_stock:{},resenas:0,estrellas:0,imagen_url:'/brand/bloomskin-logo.png'});
-const products=[product(129),product(79),{...product(39),details:{...get(39).details,ingredientes:'Water, Glycerin. <img src=x onerror="window.qaInjected=true">'}}];
+const products=[product(129),{...product(79),details:{...get(79).details,ingredientes:''}},{...product(39),details:{...get(39).details,ingredientes:'Water, Glycerin. <img src=x onerror="window.qaInjected=true"> https://yesstyle.com.evil.example/en/info.html/pid.123 https://user:password@www.yesstyle.com/en/info.html/pid.123'}},product(58),product(61)];
 
 (async()=>{
   const settings=await fetch(base+'/api/settings/site').then(r=>r.json());
@@ -44,6 +44,19 @@ const products=[product(129),product(79),{...product(39),details:{...get(39).det
         await full.getByText(products[2].details.ingredientes,{exact:true}).waitFor();
         assert.equal(await full.locator('img').count(),0);assert.equal(await page.evaluate(()=>Boolean(window.qaInjected)),false);
         assert.equal(await full.locator('.ingredient-note').count(),0);
+        assert.equal(await full.locator('a').count(),0);
+        await page.goto(base+'/producto/58',{waitUntil:'networkidle'});
+        const inci=page.getByRole('region',{name:'Ficha del producto'});await inci.getByText('Ingredientes',{exact:true}).click();
+        await inci.getByText(get(58).details.ingredientes,{exact:true}).waitFor();assert.equal(await inci.locator('.ingredient-note').count(),0);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        await inci.screenshot({path:path.join(screenshots,`${engine.name()}-${width}-full-inci.png`)});
+        await page.goto(base+'/producto/61',{waitUntil:'networkidle'});
+        const palettes=page.getByRole('region',{name:'Ficha del producto'});await palettes.getByText('Ingredientes destacados',{exact:true}).click();
+        const links=palettes.getByRole('link',{name:'Ver lista INCI completa en YesStyle',exact:true});assert.equal(await links.count(),2);
+        for(const link of await links.all()){const url=new URL(await link.getAttribute('href'));assert.equal(url.hostname,'www.yesstyle.com');assert.equal(await link.getAttribute('target'),'_blank');assert.match(await link.getAttribute('rel'),/noopener/);}
+        assert.match(await links.nth(1).getAttribute('href'),/cpid=1100580273/);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        await palettes.screenshot({path:path.join(screenshots,`${engine.name()}-${width}-palette-sources.png`)});
         await page.goto(base+'/catalogo?brand='+encodeURIComponent(products[0].marca),{waitUntil:'networkidle'});
         const card=page.locator('.product-card').filter({hasText:products[0].nombre});await card.waitFor();
         await card.scrollIntoViewIfNeeded();const url=page.url();
