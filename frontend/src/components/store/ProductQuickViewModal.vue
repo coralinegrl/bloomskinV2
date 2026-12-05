@@ -80,7 +80,7 @@
             <button v-if="!preview" class="quick-view-detail" type="button" @click="goToDetail">
               Ver detalle completo
             </button>
-            <ProductInformation v-if="preview" :product="product" />
+            <ProductInformation :product="product" class="quick-view-information" />
           </div>
         </article>
       </div>
@@ -270,6 +270,7 @@ function handleKeydown(event) {
   overflow: hidden;
   display: grid;
   grid-template-columns: minmax(300px, .95fr) minmax(320px, 1.05fr);
+  grid-template-rows: minmax(0, 1fr);
   background: #fff;
   border: 1px solid rgba(191, 84, 122, .14);
   border-radius: 28px;
@@ -277,9 +278,9 @@ function handleKeydown(event) {
 }
 
 .quick-view-close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
+  position: fixed;
+  top: max(40px, calc((100dvh - 760px) / 2 + 16px));
+  right: max(40px, calc((100vw - 960px) / 2 + 16px));
   z-index: 2;
   width: 40px;
   height: 40px;
@@ -354,6 +355,9 @@ function handleKeydown(event) {
   overflow: auto;
   padding: 42px 42px 36px;
 }
+.quick-view-information :deep(.product-information-grid){grid-template-columns:1fr;gap:18px}
+.quick-view-information :deep(h2){font-size:22px;line-height:1.2}
+.quick-view-information :deep(dl){grid-template-columns:minmax(90px,.4fr) minmax(0,1fr);font-size:13px;gap:10px 14px}
 
 .quick-view-kicker,
 .quick-view-brand,
@@ -551,6 +555,11 @@ function handleKeydown(event) {
 @media (max-width: 820px) {
   .quick-view-backdrop {
     padding: 14px;
+  }
+
+  .quick-view-close {
+    top: 30px;
+    right: 30px;
   }
 
   .quick-view-modal {

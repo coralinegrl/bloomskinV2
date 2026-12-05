@@ -235,3 +235,63 @@ Pasaron 20 pruebas de backend y 8 de filtros de frontend. El smoke de solo lectu
 - Grasa + Poros y exceso de sebo: 30 productos.
 
 Se verificó la recarga con filtros en la URL, el restablecimiento del catálogo completo, ausencia de desbordamiento horizontal y ausencia de errores de JavaScript. Las comprobaciones de navegador no crearon pedidos, iniciaron sesión ni enviaron cambios al admin.
+
+## Ampliación de fichas del 5 de diciembre de 2026
+
+Se revisaron los **171 registros**. El manifiesto `product-content-2026-12-05.json` prepara **168 fichas ampliadas**: descripción, contenido, textura, paso de rutina, modo de uso, ingredientes destacados y precauciones. **151** tienen los seis campos informativos; **17** conservan vacío algún dato no confirmado. Los ingredientes destacados no son un INCI completo, y las fórmulas pueden variar por lote y tono. Prevalecen las instrucciones y la lista del envase de la presentación vendida.
+
+Se reutilizó investigación de YesStyle y Jolse del 30 de noviembre y se ampliaron las fichas incompletas; cada URL tiene su propia fecha de consulta. Para Hero se usó la página oficial de Surface, para Petite Maison la del fabricante BFF Kozmetik y para La Bonita la coincidencia exacta de Salcobrand. No se atribuyen fórmulas de otra marca o versión. Las precauciones generales se contrastaron con FDA, Health Canada y AAD. No se publican porcentajes de eficacia clínica ni promesas de curación, regeneración inyectable o recuperación garantizada del cabello.
+
+### Identidad pendiente, sin cambios
+
+| ID | Producto | Acción necesaria |
+| --- | --- | --- |
+| 48 | PURITO Panthenol 10% Post-Acne Cream | El nombre dice Panthenol 10% Post-Acne Cream, pero catalogo-047.png muestra Mighty Bamboo. No se asume que sean el mismo producto. |
+| 130 | VT Cosmetics PDRN CICA EXOSOME | La foto muestra PDRN CICA EXOSOME 31 Radiance & Moisture. Las fichas encontradas son R5 Firming Ampoule, no una coincidencia verificable. |
+| 155 | VT Cosmetics Air Cloud | La descripción dice protector solar, pero la foto muestra Air Cloud compacto, no PDRN Air Cloud Sunscreen. Requiere confirmar envase y producto. |
+
+### Campos pendientes
+
+La ficha sí recibe descripción, uso y precauciones. Solo se omite el campo no corroborado, en lugar de adivinarlo. Todos estos campos se pueden completar en **Admin > Catálogo > Editar producto > Ficha del producto**.
+
+| ID | Producto | Sin confirmar |
+| --- | --- | --- |
+| 79 | Ariul True AC Point Spot Cover Patch 30 patches | Ingredientes de la versión exacta |
+| 38 | Celimax The Real Noni Energy Ampoule | Tamaño o cantidad de la presentación en tienda |
+| 68 | ETUDE My Lash Serum | Ingredientes de la versión exacta |
+| 115 | Haruharu Wonder Black Rice Hyaluronic Toner | Tamaño o cantidad de la presentación en tienda |
+| 168 | Dr. Althea 345 Relief Cream Mist | Tamaño o cantidad de la presentación en tienda |
+| 102 | Medicube Collagen Jelly Cream | Tamaño o cantidad de la presentación en tienda |
+| 17 | Real Barrier Extreme Essence Toner | Ingredientes de la versión exacta |
+| 153 | SKIN1004 Centella Velvet Finish Sunscreen SPF50+ PA++++ | Tamaño o cantidad de la presentación en tienda |
+| 70 | SKIN1004 Madagascar Centella Watergel Sheet Ampoule Mask Set | Tamaño o cantidad de la presentación en tienda |
+| 86 | Sungboon Editor Deep Collagen Power Boosting Mask | Tamaño o cantidad de la presentación en tienda |
+| 114 | The Ordinary Glycolic Acid 7% Exfoliating Toner | Tamaño o cantidad de la presentación en tienda |
+| 58 | TOCOBO Bio Watery Sun Cream SPF50+ PA++++ | Ingredientes de la versión exacta |
+| 61 | UNLEASHIA Glitterpedia EyePalette 6.6g | Ingredientes de la versión exacta |
+| 98 | UNLEASHIA Shaper Pomade Eyebrow Fixer 8g | Tamaño o cantidad de la presentación en tienda |
+| 67 | Hero Mighty Patch Surface Patch | Tamaño o cantidad de la presentación en tienda |
+| 76 | VT Cosmetics Cica Daily Soothing Mask 30 pcs | Ingredientes de la versión exacta |
+| 113 | Petite Maison Tónico Visage | Tamaño o cantidad de la presentación en tienda |
+
+El conteo de 151 significa campos completos, no una certificación clínica ni verificación física de cada lote. En Collagen Ball (72) se informa el peso por esfera, sin atribuir un número de unidades al paquete de tienda; Honey & Milk (60) identifica expresamente que los ingredientes destacados pertenecen a esa versión y no confirma el INCI de Peach. Los productos capilares, corporales y de maquillaje no se convierten en tratamientos faciales. El sérum Arencia Vitamin C Booster Shot (107), incorrectamente clasificado como contorno, se corrige de forma explícita a **Serums**, con evidencia de ambas fuentes.
+
+### Aplicación segura y edición
+
+Desde `backend/`:
+
+```powershell
+node src/scripts/enrich-product-content.js --check
+node --test src/scripts/enrich-product-content.test.js
+node src/scripts/enrich-product-content.js --apply
+```
+
+Sin `--apply`, solo se valida. La aplicación usa una transacción, compara identidades y hashes del contenido original para no sobrescribir ediciones posteriores de la propietaria, y respalda los textos previos en `backend/data/product-content-backups/content-<UUID>.json` (ignorado por Git). Solo cambia `descripcion`, `details_json` y la corrección de categoría explícita del 107; valida que precios, stock, variantes, fotos, costos privados y etiquetas permanezcan intactos. Una segunda aplicación idéntica no produce cambios. No se debe regenerar el snapshot para eludir una edición concurrente: hay que revisar ese producto.
+
+En el admin, el campo Ingredientes acepta INCI completo o un resumen que empiece por `Destacados:`. La página distingue ambos casos y muestra el aviso de revisar el envase solo para resúmenes. Cómo usarlo y Precauciones quedan visibles inicialmente, tanto en detalle completo como en vista rápida. Cerrar la vista rápida conserva filtros y posición del catálogo.
+
+### Resultado de la publicación
+
+Se aplicaron las 168 fichas y la corrección de categoría del 107, con respaldo previo. La comprobación posterior informó cero cambios por aplicar y la API pública devolvió los textos y seis campos exactamente como figuran en el manifiesto, sin costos privados. Los otros datos de los productos se compararon dentro de la misma transacción y permanecieron intactos.
+
+Pasaron 54 pruebas de backend y 16 de frontend. Las pruebas de navegador cubrieron detalle, vista rápida, campos vacíos, resumen de ingredientes frente a INCI, escape de HTML, edición y vista previa en admin en Chrome y WebKit a 320, 390, 768 y 1440 px. El botón de cerrar sigue en pantalla al leer fichas largas. El smoke de solo lectura contra `https://bloomskin.cl` volvió a comprobar las 168 fichas y la navegación real en Chrome de escritorio y WebKit móvil, sin pedidos ni escrituras.
