@@ -15,9 +15,9 @@ const screenshots = fs.mkdtempSync(path.join(os.tmpdir(), 'bloomskin-classificat
       : process.env.WEBKIT_PATH;
     const browser = await engine.launch({headless:true,timeout:30000,...(executablePath?{executablePath}:{})});
     try {
-      const context = await browser.newContext({viewport:{width,height:844},...(width<721?{isMobile:true,hasTouch:true,deviceScaleFactor:2}:{})});
+      const context = await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce',...(width<721?{isMobile:true,hasTouch:true,deviceScaleFactor:2}:{})});
       // Production smoke: no login, cart actions, admin calls or write requests.
-      await context.route('**/api/**', route => ['GET','HEAD'].includes(route.request().method()) ? route.continue() : route.abort());
+      await context.route(url=>url.pathname.startsWith('/api/'), route => ['GET','HEAD'].includes(route.request().method()) ? route.continue() : route.abort());
       const response = await context.request.get(`${baseUrl}/api/productos`);
       assert.equal(response.status(),200);
       const products = await response.json();
@@ -41,13 +41,19 @@ const screenshots = fs.mkdtempSync(path.join(os.tmpdir(), 'bloomskin-classificat
       const openFilters = async () => {
         if (!await page.getByLabel('Tipo de piel',{exact:true}).isVisible()) await page.getByRole('button',{name:/Filtros y orden/}).click();
       };
-      for (const [skin,need] of [['seca','hidratacion'],['sensible','calma y rojeces'],['grasa','poros y exceso de sebo']]) {
+      for (const [skin,need,requiredId] of [
+        ['seca','hidratacion'],['sensible','calma y rojeces'],['grasa','poros y exceso de sebo'],
+        ['seca','barrera cutanea',48],['sensible','imperfecciones',67],
+        ['grasa','limpieza y desmaquillado',82],['normal','hidratacion',113],
+        ['sensible','lineas finas y firmeza',130],['mixta','proteccion solar',155],
+      ]) {
         await openFilters();
         await page.getByLabel('Tipo de piel',{exact:true}).selectOption(skin);
         await page.getByLabel('Necesidad',{exact:true}).selectOption(need);
         await page.waitForURL(url=>url.searchParams.get('skin')===skin&&url.searchParams.get('need')===need);
         const expected = products.filter(product=>matchesProductAttributes(product,skin,need));
         assert.ok(expected.length>0);
+        if(requiredId)assert.ok(expected.some(product=>product.id===requiredId),`Updated product ${requiredId} must match ${skin} + ${need}`);
         await page.waitForFunction(count=>document.querySelectorAll('.product-card').length===count,expected.length);
         assert.deepEqual((await page.locator('.product-card .product-name').allTextContents()).map(value=>value.trim()).sort(),expected.map(product=>product.nombre.trim()).sort());
         await page.reload({waitUntil:'domcontentloaded'});

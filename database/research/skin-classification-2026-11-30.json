@@ -1,10 +1,17 @@
 {
   "version": 1,
   "reviewed_on": "2026-11-30",
+  "follow_up_review": {
+    "reviewed_on": "2026-12-05",
+    "ids": [48, 67, 82, 113, 130, 155],
+    "note": "Se completan únicamente las seis clasificaciones pendientes, con identidades contrastadas en la investigación de contenido y fuentes de producto verificadas. No se deducen tipos de piel ni necesidades desde el INCI."
+  },
   "allowed_sources": [
     "YesStyle",
     "Jolse",
-    "Olive Young"
+    "Olive Young",
+    "Fabricantes oficiales: Purito, Hero Cosmetics, Petite Maison y VT",
+    "Salcobrand: ficha exacta La Bonita Golden Cocoon Foam Cleanser"
   ],
   "taxonomy": {
     "skin": {
@@ -1803,82 +1810,76 @@
       "ids": [
         48
       ],
-      "skin": "",
-      "needs": "",
-      "url": null,
-      "evidence": "El nombre dice Panthenol 10% Post-Acne Cream, pero catalogo-047.png muestra Mighty Bamboo. No se asume que sean el mismo producto.",
-      "search_queries": [
-        "PURITO \"Panthenol 10%\" \"Post\" site:yesstyle.com"
+      "skin": "A,S,D",
+      "needs": "barrier,hyd,calm,spots",
+      "url": "https://www.yesstyle.com/en/purito-seoul-crema-mighty-bamboo-panthenol-cream-100ml/info.html/pid.1129733663",
+      "additional_sources": [
+        "https://purito.com/product/mighty-bamboo-panthenol-cream/"
       ],
-      "status": "needs_identity"
+      "evidence": "Identidad resuelta como Mighty Bamboo Panthenol Cream 100 ml en la revisión de contenido del 5 de diciembre, por envase y enlace comercial oficial. YesStyle declara todos los tipos de piel, hidratación incluso de piel muy seca, calma y apariencia de marcas posteriores al acné; Purito confirma barrera e idoneidad para piel sensible. No se etiqueta como tratamiento del acné activo.",
+      "status": "verified",
+      "reviewed_on": "2026-12-05"
     },
     {
       "ids": [
         67
       ],
-      "skin": "",
-      "needs": "",
-      "url": null,
-      "evidence": "No se encontró una ficha coincidente de Hero Mighty Patch Surface en los tres comercios permitidos; no se transfieren etiquetas de otros parches.",
-      "search_queries": [
-        "Hero \"Mighty Patch Surface\" YesStyle Jolse OliveYoung"
-      ],
-      "status": "not_found"
+      "skin": "A,S",
+      "needs": "blemish",
+      "url": "https://www.herocosmetics.us/products/mighty-patch-surface",
+      "evidence": "Fuente oficial específica de Mighty Patch Surface: parche hidrocoloide grande para grupos de granitos superficiales, protección frente a manipulación y absorción de fluidos. La marca declara uso para todas las pieles e idoneidad para piel sensible. Necesidad localizada: imperfecciones; no se atribuyen efectos sobre manchas, hidratación o barrera.",
+      "status": "verified",
+      "reviewed_on": "2026-12-05"
     },
     {
       "ids": [
         82
       ],
-      "skin": "",
-      "needs": "",
-      "url": null,
-      "evidence": "Sin ficha coincidente de La Bonita Golden Cocoon Foam Cleanser en las fuentes permitidas. NatureONE Cocoon Cleanser es otra marca.",
-      "search_queries": [
-        "La Bonita \"Golden Cocoon Foam Cleanser\" site:jolse.com",
-        "La Bonita Golden Cocoon Foam Cleanser site:yesstyle.com"
-      ],
-      "status": "not_found"
+      "skin": "A",
+      "needs": "clean,hyd,pores",
+      "url": "https://salcobrand.cl/products/la-bonita-golden-cocoon-foam-cleanser",
+      "evidence": "Coincidencia exacta de La Bonita Golden Cocoon Foam Cleanser 100 ml en Salcobrand, no NatureONE. La ficha declara todo tipo de piel, limpieza de impurezas y maquillaje, aporte de hidratación y eliminación de exceso de sebo desde los poros. No se extrapola la declaración hipoalergénica a la etiqueta Sensible.",
+      "status": "verified",
+      "reviewed_on": "2026-12-05"
     },
     {
       "ids": [
         113
       ],
-      "skin": "",
-      "needs": "",
-      "url": null,
-      "evidence": "Sin ficha coincidente de Petite Maison Tónico Visage en las fuentes permitidas. No se utiliza el tónico Petitfee de otra marca.",
-      "search_queries": [
-        "Petite Maison Toner Visage yesstyle jolse"
-      ],
-      "status": "not_found"
+      "skin": "A",
+      "needs": "hyd,calm",
+      "url": "https://petitemaisonglobal.com/product/petite-maison-tonic/",
+      "evidence": "Fabricante de Petite Maison Tonic de pomelo: declara todos los tipos de piel, hidratación y efecto calmante. Se clasifica por hidratación y calma, no como sustituto del limpiador ni protector solar; la presencia de vitamina E no acredita SPF. No se asigna Sensible por la sola referencia a cuidado suave.",
+      "status": "verified",
+      "reviewed_on": "2026-12-05"
     },
     {
       "ids": [
         130
       ],
-      "skin": "",
-      "needs": "",
-      "url": null,
-      "evidence": "La foto muestra PDRN CICA EXOSOME 31 Radiance & Moisture. Las fichas encontradas son R5 Firming Ampoule, no una coincidencia verificable.",
-      "search_queries": [
-        "VT PDRN CICA EXOSOME 31 site:yesstyle.com",
-        "VT \"PDRN\" \"31\" \"exosome\" site:jolse.com"
+      "skin": "A,S",
+      "needs": "hyd,barrier,calm,bright,age",
+      "url": "https://www.jolse.com/product/vt-r5-pdrn-firming-ampoule-30ml/85789/",
+      "additional_sources": [
+        "https://globalvt-cosmetics.com/products/pdrn-r5-firming-ampoule"
       ],
-      "status": "needs_identity"
+      "evidence": "La revisión de identidad del 5 de diciembre confirmó el frasco PDRN CICA EXOSOME / 31 VT PDRN como R5 Firming Ampoule. Jolse declara todos los tipos; VT indica uso incluso en piel sensible, hidratación, calma, soporte de barrera, luminosidad y apariencia de firmeza. No se atribuyen tratamientos médicos, despigmentación ni exfoliación.",
+      "status": "verified",
+      "reviewed_on": "2026-12-05"
     },
     {
       "ids": [
         155
       ],
-      "skin": "",
-      "needs": "",
-      "url": null,
-      "evidence": "La descripción dice protector solar, pero la foto muestra Air Cloud compacto, no PDRN Air Cloud Sunscreen. Requiere confirmar envase y producto.",
-      "search_queries": [
-        "VT Air Cloud Pact cushion site:yesstyle.com",
-        "VT \"Air Cloud\" \"Pact\" YesStyle Jolse OliveYoung"
+      "skin": "A",
+      "needs": "sun,hyd",
+      "url": "https://www.jolse.com/product/vt-air-cloud-water-powder-sun-cushion-12g/105656/category/1032/display/1/",
+      "additional_sources": [
+        "https://www.yesstyle.com/fr/vt-air-cloud-water-powder-sun-cushion-12g/info.html/pid.1137963268"
       ],
-      "status": "needs_identity"
+      "evidence": "La revisión de contenido del 5 de diciembre identificó la misma imagen del compacto Air Cloud Water Powder Sun Cushion 12 g, no el tubo PDRN Air Cloud de 50 ml. El cuerpo de la ficha Jolse declara todos los tipos de piel, SPF50+ PA++++ e hidratación. Se ignora el título meta erróneo del comercio y no se infiere piel grasa por el acabado polvo.",
+      "status": "verified",
+      "reviewed_on": "2026-12-05"
     }
   ]
 }

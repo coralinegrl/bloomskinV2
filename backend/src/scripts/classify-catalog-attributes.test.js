@@ -12,15 +12,37 @@ const product = {id:1,marca:'Brand',nombre:'Product',stock:8,precio_clp:12000};
 test('all 171 catalog identities are reviewed, with attributable sources or explicit pending status', () => {
   const plan = classificationPlan(research, catalog, catalog);
   assert.equal(plan.reviewed, 171);
-  assert.equal(plan.changes.length, 156);
+  assert.equal(plan.changes.length, 162);
   assert.equal(plan.notApplicable.length, 9);
-  assert.deepEqual(plan.pending.sort((a,b)=>a-b), [48,67,82,113,130,155]);
+  assert.deepEqual(plan.pending, []);
   assert.deepEqual(plan.unreviewed, []);
 });
 
-test('only allowed HTTPS retailer hosts pass, not lookalikes or credential-bearing URLs', () => {
+test('only reviewed HTTPS sources pass, not lookalikes or credential-bearing URLs', () => {
   for (const url of [source,'https://jolse.com/product/test/123/','https://global.oliveyoung.com/product/detail?prdtNo=test']) assert.ok(validSource(url));
   for (const url of ['http://yesstyle.com/test','https://yesstyle.com.evil.example/test','https://evil.example/yesstyle.com','https://admin:secret@jolse.com/product/test/1/','https://jolse.com:8443/test','not a url']) assert.equal(validSource(url),false);
+  for (const url of ['https://purito.com/product/mighty-bamboo-panthenol-cream/','https://www.herocosmetics.us/products/mighty-patch-surface','https://salcobrand.cl/products/la-bonita-golden-cocoon-foam-cleanser','https://petitemaisonglobal.com/product/petite-maison-tonic/','https://globalvt-cosmetics.com/products/pdrn-r5-firming-ampoule']) assert.ok(validSource(url));
+  for (const url of ['http://purito.com/product/mighty-bamboo-panthenol-cream/','https://purito.com.evil.example/product/mighty-bamboo-panthenol-cream/','https://admin:secret@purito.com/product/mighty-bamboo-panthenol-cream/','https://purito.com:8443/product/mighty-bamboo-panthenol-cream/','https://purito.com/product/other/','https://salcobrand.cl/products/other']) assert.equal(validSource(url),false);
+});
+
+test('six resolved identities receive explicit product-specific labels, not INCI guesses', () => {
+  const plan=classificationPlan(research,catalog,catalog),get=id=>plan.changes.find(row=>row.id===id);
+  assert.deepEqual(research.follow_up_review.ids,[48,67,82,113,130,155]);
+  for(const id of research.follow_up_review.ids){
+    const row=research.products.find(row=>row.ids.includes(id));
+    assert.equal(row.status,'verified');assert.equal(row.reviewed_on,'2026-12-05');
+    assert.ok(row.skin&&row.needs&&validSource(row.url));
+  }
+  assert.deepEqual(get(48).tipos_piel,get(137).tipos_piel);
+  assert.deepEqual(get(48).necesidades,get(137).necesidades);
+  assert.deepEqual(get(67).necesidades,['Imperfecciones']);
+  assert.deepEqual(get(82).tipos_piel,['Todo tipo de piel']);
+  assert.deepEqual(get(113).necesidades,['Hidratación','Calma y rojeces']);
+  assert.deepEqual(get(130).tipos_piel,['Todo tipo de piel','Sensible']);
+  assert.ok(get(130).necesidades.includes('Barrera cutánea'));
+  assert.deepEqual(get(155).tipos_piel,['Todo tipo de piel']);
+  assert.deepEqual(get(155).necesidades,['Protección solar','Hidratación']);
+  assert.ok(!get(48).necesidades.includes('Imperfecciones'));
 });
 
 test('label additions preserve existing labels, do not mutate products, and are idempotent', () => {

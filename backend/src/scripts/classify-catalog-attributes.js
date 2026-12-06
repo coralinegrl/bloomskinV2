@@ -6,6 +6,13 @@ const root = path.resolve(__dirname, '../../..');
 const manifestFile = path.join(root, 'database/research/skin-classification-2026-11-30.json');
 const snapshotFile = path.join(root, 'database/research/catalog-identities-2026-11-30.json');
 const statuses = new Set(['verified', 'not_applicable', 'needs_identity', 'not_found']);
+const reviewedProductSources = new Set([
+  'https://purito.com/product/mighty-bamboo-panthenol-cream/',
+  'https://www.herocosmetics.us/products/mighty-patch-surface',
+  'https://salcobrand.cl/products/la-bonita-golden-cocoon-foam-cleanser',
+  'https://petitemaisonglobal.com/product/petite-maison-tonic/',
+  'https://globalvt-cosmetics.com/products/pdrn-r5-firming-ampoule',
+]);
 function codes(value, dictionary) {
   const keys = value ? value.split(',') : [];
   if (keys.some(key => !Object.hasOwn(dictionary, key))) throw new Error('Unknown classification code');
@@ -16,7 +23,8 @@ function validSource(value) {
     const url = new URL(value);
     return url.protocol === 'https:' && !url.username && !url.password && !url.port
       && (url.hostname === 'yesstyle.com' || url.hostname.endsWith('.yesstyle.com')
-        || url.hostname === 'jolse.com' || url.hostname.endsWith('.jolse.com') || url.hostname === 'global.oliveyoung.com');
+        || url.hostname === 'jolse.com' || url.hostname.endsWith('.jolse.com') || url.hostname === 'global.oliveyoung.com'
+        || reviewedProductSources.has(value));
   } catch { return false; }
 }
 function classificationPlan(manifest, snapshot, current, requireCoverage = true) {
