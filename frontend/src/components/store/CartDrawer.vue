@@ -11,16 +11,17 @@
         </div>
 
         <div v-if="cart.items.length > 0" class="drawer-steps">
-          <button class="step-chip" :class="{ active: cart.view === 'cart' }" type="button" @click="cart.view = 'cart'">
+          <button class="step-chip" :class="{ active: cart.view === 'cart' }" :aria-current="cart.view === 'cart' ? 'step' : undefined" type="button" @click="cart.view = 'cart'">
             1. Carrito
           </button>
           <button
             class="step-chip"
             :class="{ active: cart.view === 'checkout' }"
+            :aria-current="cart.view === 'checkout' ? 'step' : undefined"
             type="button"
             @click="openCheckoutStep"
           >
-            2. Checkout
+            2. Datos y pago
           </button>
         </div>
 
@@ -47,11 +48,11 @@
                 </div>
 
                 <div class="cart-item-side">
-                  <button class="remove-btn" type="button" @click="cart.quitar(item.cart_key || item.id)">Quitar</button>
+                  <button class="remove-btn" type="button" :aria-label="`Quitar ${item.nombre}`" @click="cart.quitar(item.cart_key || item.id)"><Trash2 :size="16" aria-hidden="true" /> Quitar</button>
                   <div class="qty-control">
-                    <button type="button" @click="cart.cambiarCantidad(item.cart_key || item.id, item.cantidad - 1)">-</button>
-                    <span>{{ item.cantidad }}</span>
-                    <button type="button" :disabled="item.cantidad >= Number(item.stock || 0)" @click="cart.cambiarCantidad(item.cart_key || item.id, item.cantidad + 1)">+</button>
+                    <button type="button" :aria-label="`Disminuir cantidad de ${item.nombre}`" title="Disminuir cantidad" @click="cart.cambiarCantidad(item.cart_key || item.id, item.cantidad - 1)"><Minus :size="16" aria-hidden="true" /></button>
+                    <span :aria-label="`Cantidad: ${item.cantidad}`">{{ item.cantidad }}</span>
+                    <button type="button" :aria-label="`Aumentar cantidad de ${item.nombre}`" title="Aumentar cantidad" :disabled="item.cantidad >= Number(item.stock || 0)" @click="cart.cambiarCantidad(item.cart_key || item.id, item.cantidad + 1)"><Plus :size="16" aria-hidden="true" /></button>
                   </div>
                 </div>
               </article>
@@ -59,7 +60,7 @@
 
             <div class="summary-card">
               <details class="shipping-estimator">
-                <summary>Calcular despacho o elegir retiro</summary>
+                <summary><Truck :size="18" aria-hidden="true" /><span>Calcular despacho o elegir retiro</span><ChevronDown :size="18" class="shipping-chevron" aria-hidden="true" /></summary>
                 <div class="payment-options"><label v-if="operations.delivery_enabled"><input v-model="deliveryMode" type="radio" value="delivery"> Despacho a domicilio</label><label v-if="operations.pickup_enabled"><input v-model="deliveryMode" type="radio" value="pickup"> Retiro sin costo</label></div>
                 <div v-if="deliveryMode === 'delivery'" class="form-grid">
                   <label class="field-block"><span>Región</span><select v-model="shippingForm.region" aria-label="Región"><option value="">Selecciona una región</option><option v-for="region in CHILE_REGIONS" :key="region" :value="region">{{ region }}</option></select></label>
@@ -80,6 +81,10 @@
               <div v-if="cart.savings > 0" class="summary-row">
                 <span>Ahorro</span>
                 <strong class="summary-save">-{{ fmt(cart.savings) }}</strong>
+              </div>
+              <div v-if="appliedDiscount" class="summary-row">
+                <span>Cupón {{ appliedDiscount.code }}</span>
+                <strong class="summary-save">-{{ fmt(displayDiscount) }}</strong>
               </div>
               <div class="summary-row muted">
                 <span>Envío</span>
@@ -108,7 +113,7 @@
             <div class="checkout-panel compact">
               <div class="panel-head">
                 <strong>Resumen rápido</strong>
-                <button class="text-btn" type="button" @click="cart.view = 'cart'">Editar carrito</button>
+                <button class="text-btn" type="button" @click="cart.view = 'cart'"><PencilLine :size="16" aria-hidden="true" /> Editar carrito</button>
               </div>
               <div class="summary-row">
                 <span>Productos</span>
@@ -136,7 +141,7 @@
               <strong>Compra como invitada</strong>
               <p>No necesitas crear una cuenta. Te enviaremos un enlace seguro para seguir tu pedido.</p>
               <div class="login-actions">
-                <button class="text-btn" type="button" @click="ui.openAuthModal('login')">¿Ya tienes cuenta? Iniciar sesión</button>
+                <button class="text-btn" type="button" @click="ui.openAuthModal('login')"><LogIn :size="18" aria-hidden="true" /> Iniciar sesión</button>
               </div>
             </div>
 
@@ -185,7 +190,8 @@
                 <div class="panel-head">
                   <strong>Datos de envío</strong>
                   <button class="text-btn" type="button" :disabled="shippingLoading" @click="calculateShipping">
-                    {{ shippingLoading ? 'Calculando...' : 'Recalcular envío' }}
+                    <RefreshCw :size="16" :class="{ 'action-spin': shippingLoading }" aria-hidden="true" />
+                    {{ shippingLoading ? 'Calculando...' : shippingQuote ? 'Recalcular envío' : 'Calcular envío' }}
                   </button>
                 </div>
 
@@ -281,32 +287,40 @@
                 </div>
               </div>
 
-              <div class="checkout-panel">
-                <div class="panel-head">
-                  <strong>Código de descuento</strong>
-                  <button class="text-btn" type="button" :disabled="submitting || discountLoading" @click="applyDiscountCode">
-                    {{ discountLoading ? 'Aplicando...' : 'Aplicar código' }}
-                  </button>
-                </div>
-                <div class="discount-row">
+              <div class="checkout-panel coupon-panel">
+                <label class="coupon-label" for="checkout-discount-code"><TicketPercent :size="19" aria-hidden="true" /> Cupón de descuento</label>
+                <form class="discount-row" :aria-busy="discountLoading" @submit.prevent="applyDiscountCode">
                   <input
+                    id="checkout-discount-code"
+                    ref="discountInput"
                     v-model.trim="discountCode"
                     type="text"
                     placeholder="Ej. APERTURA15"
+                    autocomplete="off"
+                    autocapitalize="characters"
+                    :spellcheck="false"
+                    enterkeyhint="done"
+                    :aria-invalid="Boolean(discountError)"
+                    :aria-describedby="discountError ? 'checkout-coupon-error' : 'checkout-coupon-status'"
                     :disabled="submitting || discountLoading"
                     @input="discountError = ''"
-                    @keydown.enter.prevent="applyDiscountCode"
                   />
-                  <button class="ghost-btn discount-clear" type="button" :disabled="discountLoading || (!discountCode && !appliedDiscount)" @click="clearDiscountCode">
-                    Quitar
+                  <button class="coupon-apply" :class="{ 'is-applied': Boolean(appliedDiscount) && !discountLoading }" type="submit" :disabled="submitting || discountLoading || Boolean(appliedDiscount)">
+                    <LoaderCircle v-if="discountLoading" :size="18" class="action-spin" aria-hidden="true" />
+                    <Check v-else-if="appliedDiscount" :size="18" aria-hidden="true" />
+                    <TicketPercent v-else :size="18" aria-hidden="true" />
+                    {{ discountLoading ? 'Aplicando...' : appliedDiscount ? 'Aplicado' : 'Aplicar cupón' }}
                   </button>
+                </form>
+                <div id="checkout-coupon-status" class="coupon-status" role="status" aria-live="polite" aria-atomic="true">
+                  <div v-if="appliedDiscount" class="coupon-success">
+                    <CircleCheck :size="20" aria-hidden="true" />
+                    <div><strong>Cupón {{ appliedDiscount.code }} aplicado</strong><span>Descuento: -{{ fmt(appliedDiscount.discount_clp) }}</span></div>
+                  </div>
+                  <p v-else-if="!discountLoading && discountCode && !discountError" class="coupon-pending"><Clock3 :size="16" aria-hidden="true" /> Cupón pendiente de aplicar</p>
                 </div>
-                <p v-if="appliedDiscount" class="panel-ok">
-                  {{ appliedDiscount.code }} aplicado: -{{ fmt(appliedDiscount.discount_clp) }}
-                  <span v-if="appliedDiscount.remaining_uses !== null"> · quedan {{ appliedDiscount.remaining_uses }} usos</span>
-                </p>
-                <p v-else class="panel-copy">Puedes usar códigos por apertura, campañas o temporadas especiales.</p>
-                <p v-if="discountError" class="panel-error">{{ discountError }}</p>
+                <p v-if="discountError" id="checkout-coupon-error" class="coupon-error" role="alert"><CircleAlert :size="18" aria-hidden="true" />{{ discountError }}</p>
+                <button v-if="discountCode || appliedDiscount" class="text-btn discount-clear" type="button" :disabled="submitting || discountLoading" @click="clearDiscountCode"><X :size="16" aria-hidden="true" />{{ appliedDiscount ? 'Quitar cupón' : 'Borrar código' }}</button>
               </div>
 
               <div class="checkout-panel">
@@ -316,7 +330,7 @@
                 <p v-if="paymentMethod === 'bank_transfer' && transferConfigWarning" class="panel-error">{{ transferConfigWarning }}</p>
                 <p v-else-if="checkoutError" class="panel-error">{{ checkoutError }}</p>
                 <a class="ghost-btn whatsapp-btn" :href="whatsappUrl" target="_blank" rel="noreferrer">Ayuda por WhatsApp</a>
-                <button class="primary-btn" type="button" :disabled="submitting || shippingLoading || (paymentMethod === 'bank_transfer' && !isTransferReady)" @click="handleCheckout">
+                <button class="primary-btn" type="button" :disabled="submitting || shippingLoading || discountLoading || (paymentMethod === 'bank_transfer' && !isTransferReady)" @click="handleCheckout">
                   {{ submitting ? 'Creando pedido...' : paymentMethod === 'flow' ? 'Continuar a Flow' : 'Crear pedido por transferencia' }}
                 </button>
               </div>
@@ -337,7 +351,7 @@
               <div v-if="checkoutOk.metodo_pago !== 'flow'" class="checkout-panel">
                 <div class="panel-head">
                   <strong>Datos de transferencia</strong>
-                  <button class="text-btn" type="button" @click="copyAllTransferData">Copiar todo</button>
+                  <button class="text-btn" type="button" @click="copyAllTransferData"><Copy :size="16" aria-hidden="true" /> Copiar todo</button>
                 </div>
                 <div class="transfer-grid">
                   <span>Banco</span><strong>{{ paymentConfig?.transfer?.bank_name || 'Por definir' }}</strong>
@@ -383,8 +397,8 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
-import { X, Gift } from 'lucide-vue-next'
+import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue'
+import { X, Gift, Trash2, Minus, Plus, PencilLine, LogIn, RefreshCw, TicketPercent, LoaderCircle, Check, CircleCheck, CircleAlert, Clock3, Copy, Truck, ChevronDown } from 'lucide-vue-next'
 import { checkoutSessionApi } from '../../api/index.js'
 import DeliveryEstimate from './DeliveryEstimate.vue'
 import { useRouter } from 'vue-router'
@@ -425,6 +439,7 @@ const paymentConfig = ref(null)
 const shippingQuote = ref(null)
 const deliveryScope = computed(()=>deliveryMode.value==='pickup' ? 'pickup' : shippingQuote.value?.delivery_scope || (shippingQuote.value?.method==='blue_express' ? 'national' : 'local'))
 const discountCode = ref('')
+const discountInput = ref(null)
 const appliedDiscount = ref(null)
 const proofFile = ref(null)
 const proofUploadedUrl = ref('')
@@ -751,12 +766,14 @@ async function openCheckoutStep() {
 }
 
 async function applyDiscountCode() {
+  if (discountLoading.value || submitting.value || appliedDiscount.value) return
   const normalizedCode = normalizeDiscountInput(discountCode.value)
   discountCode.value = normalizedCode
   appliedDiscount.value = null
 
   if (!normalizedCode) {
     discountError.value = 'Ingresa un código antes de aplicarlo.'
+    discountInput.value?.focus()
     return
   }
 
@@ -767,25 +784,36 @@ async function applyDiscountCode() {
 
   if (!isValidDiscountCode(normalizedCode)) {
     discountError.value = 'El código debe tener entre 3 y 50 caracteres y usar solo letras, números, guion o guion bajo.'
+    discountInput.value?.focus()
     return
   }
 
   discountLoading.value = true
   discountError.value = ''
+  const validationCartKey = currentCartReservationKey.value
+  const validationSubtotal = cart.total
 
   try {
-    const { data } = await descuentosApi.validar({ code: normalizedCode, subtotal_clp: cart.total })
+    const { data } = await descuentosApi.validar({ code: normalizedCode, subtotal_clp: validationSubtotal })
+    if (currentCartReservationKey.value !== validationCartKey || cart.total !== validationSubtotal) {
+      discountError.value = 'Tu carrito cambió. Vuelve a aplicar el cupón.'
+      return
+    }
     appliedDiscount.value = data
     discountCode.value = data.code
+    if (isDiscountErrorMessage(checkoutError.value)) checkoutError.value = ''
     if (cart.view === 'checkout') {
       await calculateShipping()
     }
-    ui.success(`Código ${data.code} aplicado correctamente.`)
   } catch (error) {
     appliedDiscount.value = null
     discountError.value = apiErrorMessage(error, 'No pudimos aplicar ese código.')
   } finally {
     discountLoading.value = false
+    if (discountError.value && cart.open && cart.view === 'checkout') {
+      await nextTick()
+      discountInput.value?.focus()
+    }
   }
 }
 
@@ -794,6 +822,7 @@ function clearDiscountCode() {
   discountCode.value = ''
   discountError.value = ''
   checkoutError.value = ''
+  nextTick(() => discountInput.value?.focus())
   if (cart.view === 'checkout') {
     void calculateShipping()
   }
@@ -837,7 +866,13 @@ async function calculateShipping() {
 
 async function handleCheckout() {
   if(!operations.value.accepting_orders || previewMode){checkoutError.value=operations.value.pause_message;return}
-  if (submitting.value) return
+  if (submitting.value || discountLoading.value) return
+  if (discountCode.value.trim() && !appliedDiscount.value) {
+    discountError.value = 'Tienes un cupón pendiente de aplicar.'
+    await nextTick()
+    discountInput.value?.focus()
+    return
+  }
   let paymentTab = null
   let flowOpened = false
   checkoutError.value = ''
@@ -981,7 +1016,7 @@ function apiErrorMessage(error, fallback) {
 }
 
 function isDiscountErrorMessage(message) {
-  return /c[oó]digo|descuento|subtotal m[ií]nimo|vigencia|venci[oó]|usos|promoci[oó]n/i.test(String(message || ''))
+  return /c[oó]digo|cup[oó]n|descuento|subtotal m[ií]nimo|vigencia|venci[oó]|usos|promoci[oó]n/i.test(String(message || ''))
 }
 
 function handleProofSelected(event) {
@@ -1075,12 +1110,17 @@ onBeforeUnmount(() => {
 <style scoped>
 .drawer-title.drawer-title--christmas{display:flex;align-items:center;gap:10px}.drawer-season-icon{color:#315b47;flex-shrink:0}
 .shipping-estimator { margin-bottom: 18px; }
-.shipping-estimator summary { cursor: pointer; min-height: 44px; font-weight: 600; }
+.shipping-estimator summary { display: flex; align-items: center; gap: 9px; cursor: pointer; min-height: 48px; padding: 10px 12px; border: 1px solid #dfb0c0; border-radius: 8px; background: #fff; color: var(--cart-action); font-size: 13px; font-weight: 600; list-style: none; }
+.shipping-estimator summary::-webkit-details-marker { display: none; }
+.shipping-estimator summary svg { flex-shrink: 0; }
+.shipping-estimator summary span { flex: 1; }
+.shipping-estimator[open] .shipping-chevron { transform: rotate(180deg); }
 .shipping-estimator .form-grid { margin: 16px 0; }
 .payment-options { display: grid; gap: 12px; margin: 16px 0; }
 .payment-options label { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px; }
 .payment-options input { width: 20px; height: 20px; accent-color: var(--rose-dark); }
 .drawer-overlay {
+  --cart-action: #9b365c;
   position: fixed;
   inset: 0;
   background: rgba(42, 24, 32, 0.38);
@@ -1133,6 +1173,7 @@ onBeforeUnmount(() => {
   border: none;
   color: var(--text-muted);
   font-size: 20px;
+  border-radius: 8px;
 }
 
 .drawer-steps {
@@ -1142,14 +1183,14 @@ onBeforeUnmount(() => {
 }
 
 .step-chip {
+  min-height: 44px;
   border: 1px solid #ead7dd;
   border-radius: 999px;
   padding: 10px 14px;
   background: #fff;
   color: var(--text-muted);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0;
 }
 
 .step-chip.active {
@@ -1196,6 +1237,7 @@ onBeforeUnmount(() => {
   background: rgba(255, 255, 255, 0.86);
   border: 1px solid rgba(191, 84, 122, 0.08);
 }
+.cart-item-main { min-width: 0; overflow-wrap: anywhere; }
 
 .cart-item-img {
   width: 72px;
@@ -1245,15 +1287,28 @@ onBeforeUnmount(() => {
 
 .remove-btn,
 .text-btn {
-  border: none;
-  background: none;
-  color: var(--text-muted);
-  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #dfb0c0;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--cart-action);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
 }
+.text-btn svg,.remove-btn svg { flex-shrink: 0; }
+.text-btn:hover:not(:disabled),.remove-btn:hover { background: #fff0f5; border-color: var(--cart-action); }
+.text-btn:disabled { opacity: .6; cursor: not-allowed; }
 
 .qty-control {
   display: grid;
-  grid-template-columns: repeat(3, 32px);
+  grid-template-columns: repeat(3, 44px);
   align-items: center;
   border: 1px solid #ead7dd;
   border-radius: 999px;
@@ -1265,8 +1320,13 @@ onBeforeUnmount(() => {
   border: none;
   background: #fff;
   color: var(--rose-dark);
-  height: 32px;
+  height: 44px;
+  display: grid;
+  place-items: center;
 }
+.qty-control button:hover:not(:disabled) { background: #fff0f5; }
+.qty-control button:disabled { color: #a9949f; cursor: not-allowed; }
+.qty-control:focus-within { outline: 2px solid var(--cart-action); outline-offset: 3px; }
 
 .qty-control span {
   text-align: center;
@@ -1319,14 +1379,17 @@ onBeforeUnmount(() => {
 .ghost-btn {
   border-radius: 999px;
   padding: 14px 16px;
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  min-height: 48px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-align: center;
 }
 
 .primary-btn {
   border: none;
-  background: var(--rose-dark);
+  background: var(--cart-action);
   color: #fff;
 }
 
@@ -1429,14 +1492,35 @@ onBeforeUnmount(() => {
 
 .discount-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) 160px;
   gap: 10px;
   align-items: center;
 }
 
-.discount-clear {
-  min-width: 110px;
-}
+.coupon-label { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 600; color: var(--dark); }
+.discount-row input { width: 100%; min-width: 0; min-height: 48px; padding: 12px; border: 1px solid #d8b0c0; border-radius: 8px; background: #fff; color: var(--dark); font: inherit; font-size: 16px; line-height: 1.4; }
+.discount-row input::placeholder { color: #866476; opacity: 1; }
+.discount-row input[aria-invalid="true"] { border-color: #a52b4d; }
+.coupon-apply { display: inline-flex; justify-content: center; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 12px 16px; border: 1px solid var(--cart-action); border-radius: 8px; background: var(--cart-action); color: #fff; font-size: 14px; font-weight: 600; letter-spacing: 0; line-height: 1.4; white-space: nowrap; }
+.coupon-apply svg { flex: 0 0 18px; }
+.coupon-apply:hover:not(:disabled) { background: #7c2748; border-color: #7c2748; }
+.coupon-apply:disabled { cursor: not-allowed; }
+.coupon-apply.is-applied { background: #edf7f0; border-color: #a7cbb3; color: #276441; }
+.discount-clear { min-width: 144px; justify-self: start; }
+.coupon-status:empty { display: none; }
+.coupon-success { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border: 1px solid #bbd9c5; border-radius: 8px; background: #f0f8f3; color: #276441; font-size: 13px; line-height: 1.5; }
+.coupon-success svg { flex: 0 0 20px; margin-top: 1px; }
+.coupon-success div { min-width: 0; display: grid; gap: 3px; overflow-wrap: anywhere; }
+.coupon-success strong { font-weight: 600; }
+.coupon-pending,.coupon-error { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 1.5; }
+.coupon-pending { color: #79510e; }
+.coupon-error { color: #a52b4d; }
+.coupon-pending svg,.coupon-error svg { flex-shrink: 0; margin-top: 2px; }
+.drawer button:focus-visible,.discount-row input:focus-visible { outline: 2px solid var(--cart-action); outline-offset: 3px; }
+.action-spin { animation: cart-action-spin 1s linear infinite; }
+@keyframes cart-action-spin { to { transform: rotate(360deg); } }
+@media (max-width:400px) { .discount-row { grid-template-columns: 1fr; } .coupon-apply { width: 100%; } }
+@media (prefers-reduced-motion:reduce) { .action-spin { animation: none; } }
 
 .panel-ok {
   color: #4a8a63;
@@ -1616,8 +1700,8 @@ onBeforeUnmount(() => {
   }
 
   .drawer-close {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     display: grid;
     place-items: center;
   }
@@ -1648,8 +1732,10 @@ onBeforeUnmount(() => {
 
   .cart-item-side {
     grid-column: 1 / -1;
-    justify-items: stretch;
-    align-content: start;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
   }
 
   .remove-btn {
@@ -1662,14 +1748,6 @@ onBeforeUnmount(() => {
 
   .form-grid {
     grid-template-columns: 1fr;
-  }
-
-  .discount-row {
-    grid-template-columns: 1fr;
-  }
-
-  .discount-clear {
-    min-width: 0;
   }
 
   .summary-card,
