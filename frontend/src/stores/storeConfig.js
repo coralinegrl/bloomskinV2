@@ -18,6 +18,6 @@ export const useStoreConfig=defineStore('store-config',()=>{
     if(Number.isFinite(serverTime))serverOffset=serverTime-Date.now()
     site.value=settings || {};tick()
   }
-  return {site,operations,christmasActive,christmasMotionPaused,toggleChristmasMotion,setSite,tick}
+  return {site,operations,now,christmasActive,christmasMotionPaused,toggleChristmasMotion,setSite,tick}
 })
 function readMotionPreference(){try{return localStorage.getItem('bs_christmas_motion_paused')==='true'}catch{return false}}

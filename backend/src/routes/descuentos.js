@@ -6,7 +6,25 @@ const {
   validateDiscountRow,
   findDiscountByCode,
   ensureDiscountSchema,
+  buildChristmasPromotion,
 } = require('../lib/discounts');
+const { readSettings } = require('../lib/siteSettings');
+const { seasonStatus } = require('../lib/season');
+
+router.get('/promotion', async (_req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const now = new Date();
+  try {
+    const season = seasonStatus(readSettings().operations, now.getTime());
+    if (!season.christmas_active) return res.json({ promotion: null });
+    const pool = await getPool();
+    const discount = await findDiscountByCode(pool.request(), 'NAVIDAD10');
+    res.json({ promotion: buildChristmasPromotion(discount, season, now) });
+  } catch (error) {
+    console.error('No se pudo consultar la promoción navideña:', error.code || error.name);
+    res.status(503).json({ promotion: null });
+  }
+});
 
 router.get('/', requireAdminAuth, async (_req, res) => {
   try {

@@ -91,6 +91,22 @@ function validateDiscountRow(row, subtotalClp, now = new Date()) {
   return { ok: true, discount: result };
 }
 
+function buildChristmasPromotion(row, season, now = new Date()) {
+  const seasonEnd = Date.parse(season?.christmas_ends_at);
+  if (!season?.christmas_active || !Number.isFinite(seasonEnd) || now.getTime() >= seasonEnd) return null;
+  const subtotal = Math.max(100, Number(row?.min_subtotal_clp || 0));
+  const validation = validateDiscountRow(row, subtotal, now);
+  if (!validation.ok) return null;
+  const discountEnd = row.ends_at ? new Date(row.ends_at).getTime() : seasonEnd;
+  if (!Number.isFinite(discountEnd)) return null;
+  return {
+    code: row.code,
+    discount_percent: validation.discount.discount_percent,
+    min_subtotal_clp: Number(row.min_subtotal_clp || 0),
+    ends_at: new Date(Math.min(seasonEnd, discountEnd)).toISOString(),
+  };
+}
+
 async function ensureDiscountSchema(pool) {
   await pool.request().query(`
     IF OBJECT_ID(N'dbo.discount_codes', N'U') IS NULL
@@ -234,4 +250,5 @@ module.exports = {
   ensureDiscountSchema,
   findDiscountByCode,
   sanitizeDiscountPayload,
+  buildChristmasPromotion,
 };

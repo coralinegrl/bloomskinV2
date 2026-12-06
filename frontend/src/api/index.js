@@ -143,6 +143,7 @@ export const reviewsApi = {
 }
 
 export const descuentosApi = {
+  promocion: () => publicApi.get('/descuentos/promotion'),
   listar: () => adminApi.get('/descuentos'),
   validar: payload => publicApi.post('/descuentos/validate', payload),
   crear: data => adminApi.post('/descuentos', data),

@@ -1,5 +1,6 @@
 <template>
   <div class="detail-page">
+    <AnnouncementBar />
     <AppHeader v-model:search-term="headerSearch" :cart-count="cart.count" :is-authenticated="customerAuth.isAuthenticated" @search-submit="router.push({ name: 'catalog', query: { q: headerSearch } })" @category-select="category => router.push({ name: 'catalog', query: { category } })" @cart-click="cart.openDrawer()" @favorites-click="router.push('/favoritos')" @account-click="customerAuth.isAuthenticated ? router.push('/mi-cuenta') : ui.openAuthModal()" />
     <div class="detail-shell">
       <RouterLink :to="{ name: 'catalog' }" class="back-link">← Volver al catálogo</RouterLink>
@@ -145,6 +146,7 @@ import ProductInformation from '../components/store/ProductInformation.vue'
 import ProductDelivery from '../components/store/ProductDelivery.vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import AppHeader from '../components/store/AppHeader.vue'
+import AnnouncementBar from '../components/ui/AnnouncementBar.vue'
 import StoreFooter from '../components/store/StoreFooter.vue'
 import ProductCard from '../components/store/ProductCard.vue'
 import StarRating from '../components/store/StarRating.vue'
