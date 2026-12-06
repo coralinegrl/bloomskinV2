@@ -6,6 +6,16 @@ test('details validate types and lengths, trim text, and never fill missing info
   assert.equal(sanitizeDetails({contenido:' 30 ml '}).contenido,'30 ml');assert.equal(sanitizeDetails().ingredientes,'');
   for(const input of [[],null,{modo_uso:123},{ingredientes:'x'.repeat(3001)},{textura:'bad\u0000'}])assert.throws(()=>sanitizeDetails(input),{code:'INVALID_COMMERCE'});
 });
+
+test('complete ingredients support long palette INCI, explicit clearing, and legacy detail shapes',()=>{
+  assert.equal(Object.hasOwn(sanitizeDetails({ingredientes:'Destacados: Centella.'}),'ingredientes_completos'),false);
+  const text='Water, Glycerin, Silica. '.repeat(500);
+  assert.equal(sanitizeDetails({ingredientes_completos:text}).ingredientes_completos,text.trim());
+  assert.equal(sanitizeDetails({ingredientes_completos:''}).ingredientes_completos,'');
+  for(const value of [123,{},'x'.repeat(20001),'Water\u0000'])assert.throws(()=>sanitizeDetails({ingredientes_completos:value}),{code:'INVALID_COMMERCE'});
+  const product=hydrateCommerce({details_json:JSON.stringify({ingredientes_completos:text}),costs_json:'{"base_clp":4242}'});
+  assert.equal(product.details.ingredientes_completos,text.trim());assert.equal(Object.hasOwn(product,'costs'),false);
+});
 test('costs distinguish unknown from zero and resolve per-variant overrides',()=>{
   const costs=sanitizeCosts({base_clp:'4000',variants:{Rosa:0,Rojo:''}},['Rosa','Rojo']);
   assert.equal(unitCost({costs},'Rosa'),0);assert.equal(unitCost({costs},'Rojo'),4000);assert.equal(unitCost({}),null);

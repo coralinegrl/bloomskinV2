@@ -56,6 +56,8 @@ test('planning does not mutate products and applying the same text is idempotent
   const change=plan.changes[0],applied={...product,descripcion:change.descripcion,details_json:JSON.stringify(change.details)};
   assert.equal(stableProduct(applied),stableProduct(product));
   assert.equal(contentPlan(manifest,[snapshot(product)],[applied]).changes.length,0);
+  const withComplete={...applied,details_json:JSON.stringify({...change.details,ingredientes_completos:'Water, Glycerin.'})};
+  assert.equal(contentPlan(manifest,[snapshot(product)],[withComplete]).changes.length,0);
 });
 
 test('owner edits after research are never overwritten, including already researched details',()=>{

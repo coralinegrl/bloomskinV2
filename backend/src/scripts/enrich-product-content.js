@@ -45,7 +45,7 @@ function contentPlan(manifest,identities,products,strict=true){
       if(!before||!product||before.nombre!==product.nombre||before.marca!==product.marca||before.tonos_json!==product.tonos_json||before.imagen_url!==product.imagen_url||(before.categoria!==product.categoria&&row.categoria_correcta!==product.categoria))throw Error(`Product ${id} changed identity or variants; review again`);
       seen.add(id);
       if(row.status==='pending'){pending.push(id);continue;}
-      const details=sanitizeDetails(row.details),description=row.descripcion.trim();
+      const details=sanitizeDetails({...hydrateCommerce(product).details,...row.details}),description=row.descripcion.trim();
       const category=row.categoria_correcta;
       const equal=description===product.descripcion&&JSON.stringify(details)===JSON.stringify(hydrateCommerce(product).details)&&(!category||category===product.categoria);
       const currentHash=contentHash(product);

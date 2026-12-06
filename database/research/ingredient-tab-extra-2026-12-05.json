@@ -1,0 +1,651 @@
+{
+  "products": [
+    {
+      "ids": [
+        122
+      ],
+      "status": "pending",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/107-beauty-scalp-cooling-breeze-shampoo-380ml/info.html/pid.1136413820",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://107beauty.com/products/scalp-purifying-microbiome-shampoo-copy",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://intl.iherb.com/pr/107-beauty-scalp-cooling-breeze-shampoo-12-84-fl-oz-380-ml/155919",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "",
+      "note": "Pendiente: la pagina original YesStyle no resulta accesible. SEE FULL INGREDIENTS del fabricante devuelve una lista cortada en Lavandula Angust; iHerb publica una lista mas larga con distinto orden y componentes. No completar la lista truncada ni fusionar ambas formulas sin confirmar version/etiqueta."
+    },
+    {
+      "ids": [
+        1
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://jolse.com/product/abib-pore-cleansing-oil-heartleaf-oil-wash-200ml/84501/",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Cetyl Ethylhexanoate, Sorbeth-30 Tetraoleate, Triethylhexanoin, Caprylic/Capric Triglyceride, Ethylhexyl Palmitate, Helianthus Annuus (Sunfl ower) Seed Oil, Isopropyl Palmitate, Polyisobutene, Houttuynia Cordata Extract, Simmondsia Chinensis (Jojoba) Seed Oil, Macadamia Ternifolia Seed Oil, Oryza Sativa (Rice) Bran Oil, Persea Gratissima (Avocado) Oil, Camellia Japonica Seed Oil, Gluconolactone, Castanea Crenata (Chestnut) Shell Extract, Lavandula Angustifolia (Lavender) Flower Extract, Rosmarinus Officinalis (Rosemary) Leaf Oil, Pogostemon Cablin Oil, Ethylhexylglycerin, Caprylyl Glycol, Salvia Sclarea (Clary) Oil, Anthemis Nobilis Flower Oil, Water, Butylene Glycol, 1,2-Hexanediol, Tocopherol",
+      "note": "Abib Pore Cleansing Oil Heartleaf Oil Wash 200 ml: lista de Ingredients de Jolse. Se conserva literalmente la errata tipografica Sunfl ower del comercio; confirmar el envase del lote."
+    },
+    {
+      "ids": [
+        96
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/info.html/pid.1132449411",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://anua.com/products/azelaic-acid-10-hyaluron-redness-soothing-serum",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Water, Azelaic Acid, Propylene Glycol, Sodium Hydroxide, Dipropylene Glycol, 1,2-Hexanediol, Panthenol, Hydroxyethylcellulose, Betaine Salicylate, Glycerin, Biosaccharide Gum-1, Ethylhexylglycerin, Allantoin, Dipotassium Glycyrrhizate, Melia Azadirachta Leaf Extract, Camellia Sinensis Leaf Water, Sodium Hyaluronate, Melia Azadirachta Flower Extract, Niacinamide, Aloe Barbadensis Leaf Juice, Beta-Glucan, Centella Asiatica Extract, Centella Asiatica Leaf Extract, Centella Asiatica Root Extract, Madecassoside, Asiaticoside, Asiatic Acid, Madecassic Acid, Squalane, Zinc PCA, Butylene Glycol, Pentylene Glycol, Caprylyl/Capryl Glucoside, Hydrogenated Lecithin, Ceramide NP",
+      "note": "Anua Azelaic Acid 10 Hyaluron Redness Soothing Serum: formula publicada por Anua US, presentacion 30 ml. Confirmar version regional y lote en envase; no extrapolar a otros serums azelaicos."
+    },
+    {
+      "ids": [
+        97
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/info.html/pid.1132942898",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Water, Glycerin, Niacinamide, Tranexamic Acid, Butylene Glycol, Diethoxyethyl Succinate, 1,2-Hexanediol, Arbutin, Sodium Hyaluronate, Alpha-Arbutin, Coccinia Indica Fruit Extract, Eclipta Prostrata Extract, Macadamia Integrifolia Seed Oil, Olea Europaea (Olive) Fruit Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Vitis Vinifera (Grape) Seed Oil, Theobroma Cacao (Cocoa) Extract, Hydrolyzed Hyaluronic Acid, Chamaecyparis Obtusa Leaf Extract, Prunus Persica (Peach) Flower Extract, Camellia Sinensis Seed Oil, Yeast Ferment Extract, Centella Asiatica Extract, Artemisia Princeps Leaf Extract, Candida Bombicola/Glucose/Methyl Rapeseedate Ferment, Hyaluronic Acid, Pentylene Glycol, Betaine Salicylate, Sucrose Palmitate, Hydrogenated Lecithin, Gellan Gum, Sodium Phytate, Cellulose, Caprylic/Capric Triglyceride, Panthenol, Cyanocobalamin, Polyglutamic Acid, 3-0-Ethyl Ascorbic Acid, Ceramide NP, Dextrin, Asiaticoside, Madecassic Acid, Asiatic Acid, Dimethylsilanol Hyaluronate, Hydrolyzed Sodium Hyaluronate, Potassium Hyaluronate, Hydroxypropyltrimonium Hyaluronate, Sodium Hyaluronate Crosspolymer, Sodium Hyaluronate Dimethylsilanol, Sodium Acetylated Hyaluronate, Xanthan Gum",
+      "note": "Anua Niacinamide 10 TXA 4 Serum: INCI de Major Ingredients. YesStyle indica renovacion del envase sin cambio de formula y advierte posibles diferencias entre opciones; no certifica el lote de tienda. Se conserva 3-0-Ethyl tal como aparece."
+    },
+    {
+      "ids": [
+        146
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/celimax-txa-body-clarifying-pad-50-pads/info.html/pid.1137733401",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Water, Glycolic Acid, Propanediol, Pentylene Glycol, Diethoxyethyl Succinate, Niacinamide, Sodium Hydroxide, Butylene Glycol, 1,2-Hexanediol, Dipropylene Glycol, Tromethamine, Hydroxyacetophenone, Tranexamic Acid, Salicylic Acid, Allantoin, Disodium EDTA, Gluconolactone, Eriobotrya Japonica Leaf Extract, Mentha Viridis (Spearmint) Extract, Salix Alba (Willow) Bark Extract, Sodium Hyaluronate, Hyaluronic Acid, Hydrolyzed Hyaluronic Acid, Hydrolyzed Sodium Hyaluronate, Hydroxypropyltrimonium Hyaluronate, Potassium Hyaluronate, Sodium Hyaluronate Crosspolymer, Sodium Acetylated Hyaluronate",
+      "note": "Celimax TXA Body Clarifying Pad, 50 pads / 200 ml: lista completa publicada en Major Ingredients; formula sujeta a cambios, cotejar envase."
+    },
+    {
+      "ids": [
+        154
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/info.html/pid.1088258097",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://en.koreadepart.com/item/1791173496",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "01 Cotton Candy Violet\nA: Talc, Mica (CI 77019), Nylon-12, Titanium Dioxide (CI 77891), Neopentyl Glycol Diethylhexanoate, Silica, Phenyl Trimethicone, Magnesium Myristate, Magnesium Stearate, Methylpropanediol, Diisostearyl Malate, Dipentaerythrityl Hexahydroxystearate/Hexastearate/Hexarosinate, Isostearyl Neopentanoate, Octyldodecyl Stearoyl Stearate, Propanediol, Caprylic/Capric Triglyceride, Polybutene, Lauroyl Lysine, Dimethicone, Methicone, Hydrogenated Lecithin, Triethoxycaprylylsilane, Water, Yellow 5 Lake (CI 19140), Red 30 (CI 73360).\nB: Talc, Mica (CI 77019), Nylon-12, Silica, Octyldodecyl Stearoyl Stearate, Phenyl Trimethicone, Boron Nitride, Magnesium Myristate, Magnesium Stearate, Ultramarines (CI 77007), Titanium Dioxide (CI 77891), Methylpropanediol, Propanediol, Dimethicone, Hydrogenated Lecithin, Lauroyl Lysine, Triethoxycaprylylsilane, Methicone, Water, Red 30 (CI 73360), Iron Oxides (CI 77491).",
+      "note": "Solo tono del propietario 01 Cotton Candy Violet (4.5 g x 2). Se preservan por separado las formulas A y B publicadas expresamente para ese tono; no aplican al resto de colores."
+    },
+    {
+      "ids": [
+        101
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/info.html/pid.1130946339",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://www.yesstyle.com/en/celimax-the-vita-a-retinal-shot-tightening-booster-anti-aging-ampulle/info.html/pid.1130946339",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Water, Butylene Glycol, Glycerin, Caprylic/Capric Triglyceride, Cetearyl Alcohol, Niacinamide, Diisostearyl Malate, 1,2-Hexanediol, Polypropylsilsesquioxane, Panthenol, Cetearyl Olivate, Cetearyl Glucoside, Sorbitan Olivate, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Lecithin, Carbomer, Arginine, Dimethicone/Vinyl Dimethicone Crosspolymer, Tocopherol, Retinal(0.1%), Xanthan Gum, Ethylhexylglycerin, Adenosine, Sorbitan Isostearate, Sodium Lactate, Hydrolyzed Sponge, Disodium EDTA, Polysorbate 20, Ascorbic Acid, Glucose, Palmitoyl Tripeptide-1, Palmitoyl Tetrapeptide-7",
+      "note": "The Vita-A Retinal Shot Tightening Booster, 15 ml, retinal 0.1%: INCI publicado en Major Ingredients. No confundir con The Vita-A Retinol Shot Tightening Serum."
+    },
+    {
+      "ids": [
+        162
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/cosrx-advanced-snail-96-mucin-power-essence-essence-met-slakkenslijm/info.html/pid.1052684695",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Snail Secretion Filtrate, Betaine, Butylene Glycol, 1,2-Hexanediol, Sodium Polyacrylate, Phenoxyethanol, Sodium Hyaluronate, Allantoin, Ethyl Hexanediol, Carbomer, Panthenol, Arginine",
+      "note": "Lista completa transcrita de Major Ingredients de YesStyle para la variante enlazada; formula sujeta a cambios y pendiente de cotejo con el envase del lote."
+    },
+    {
+      "ids": [
+        95
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/info.html/pid.1128914282",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://www.yesstyle.com/en/cosrx-aloe-54-2-aqua/info.html/pid.1128914282",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Aloe Barbadensis Leaf Water, Homosalate, Butylene Glycol, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Ethylhexyl Salicylate, Glycerin, Water, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, C12-15 Alkyl Benzoate, Methyl Trimethicone, Niacinamide, Titanium Dioxide (CI 77891), Diisopropyl Sebacate, Terephthalylidene Dicamphor Sulfonic Acid, 1,2-Hexanediol, Potassium Cetyl Phosphate, Cetearyl Alcohol, Tromethamine, Glyceryl Stearate, Behenyl Alcohol, Polyacrylate Crosspolymer-6, Xanthan Gum, Sodium Polyacryloyldimethyl Taurate, Hydrogenated Lecithin, Poly C10-30 Alkyl Acrylate, Ethylhexylglycerin, Stearic Acid, Aluminum Hydroxide, Polyglyceryl-3 Methylglucose Distearate, Palmitic Acid, Iron Oxides (CI 77491), Disodium EDTA, Triethoxycaprylylsilane, Iron Oxides (CI 77492), Sodium Hyaluronate, Allantoin, Myristic Acid, Cyanocobalamin, Lauric Acid, Tocopherol",
+      "note": "COSRX Aloe 54.2 Aqua Tone-Up Sunscreen: INCI completo de Major Ingredients de la pagina exacta. Lista auditada y corregida: no confundir con Aloe Soothing Sun Cream ni extrapolar a formulas regionales distintas."
+    },
+    {
+      "ids": [
+        44
+      ],
+      "status": "pending",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/dr-althea-345-relief-cream-renewed-50ml/info.html/pid.1124698946",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://doctoraltheaglobal.com/products/345-relief-cream",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "",
+      "note": "Pendiente: la ficha YesStyle Renewed 50 ml no abre. La pagina actual del fabricante publica una formula con Melaleuca Alternifolia Leaf Water en segundo lugar y Sodium DNA, que no permite confirmar la formula renovada del lote de tienda. No sustituir por una formula antigua o vigente sin identificar version."
+    },
+    {
+      "ids": [
+        159
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/info.html/pid.1130053057",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://www.frudia.com/product/product01.php?catcode=11100000&prdcode=2407040001&ptype=view",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Water, Octocrylene, Homosalate, Ethylhexyl Salicylate, Butyl Methoxydibenzoylmethane, Butyloctyl Salicylate, Niacinamide, Dicaprylyl Carbonate, Dipropylene Glycol, Cetearyl Alcohol, Cetearyl Glucoside, Poly C10-30 Alkyl Acrylate, Sorbitan Olivate, Polymethylsilsesquioxane, Vaccinium Angustifolium Fruit Extract, Benzyl Glycol, Glyceryl Stearate SE, Panthenol, Carbomer, Arginine, Tocopheryl Acetate, Glycerin, Glyceryl Glucoside, Ethylhexylglycerin, Xanthan Gum, Hydroxypropyl Methylcellulose Stearoxy Ether, Disodium EDTA, Perfume, Adenosine, Propanediol, Caprylic/Capric Triglyceride, Pentylene Glycol, Sodium Hyaluronate Crosspolymer, Hydrolyzed Glycosaminoglycans, Hydrogenated lecithin, 1,2-Hexanediol, Sodium Hyaluronate, Tocopherol, Ganoderma Lucidum Stem Extract, Hydrolyzed Hyaluronic Acid, Phytosterols, Hyaluronic Acid",
+      "note": "FRUDIA Blueberry Hydrating Air Fit Sunscreen, 50 g: lista completa Ingredients del fabricante. No se sustituye por la lista estadounidense de Drug Facts, que separa activos/inactivos y presenta diferencias de orden y componentes."
+    },
+    {
+      "ids": [
+        147
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/info.html/pid.1135628663",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://lhbg.de/frudia-glow-juicy-jam/FFDFKTGJ104",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "07 Coco Cherry: Hydrogenated Polyisobutene, Bis-Behenyl/Isostearyl/Phytosteryl Dimer Dilinoleyl Dimer Dilinoleate, Diisostearyl Malate, Bis-Diglyceryl Polyacyladipate-2, Hydrogenated Poly(C6-14 Olefin), Phytosteryl/Isostearyl/Cetyl/Stearyl/Behenyl Dimer Dilinoleate, Polyglyceryl-2 Triisostearate, Synthetic Wax, Silica Dimethyl Silylate, Tribehenin, Ethylhexyl Palmitate, 1,2-Hexanediol, Hydrogenated Castor Oil, Tocopherol, Aluminum Hydroxide, Sorbitan Sesquioleate, Caprylic/Capric Triglyceride, Trihydroxystearin, Water(Aqua), Barium Sulfate, Glycerin, Sodium Hyaluronate, Rosin, Bakuchiol, Rosa Canina Fruit Oil, Pentylene Glycol, Glucomannan, Collagen Amino Acids, CI 77499, CI 15850:1, CI 15985, CI 42090, Fragrance(Parfum), Limonene, Linalool",
+      "note": "Solo tono del propietario Coco Cherry 07, GTIN 8803348052746: lista completa INCI de la ficha especifica. Mellow Peach 04 sigue pendiente de confirmacion con pagina/etiqueta accesible; NO aplicar esta formula al 04 ni declarar que todos los tonos comparten INCI."
+    },
+    {
+      "ids": [
+        168
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/dr-althea-345-relief/info.html/pid.1135801052",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://doctoraltheaglobal.com/products/345-relief-cream-mist",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Oryza Sativa (Rice) Bran Water, 1,2-Hexanediol, Triethylhexanoin, Glycerin, Hydrogenated Poly(C6-14 Olefin), Tocopherol, Water, Butylene Glycol, Methylpropanediol, Pentylene Glycol, Streptococcus Thermophilus Ferment, Pyrus Malus (Apple) Juice, Panthenol, Hydrolyzed Hyaluronic Acid, Polyquaternium-51, Betaine, Trilaurate-4 Phosphate, Cynanchum Atratum Extract, Althaea Rosea Flower Extract, Oryza Sativa (Rice) Extract, Sea Salt, Aspergillus Ferment, Sodium Phytate, Citric Acid, Madecassoside, Hydroxypropyltrimonium Hyaluronate, Centella Asiatica Leaf Extract, Houttuynia Cordata Extract, Aloe Barbadensis Leaf Water, Bifida Ferment Extract, Hyaluronic Acid, Silanetriol, Avena Sativa (Oat) Kernel Extract, Lactobacillus Ferment, Hydrolyzed Rice Protein, Rice Amino Acids",
+      "note": "345 Relief Cream Mist: lista completa de Ingredients del fabricante, incluida Trilaurate-4 Phosphate (omitida por algunas fuentes secundarias). La pagina ofrece 60 y 100 ml; volumen del lote de tienda no confirmado. No es la crema 345 en tubo."
+    },
+    {
+      "ids": [
+        15
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://jolse.com/product/its-skin-snail-collagen-active-toner-120ml/87685/",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://us.oliveyoung.com/products/UA24826409",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://www.belieef.com/it-s-skin-snail-collagen-active-toner-120ml-404675.html",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Water, Butylene Glycol, Glycerin, Betaine, Dipropylene Glycol, Hydroxyacetophenone, Snail Secretion Filtrate, PPG-26-Buteth-26, Caprylyl Glycol, PEG-40 Hydrogenated Castor Oil, Sodium Citrate, Ethyl Hexanediol, Sodium Polyacrylate, Adenosine, Hydroxyethylcellulose, 1,2-Hexanediol, Citric Acid, Sodium Phytate, Phenoxyethanol, Hydrolyzed Collagen, Collagen, Fragrance, Gluconolactone, Sodium Hyaluronate, Castanea Crenata (Chestnut) Shell Extract, Dipotassium Glycyrrhizate, Panthenol, Pisum Sativum (Pea) Seed Extract, Caprylic/Capric Triglyceride, Hydrogenated Lecithin, Disodium Phosphate, Polysorbate 60, Lecithin, Ethylhexylglycerin, Sodium Phosphate, Ceramide NP.",
+      "note": "It's Skin Snail Collagen Active Toner 120 ml: lista de 36 ingredientes en Full Ingredients de Olive Young, contrastada con la lista legible de Belieef. Se reparan espacios insertados dentro de palabras usando esa transcripcion coincidente; no se mezcla con emulsion ni cream de la linea. Jolse muestra Ingredients: '-' y no aporta INCI."
+    },
+    {
+      "ids": [
+        72
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://m.jolse.com/product/ksecret-seoul-1988-boosting-ball-collagen-100-35mg/89641/",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://www.ksecret.co.id/products/seoul-1988-boosting-ball-collagen-100",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Hydrolyzed Collagen",
+      "note": "SEOUL 1988 Boosting Ball: Collagen 100%, composicion completa declarada como un unico ingrediente por KSECRET Indonesia. La fuente indica 35 mg x 7; no se presupone que la tienda venda siete unidades. No incluye el serum con el que se mezcla."
+    },
+    {
+      "ids": [
+        18
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/numbuzin-no-9-nad-bio-lifting-sil-essence-50ml/info.html/pid.1132864358",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://us.numbuzin.com/products/no-9-nad-bio-lifting-sil-essence",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Water, Glycerin, Hydrogenated Poly(C6-14 Olefin), Polyglycerin-3, Butylene Glycol, Pentaerythrityl Tetraethylhexanoate, Propanediol, Dimethicone, 1,2-Hexanediol, Niacinamide, Methylpropanediol, Cetearyl Alcohol, Glyceryl Stearate, Hydrogenated Vegetable Oil, Polyglyceryl-3 Methylglucose Distearate, Butyrospermum Parkii (Shea) Butter, Dimethicone Crosspolymer, Ammonium Acryloyldimethyltaurate/VP Copolymer, Sodium Polyacrylate, Hydrogenated Lecithin, Carbomer, Xanthan Gum, Pentylene Glycol, Tromethamine, Ethylhexylglycerin, Adenosine, Palmitic Acid, Stearic Acid, Sodium Phytate, Cholesterol, Sodium Hyaluronate, Adenosine Triphosphate, Hydroxypropyl Cyclodextrin, Nicotinamide Adenine Dinucleotide, Beta-Glucan, Tocopherol, Palmitoyl Tripeptide-5, Copper Gluconate, Saccharomyces/Copper Ferment, Saccharomyces/Iron Ferment, Saccharomyces/Magnesium Ferment, Saccharomyces/Silicon Ferment, Saccharomyces/Zinc Ferment, Resveratrol, Capryloyl Dipeptide-17, Thioctic Acid, Leuconostoc/Radish Root Ferment Filtrate, Glutathione, Tremella Fuciformis (Mushroom) Extract, Haematococcus Pluvialis Oil, Potassium Hydroxide, Hesperidin Methyl Chalcone, Sorbitan Laurate, Steareth-20, Astaxanthin, Sodium Lactate, Hydroxyethylcellulose, Acetyl Dipeptide-1 Cetyl Ester, Dipeptide Diaminobutyroyl Benzylamide Diacetate, Heptasodium Hexacarboxymethyl Dipeptide-12, Panthenol, Polysorbate 20, Sodium Citrate, Chlorhexidine Digluconate, Dextran, Hexapeptide-2, Magnesium Chloride, Tetradecyl Aminobutyroylvalylaminobutyric Urea Trifluoroacetate, Acetyl Tetrapeptide-5, Dipeptide-2, Potassium Sorbate, Acetyl Hexapeptide-8, Palmitoyl Dipeptide-5 Diaminobutyroyl Hydroxythreonine, Citric Acid, Biotin, Palmitoyl Tetrapeptide-7, Biotinoyl Tripeptide-1, Acetyl Tetrapeptide-3, Trifolium Pratense (Clover) Flower Extract, Tocopheryl Acetate, Palmitoyl Tripeptide-8, Dipeptide-4, Hexapeptide-11, Pentapeptide-18, Tripeptide-3, sh-Decapeptide-7, sh-Octapeptide-4, Palmitoyl Tripeptide-1, Ascorbic Acid Polypeptide, Hexapeptide-9, Oligopeptide-3, Palmitoyl Hexapeptide-12, Tripeptide-1, Palmitoyl Pentapeptide-4, Ubiquinone, Copper Tripeptide-1, Caffeoyl Tripeptide-1, Caffeoyl sh-Octapeptide-4, Galloyl Pentapeptide-33, Kojyl Carboxy Dipeptide-23, Nicotinoyl Tripeptide-1, Octapeptide-7, Oligopeptide-1, sh-Decapeptide-9, sh-Oligopeptide-9, sh-Pentapeptide-19, Asparagine, Glutamine, Tryptophan, Oligopeptide-2, sh-Oligopeptide-1, sh-Oligopeptide-2, sh-Polypeptide-1, sh-Polypeptide-22, sh-Polypeptide-3, Acetyl Octapeptide-3, Acetyl Tetrapeptide-2, Acetyl Tetrapeptide-9, Carnosine, Nonapeptide-1",
+      "note": "No.9 NAD+ BIO Lifting-sil Essence: Full Ingredients del fabricante numbuzin US. Se conserva la lista completa, incluidos los peptidos finales; no usar la formula del toner ni de la mascarilla."
+    },
+    {
+      "ids": [
+        16
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/numbuzin-%D9%86%D9%85%D8%A8%D9%88%D8%B2%D8%AF%D9%86-no/info.html/pid.1135064251",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Water, Methylpropanediol, Niacinamide, PEG/PPG-17/6 Copolymer, Propanediol, 1,2-Hexanediol, Tripropylene Glycol, Glyceryl Glucoside, Xylitylglucoside, PEG-40 Hydrogenated Castor Oil, Anhydroxylitol, Glycerin, Polyglyceryl-10 Laurate, Candida Bombicola/Glucose/Methyl Rapeseedate Ferment, C20-40 Pareth-10, Tocopheryl Acetate, Xylitol, Cetearyl Alcohol, Sodium DNA, Hydrogenated Lecithin, Glucose, Polyacrylate Crosspolymer-6, Ethylhexylglycerin, Adenosine, Ceramide NP, Sodium Phytate, Helianthus Annuus (Sunflower) Seed Oil, Melia Azadirachta Leaf Extract, Melia Azadirachta Flower Extract, Citric Acid, Hydroxyethylcellulose, Sodium Citrate, Phytosterols, Coccinia Indica Fruit Extract, Aloe Barbadensis Flower Extract, Solanum Melongena (Eggplant) Fruit Extract, t-Butyl Alcohol, Ocimum Sanctum Leaf Extract, Curcuma Longa (Turmeric) Root Extract, Corallina Officinalis Extract, Cyanocobalamin, Caprylic/Capric Triglyceride, Hydrolyzed Collagen, Butylene Glycol, Adenosine Triphosphate, Nicotinamide Adenine Dinucleotide, Resveratrol, Pullulan, Sodium Palmitoyl Sarcosinate, Palmitic Acid, C12-14 Alketh-12, Pisum Sativum (Pea) Peptide, Stearic Acid, Polyglyceryl-6 Laurate, Caprylyl Glycol, Dipeptide Diaminobutyroyl Benzylamide Diacetate, Dextran, Hydrolyzed Elastin, Soluble Collagen, Acetyl Tetrapeptide-3, Trifolium Pratense (Clover) Flower Extract, Disodium EDTA, Myristic Acid, Acetyl Hexapeptide-8, Mannose, sh-Octapeptide-4, sh-Decapeptide-7, Palmitoyl Pentapeptide-4, Palmitoyl Tripeptide-1, Copper Tripeptide-1, Hexapeptide-9, Nonapeptide-1, Tripeptide-1, Arachidic Acid, Collagen, Elastin, Glutathione, Palmitoyl Tetrapeptide-7, Arginine/Lysine Polypeptide, Oligopeptide-29, Oligopeptide-32, Acetyl Tetrapeptide-5, Acetyl Tetrapeptide-9, Acetyl Tetrapeptide-2, Acetyl Octapeptide-3, Acetyl Hexapeptide-1, Alanine/Histidine/Lysine Polypeptide Copper HCl, Acetyl Dipeptide-1 Cetyl Ester, Acetyl sh-Pentapeptide-1, Biotinoyl Tripeptide-1, Dipeptide-4, Hexapeptide-11, Hexapeptide-12, Lauric Acid, Myristoyl Pentapeptide-17, Myristoyl Hexapeptide-16, Myristoyl Pentapeptide-4, Nicotinoyl Tripeptide-1, Nonapeptide-7, Nicotinoyl Tripeptide-35, Nicotinoyl Dipeptide-26, Nicotinoyl Dipeptide-23, Octapeptide-2, Palmitoyl Tripeptide-5, Palmitoyl Hexapeptide-12, Pentapeptide-13, Palmitoyl Tetrapeptide-10, Palmitoyl Tripeptide-38, Palmitoyl Tripeptide-29, Palmitoyl Tripeptide-8, sr-(Oligopeptide-91 Clostridium Botulinum Polypeptide-1), Tetrapeptide-44, Tetrapeptide-30, Tripeptide-10 Citrulline, Tripeptide-32, Tripeptide-29, sh-Polypeptide-22, sh-Oligopeptide-1, sh-Polypeptide-1, sh-Polypeptide-9, sh-Oligopeptide-2, sh-Polypeptide-11, sh-Polypeptide-3, sh-Polypeptide-16, sh-Polypeptide-62",
+      "note": "Lista completa transcrita de Major Ingredients de YesStyle para la variante enlazada; formula sujeta a cambios y pendiente de cotejo con el envase del lote."
+    },
+    {
+      "ids": [
+        132
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/nineless-root-biome-caffeine-scalp-ampoule-20ml/info.html/pid.1137362897",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://us.oliveyoung.com/products/UA27020263",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://hikoco.com/collections/available/products/root-biome-caffeine-scalp-ampoule",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Aqua (Water), Alcohol Denat., Octyldodeceth-25, Propanediol, Panthenol, Caffeine, Menthol, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Methyl Diisopropyl Propionamide, Caprylyl Glycol, Tromethamine, Panax Ginseng Root Extract, Disodium EDTA, Allantoin, Ammonium Acryloyldimethyltaurate/VP Copolymer, 1,2-Hexanediol, Glycerin, Niacinamide, Butylene Glycol, Bacillus Ferment, Daucus Carota Sativa (Carrot) Leaf Extract, Biotin, Sodium Hyaluronate, Citric Acid, Arginine, Lactobacillus Ferment, Trichosanthes Kirilowii Root Extract, Houttuynia Cordata Extract, Curcuma Longa (Turmeric) Root Extract, Lycium Chinense Fruit Extract, Angelica Gigas Root Extract, Rehmannia Chinensis Root Extract, Cnidium Officinale Root Extract, Polygonum Multiflorum Root Extract, Astragalus Membranaceus Root Extract, Paeonia Lactiflora Root Extract, Ophiopogon Japonicus Root Extract, Phellodendron Amurense Bark Extract, Ginkgo Biloba Nut Extract, Pueraria Lobata Root Extract, Platycodon Grandiflorus Root Extract, Lactobacillus Ferment Lysate, Xanthan Gum, Ethylhexylglycerin",
+      "note": "Root-Biome Caffeine Scalp Ampoule, 20 ml: lista completa y legible de Ingredients de HIKOCO. Corresponde a la version con Alcohol Denat., Octyldodeceth-25 y Propanediol, coincidente con Olive Young salvo errores de transcripcion de este ultimo. No sustituir por listas de otras tiendas con Alcohol/Dipropylene Glycol o extractos resumidos; confirmar esta version en el lote."
+    },
+    {
+      "ids": [
+        29
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/numbuzin-no-3-blue-bio-retinol-pore-refining-serum-siero-viso-astringente/info.html/pid.1135064255",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://us.numbuzin.com/products/no-3-blue-bio-retinol-pore-refining-serum",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Water, Niacinamide, Butylene Glycol, Propanediol, Glycerin, Dipropylene Glycol, Pentylene Glycol, Glyceryl Glucoside, 1,2-Hexanediol, Caprylic/Capric Triglyceride, Glycereth-26, C12-14 Alketh-12, Polysorbate 20, Salicylic Acid, Calcium Chloride, Hydrolyzed Collagen, Gellan Gum, Honokiol, Panthenol, PPG-13-Decyltetradeceth-24, Hydrolyzed Sclerotium Gum, Chlorella Vulgaris Extract, Glucose, Gardenia Florida Fruit Extract, Adenosine, Acacia Senegal Gum, Panax Ginseng Adventitious Root Extracellular Vesicles, Dextrin, Lecithin, Cynanchum Atratum Extract, Silica, Centella Asiatica Callus Extracellular Vesicles, Ethylhexylglycerin, Macadamia Ternifolia Seed Oil, Retinol, Hydrogenated Lecithin, Althaea Rosea Flower Extract, Brassica Campestris (Rapeseed) Sterols, Glycine, Cholesterol, Polyglyceryl-10 Laurate, Phytosteryl/Behenyl/Octyldodecyl Lauroyl Glutamate, Tocopheryl Acetate, Aluminum/Magnesium Hydroxide Stearate, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Potassium Cetyl Phosphate, Glycine Soja (Soybean) Oil, Diethylhexyl Syringylidenemalonate, Tocopherol, Tris(Tetramethylhydroxypiperidinol) Citrate, Centella Asiatica Extract, Copper Tripeptide-1, Citric Acid, Hydroxyethylcellulose, Sodium Citrate, Melia Azadirachta Flower Extract, Coccinia Indica Fruit Extract, Melia Azadirachta Leaf Extract, Aloe Barbadensis Flower Extract, Solanum Melongena (Eggplant) Fruit Extract, Ocimum Sanctum Leaf Extract, Corallina Officinalis Extract, Curcuma Longa (Turmeric) Root Extract",
+      "note": "No.3 Blue Bio-Retinol Pore Refining Serum: Full Ingredients del fabricante numbuzin US, conservando nombres y orden publicados. No confundir con No.3 Skin Softening Serum ni con concentraciones de retinol de otros productos."
+    },
+    {
+      "ids": [
+        34
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/purito-seoul-txa-6-niacinamide-10-retinal-serum-30ml/info.html/pid.1135835099",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Water, Niacinamide, Tranexamic Acid, Glycerin, Caprylic/capric Triglyceride, 1,2-hexanediol, Methylpropanediol, Pentylene Glycol, Pvp, Ammonium Acryloyldimethyltaurate/vp Copolymer, Butylene Glycol, Agar, Gellan Gum, Ethylhexylglycerin, Sodium Citrate, Hydroxyacetophenone, Citric Acid, Hydroxydecyl Ubiquinone, Adenosine, Lactococcus Ferment Lysate, Hydrogenated Lecithin, Centella Asiatica Extract, Ficus Carica (Fig) Fruit Extract, Fructooligosaccharides, Cyanocobalamin, Xanthan Gum, Retinal, Ceramide Np, Arginine, Tocopherol, Glutathione, Bisabolol, Helianthus Annuus (Sunflower) Seed Oil, Allantoin, Xanthophylls, Sodium Chloride, Phenylpropanol, Levulinic Acid, Sodium Levulinate",
+      "note": "Lista completa transcrita de Major Ingredients de YesStyle para la variante enlazada; formula sujeta a cambios y pendiente de cotejo con el envase del lote."
+    },
+    {
+      "ids": [
+        12
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/info.html/pid.1074113181",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://www.yesstyle.com/en/round-lab-1025-dokdo-cleanser-150ml/info.html/pid.1074113181",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Water, Sodium Cocoyl Isethionate, Glycerin, Sodium Methyl Cocoyl Taurate, Coco-Betaine, Potassium Cocoyl Glycinate, Potassium Benzoate, Sodium Chloride, Polyquaternium-67, Potassium Cocoate, Citric Acid, Fructooligosaccharides, Saccharide Hydrolysate, Disodium EDTA, Pullulan, 1,2-Hexanediol, Allantoin, Panthenol, Sea Water, Sodium Acetate, Butylene Glycol, Chamomilla Recutita (Matricaria) Flower Oil, Caprylic/Capric Triglyceride, Beta-Glucan, Phosphatidylcholine, Hyaluronic Acid, Ethylhexylglycerin, Ceramide NP, Glycine, Hydrolyzed Hyaluronic Acid, Glutamic Acid, Serine, Sodium Hyaluronate, Lysine, Alanine, Arginine, Threonine, Proline",
+      "note": "Round Lab 1025 Dokdo Cleanser, ficha de 150 ml: lista completa de Major Ingredients. No extrapolar al Birch Juice Cleanser ni certificar el lote sin revisar envase."
+    },
+    {
+      "ids": [
+        109
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/skin-1004-leche-limpiadora-madagascar-centella-hyalu-cica-gentle-cleansing/info.html/pid.1135118652",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://www.skin1004.com/products/hyalu-cica-gentle-cleansing-milk",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Water, Ethylhexyl Stearate, Ethylhexyl Palmitate, Propanediol, Dicaprylyl Ether, Polyglyceryl-6 Stearate, Glycerin, Methylpropanediol, Pentylene Glycol, 1,2-Hexanediol, Panthenol, Polyacrylate Crosspolymer-6, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Centella Asiatica Extract, Polyglyceryl-6 Behenate, Musa Sapientum (Banana) Flower Extract, Rosa Damascena Flower Water, Butylene Glycol, Allantoin, Ectoin, Xanthan Gum, Pyrus Communis (Pear) Fruit Extract, Sodium Dilauramidoglutamide Lysine, Prunus Domestica Fruit Extract, Tocopherol, Ethylhexylglycerin, Cucumis Melo (Melon) Fruit Extract, Aminomethyl Propanediol, Citric Acid, Hedera Helix (Ivy) Leaf/Stem Extract, Sodium Phytate, Candida Bombicola/Glucose/Methyl Rapeseedate Ferment, Cynanchum Atratum Extract, Macadamia Ternifolia Seed Oil, Althaea Rosea Flower Extract, Hydrolyzed Vegetable Protein, Maltodextrin, Sodium Cocoyl Apple Amino Acids, Hydrolyzed Sodium Hyaluronate, Moringa Oleifera Seed Oil, Beta-Glucan, Hexylene Glycol, Ceramide NP, Phytosphingosine, Hydrogenated Lecithin, Tetrasodium Glutamate Diacetate",
+      "note": "Hyalu-Cica Gentle Cleansing Milk, 200 ml: FULL INGREDIENTS de la pagina actual del fabricante. Se transcribe esta formula vigente, sin sustituirla por la Hyalu-Teca Glass Skin Milk ni una formula clasica anterior."
+    },
+    {
+      "ids": [
+        165
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/info.html/pid.1137306876",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://www.skin1004.com/products/hyalu-teca-glass-skin-milk",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Water, Diphenylsiloxy Phenyl Trimethicone, Pentaerythrityl Tetraethylhexanoate, Butylene Glycol, Dipropylene Glycol, 1,2-Hexanediol, Glycerin, Niacinamide, Pentylene Glycol, Sodium Stearoyl Glutamate, Sodium Hyaluronate, Centella Asiatica Extract, Cetearyl Alcohol, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Chondrus Crispus Extract, Cetearyl Olivate, Sorbitan Olivate, Saccharum Officinarum (Sugarcane) Extract, Hydrogenated Lecithin, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Tromethamine, Microcrystalline Cellulose, Panthenol, Adenosine, Ethylhexylglycerin, Sphingomonas Ferment Extract, Xanthan Gum, Sodium Dilauramidoglutamide Lysine, Polysorbate 60, Sorbitan Isostearate, C12-13 Alketh-9, Cellulose Gum, Musa Sapientum (Banana) Flower Extract, Rosa Damascena Flower Water, Pyrus Communis (Pear) Fruit Extract, Prunus Domestica Fruit Extract, Ethoxydiglycol, Beta-Glucan, Cucumis Melo (Melon) Fruit Extract, Hedera Helix (Ivy) Leaf/Stem Extract, Octyldodecanol, Asiaticoside, Asiatic Acid, Glycolipids, Madecassic Acid, Tocopherol, Glycine, Glutamic Acid, Arginine, Phytosphingosine, Ectoin, Gluconolactone, Madecassoside, Squalane, Hydroxyethyl Urea, Hydrolyzed Soy Protein, Moringa Oleifera Seed Oil, Sorbitan Laurate, Ceramide NP, Collagen, Leuconostoc/Radish Root Ferment Filtrate, Avena Sativa (Oat) Peptide, Collagen Extract, Hydroxyethylcellulose, Acetyl Dipeptide-1 Cetyl Ester, Hexapeptide-2, Biotin, Nonapeptide-1, Palmitoyl Pentapeptide-4",
+      "note": "Hyalu-Teca Glass Skin Milk, 210 ml: FULL INGREDIENTS de la pagina actual del fabricante para este producto, no una formula clasica de otra linea ni una leche limpiadora. Cotejar envase del lote."
+    },
+    {
+      "ids": [
+        127
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/info.html/pid.1134538838",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://www.skin1004.com/products/retinol-0-2-boosting-shot-ampoule",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Water, Glycerin, 1,2-Hexanediol, Cetearyl Olivate, Squalane, Sorbitan Olivate, Carbomer, Retinol, Caprylic/Capric Triglyceride, Hippophae Rhamnoides Fruit Extract, Tromethamine, Phaseolus Radiatus Seed Extract, Hydrogenated Lecithin, Inulin Lauryl Carbamate, Sodium Polyacrylate, Retinal, Hydrolyzed Sponge, Adenosine, Sodium Hyaluronate, Disodium EDTA, Tocopheryl Acetate, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Ethylhexylglycerin, Rosmarinus Officinalis (Rosemary) Leaf Extract, Panthenol, Madecassoside, Centella Asiatica Extract",
+      "note": "Retinol 0.2 Boosting Shot Ampoule, 30 ml: FULL INGREDIENTS del fabricante. Contiene Retinol y Retinal; no confundir con ampollas Matrixyl ni con otros porcentajes de retinol."
+    },
+    {
+      "ids": [
+        22
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/tiam-hyaluronic-water-plumping-serum-renewed-40ml/info.html/pid.1106412899",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://jolse.com/product/tiam-hyaluronic-water-plumping-serum-40ml/18292/category/2785/display/1/",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://www.yesstyle.com/en/tiam-hyaluronic-water-plumping-serum-renewed-40ml/info.html/pid.1106412900",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Purified Water, Butylene Glycol, Glycerin, Lotus Extract, Betaine, 1, 2-hexanediol, Panthenol, Total Hyaluronic Acid (Hyaluronic Acid, Hydrolyzed Sodium Hyaluronate, Hydrolyzed High Alluronic Acid, Sodium Hyaluronate (High and Low Molecular), Sodium Hyaluronate Crosspolymer) 1, 500ppm, Polysorbate 60, Caprylic/capric Triglyceride, Allantoin, Hydroxyethylacrylate/ Sodium Acryloyldimethyltaurate Copolymer, Hydroxyethyl Cellulose, Xanthan Gum, Bergamot Oil, Lemon Peel Oil",
+      "note": "TIA'M Hyaluronic Water Plumping Serum, Renewed 40 ml: transcripcion literal de Major Ingredients de la opcion renovada (PID de opcion 1106412900). Se conserva la denominacion no estandar Hydrolyzed High Alluronic Acid y demas nomenclatura publicada, sin corregirla por inferencia. No certifica formula anterior del lote."
+    },
+    {
+      "ids": [
+        64
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/tirtir-waterism-glow-tint-mini-30-colors-01-mauve-rose/info.html/pid.1132432413",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://us.oliveyoung.com/products/UA12838307",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "01 MAUVE ROSE (1.8 g): Diisostearyl Malate; AquaWaterEau; Bis-Diglyceryl Polyacyladipate-2; Diphenylsiloxy Phenyl Trimethicone; Trimethyl Pentaphenyl Trisiloxane; Hydrogenated Polyisobutene; Diglycerin; Glycerin; Pentylene Glycol; Cetyl PEGPPG-101 Dimethicone; Calcium Titanium Borosilicate; Sorbitan Isostearate; Ceteareth-20; Phenoxyethanol; CI 77891Titanium Dioxide; Hydroxyethyl AcrylateSodium Acryloyldimethyl Taurate Copolymer; Squalane; Chlorella Vulgaris Extract; Glucose; Butylene Glycol; Fructooligosaccharides; Fructose; ParfumFragrance; Sodium Dilauramidoglutamide Lysine; Ethylhexylglycerin; Polysorbate 60; Trisodium Ethylenediamine Disuccinate; Ammonium Polyacrylate; Tin Oxide; Aluminum Hydroxide; 1;2-Hexanediol; Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate; Ethylhexyl Palmitate; Persea Gratissima (Avocado) Fruit Extract; Maltodextrin; Tribehenin; Sucrose Palmitate; Hydrogenated Lecithin; Macadamia Integrifolia Seed Oil; Simmondsia Chinensis (Jojoba) Seed Oil; Vitis Vinifera (Grape) Seed Oil; Olea Europaea (Olive) Fruit Oil; Lactic Acid; Palmitoyl Tripeptide-1; CI 17200Red 33; CI 15985Yellow 6; CI 42090Blue 1; CI 19140Yellow 5\n03 SAND MOND (1.8 g): Diisostearyl Malate; AquaWaterEau; Bis-Diglyceryl Polyacyladipate-2; Diphenylsiloxy Phenyl Trimethicone; Trimethyl Pentaphenyl Trisiloxane; Hydrogenated Polyisobutene; Diglycerin; Glycerin; Pentylene Glycol; Cetyl PEGPPG-101 Dimethicone; Calcium Titanium Borosilicate; SorbitanIsostearate; Ceteareth-20; Phenoxyethanol; Hydroxyethyl AcrylateSodium Acryloyldimethyl Taurate Copolymer; CI 77891Titanium Dioxide; Squalane; Chlorella Vulgaris Extract; Glucose; Butylene Glycol; Fructooligosaccharides; Fructose; ParfumFragrance; Sodium Dilauramidoglutamide Lysine; Ethylhexylglycerin; Polysorbate 60; Trisodium Ethylenediamine Disuccinate; Tin Oxide; Ammonium Polyacrylate; 1;2-Hexanediol; Aluminum Hydroxide; Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate; Ethylhexyl Palmitate; Persea Gratissima (Avocado) Fruit Extract; Maltodextrin; Tribehenin; Sucrose Palmitate; Hydrogenated Lecithin; Macadamia Integrifolia Seed Oil; Simmondsia Chinensis (Jojoba) Seed Oil; Vitis Vinifera (Grape) Seed Oil; Olea Europaea (Olive) Fruit Oil; Lactic Acid; Palmitoyl Tripeptide-1; CI 42090Blue 1; CI 17200Red 33; CI 19140Yellow 5; CI 15985Yellow 6\n15 GRAPEN (1.8 g): Diisostearyl Malate; AquaWaterEau; Bis-Diglyceryl Polyacyladipate-2; Diphenylsiloxy Phenyl Trimethicone; Trimethyl Pentaphenyl Trisiloxane; Hydrogenated Polyisobutene; Diglycerin; Glycerin; Pentylene Glycol; Cetyl PEGPPG-101 Dimethicone; Sorbitan Isostearate; Ceteareth-20; Phenoxyethanol; Hydroxyethyl AcrylateSodium Acryloyldimethyl Taurate Copolymer; Squalane; Chlorella Vulgaris Extract; Glucose; Polyglyceryl-2 Triisostearate; Butylene Glycol; Fructooligosaccharides; Fructose; ParfumFragrance; Polysorbate 60; Sodium Dilauramidoglutamide Lysine; Ethylhexylglycerin; CI 77891Titanium Dioxide; Trisodium Ethylenediamine Disuccinate; 1;2-Hexanediol; Ammonium Polyacrylate; Aluminum Hydroxide; Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate; Ethylhexyl Palmitate; Persea Gratissima (Avocado) Fruit Extract; Maltodextrin; Tribehenin; Sucrose Palmitate; Hydrogenated Lecithin; Macadamia Integrifolia Seed Oil; Simmondsia Chinensis (Jojoba) Seed Oil; Vitis Vinifera (Grape) Seed Oil; Olea Europaea (Olive) Fruit Oil; Lactic Acid; Palmitoyl Tripeptide-1; CI 17200Red 33; CI 17200Red 33 lake; CI 15985Yellow 6; CI 19140Yellow 5; CI 45410Red 28; CI 42090Blue 1",
+      "note": "Tres listas separadas para los tonos del propietario, Mini 1.8 g: 01 MAUVE ROSE, 03 SAND MOND y 15 GRAPEN. Full Ingredients de Olive Young, sin extrapolar entre tonos ni a 4 g. Se conserva la transcripcion del comercio (p. ej., AquaWaterEau, Cetyl PEGPPG-101 y nombres unidos), que debe cotejarse con la etiqueta antes de normalizar nombres quimicos."
+    },
+    {
+      "ids": [
+        63
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/info.html/pid.1131156361",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://www.sallybeauty.com/happybeautyco/happy-beauty-co/makeup/lip/lip-oil/juicy-berry-plumping-lip-oil---rosy-girl/SBS-031437.html",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Diisostearyl Malate, Hydrogenated Polyisobutene, Polyglyceryl-2 Isostearate/Dimer Dilinoleate Copolymer, VP/Hexadecene Copolymer, Pentaerythrityl Tetraisostearate, Caprylic/Capric Triglyceride, Silica Dimethyl Silylate, Sorbitan Isostearate, Synthetic Wax, 1,2-Hexanediol, Menthoxypropanediol, Disteardimonium Hectorite, Propylene Carbonate, Tocopheryl Acetate, Parfum, Vanillyl Butyl Ether, Titanium Dioxide, Argania Spinosa Kernel Oil, Butyrospermum Parkii Butter, Camellia Japonica Seed Oil, Oenothera Biennis Oil, Olea Europaea Fruit Oil, Prunus Amygdalus Dulcis Oil, Prunus Armeniaca Kernel Oil, Simmondsia Chinensis Seed Oil, Mangifera Indica Fruit Extract, Rosa Canina Fruit Extract, Aqua, Butylene Glycol, Prunus Serotina Fruit Extract, Vaccinium Angustifolium Fruit Extract, Benzyl Benzoate, Linalool, [+/- CI 15985 (Yellow 6 Lake), CI 45410 (Red 28 Lake), CI 15850 (Red 7 Lake), CI 42090 (Blue 1 Lake)",
+      "note": "Solo No. 05 ROSY GIRL del propietario. INCI de la ficha especifica Rosy Girl; se conserva literalmente la declaracion [+/-] de pigmentos y su parentesis final tal como publica el comercio. No se convierte en una formula universal para todos los tonos."
+    },
+    {
+      "ids": [
+        98
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/unleashia-shaper-pomade-eyebrow-fixer-8-5g/info.html/pid.1115860720",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://unleashiaworld.com/products/shaper-pomade-eyebrow-fixer",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Water, Acrylates Copolymer, Rhus Verniciflua Peel Wax, Copernicia Cerifera (Carnauba) Wax, Glycerin, PVP, Butylene Glycol, Hydrogenated Polyisobutene, 1,2-Hexanediol, Palmitic Acid, C14-22 Alcohols, Stearic Acid, Pentylene Glycol, Alcohol, Tromethamine, C12-20 Alkyl Glucoside, Hydroxyethylcellulose, Sodium Dehydroacetate, Ethylhexylglycerin, Polysorbate 60, Disodium Phosphate, Glycine Max (Soybean) Seed Extract, Sodium Phosphate, Oryza Sativa (Rice) Extract",
+      "note": "Shaper Pomade Eyebrow Fixer: Full Ingredients del fabricante. El sitio de referencia indica 8,5 g y el nombre de tienda 8 g; gramaje del lote pendiente de comprobar. No se atribuye a versiones con color."
+    },
+    {
+      "ids": [
+        67
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.herocosmetics.us/products/mighty-patch-surface",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://www.heb.com/product-detail/hero-mighty-patch-surface/8893004",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Hydrocolloid.",
+      "note": "Mighty Patch Surface: declaracion completa de Ingredients del comercio para Surface, no Original ni Invisible+. Es un parche hidrocoloide, no una formula cosmetica liquida; no se infieren componentes internos del material. Unidades del paquete de tienda sin confirmar."
+    },
+    {
+      "ids": [
+        82
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://salcobrand.cl/products/la-bonita-golden-cocoon-foam-cleanser",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Water, Glycerin, Myristic Acid, Potassium Hydroxide, Lauric Acid, Palmitic Acid, Stearic Acid, Glyceryl Stearate, Lauryl Hydroxysultaine, Potassium Cocoyl Glycinate, 1,2-Hexanediol, Sodium Polyacrylate, Fragrance, Potassium Cocoate, Sodium Chloride, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Butylene Glycol, Disodium EDTA, Cetearyl Olivate, Ethylhexylglycerin, Sorbitan Olivate, Arachidic Acid, Silkworm Cocoon Extract, Sericin.",
+      "note": "La Bonita Golden Cocoon Foam Cleanser, 100 ml: lista de Ingredientes de Salcobrand. Coincidencia exacta de marca y producto; no confundir con NatureONE."
+    },
+    {
+      "ids": [
+        113
+      ],
+      "status": "pending",
+      "sources": [
+        {
+          "url": "https://www.beautyff.com/en/blog/discover-the-most-refreshing-step-of-your-skincare-routine-with-petite-maison-tonic",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://www.trendyol.sa/en/petite-maison/tonic-purifying-and-refreshing-facial-toner-pink-pomelo-extract-panthenol-vitamin-e-daily-skin-care-200ml-p-77718224",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "",
+      "note": "Pendiente: la entrada del fabricante confirma Petite Maison Facial Toner pero solo destaca activos. La ficha de Trendyol devuelve un extracto de ingredientes cortado y no se obtuvo una lista completa en la pagina abierta. No convertir los destacados ni completar CI 16035 / Red No. por inferencia."
+    },
+    {
+      "ids": [
+        66
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://jolse.com/product/2an-glaze-bouncing-tint-45g/85274/",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "#01 Nudy Coco: Diisostearayl Malate, Water, Bis-Diglyceryl Polyacyladipate-2, Hydrogenated Polyisobutene, Octyldodecanol, Dipentaerythrityl Tetrahydroxystearate, Butylene Glycol, Pentylene Glycol, Sorbitan Olivate, Vp/Hexadecene Copolymer, Glycerin, Polyglyceryl-4 Isostearate, Synthetic Beeswax, Polyglyceryl-2 Oleate, Polyhydroxystearic Acid, Ethylcellulose, Disteardimonium Hectorite, Polyglyceryl-3 Stearate, Magnesium Sulfate, Propylene Carbonate, Ethylhexylglycerin, Trisodium Ethylenediamine Disuccinate, Aluminum Hydroxide, Ammonium Polyacrylate, Propyl Gallate, Phenoxyethanol, Menthol, Titanium Dioxide (Ci 77891), Yellow 6 (Ci 15985), Red 33 (Ci 17200), Yellow 5 (Ci 19140), Blue 1 (Ci 42090)\n#02 Rosy Mocha: Diisostearayl Malate, Water, Bis-Diglyceryl Polyacyladipate-2, Hydrogenated Polyisobutene, Octyldodecanol, Dipentaerythrityl Tetrahydroxystearate, Butylene Glycol, Pentylene Glycol, Sorbitan Olivate, Vp/Hexadecene Copolymer, Glycerin, Polyglyceryl-4 Isostearate, Synthetic Beeswax, Polyglyceryl-2 Oleate, Polyhydroxystearic Acid, Ethylcellulose, Disteardimonium Hectorite, Polyglyceryl-3 Stearate, Magnesium Sulfate, Propylene Carbonate, Ethylhexylglycerin, Trisodium Ethylenediamine Disuccinate, Aluminum Hydroxide, Ammonium Polyacrylate, Propyl Gallate, Phenoxyethanol, Menthol, Titanium Dioxide (Ci 77891), Red 33 (Ci 17200), Yellow 6 (Ci 15985), Yellow 5 (Ci 19140), Blue 1 (Ci 42090)\n#03 Lazy: Diisostearayl Malate, Water, Bis-Diglyceryl Polyacyladipate-2, Hydrogenated Polyisobutene, Octyldodecanol, Dipentaerythrityl Tetrahydroxystearate, Butylene Glycol, Pentylene Glycol, Sorbitan Olivate, Vp/Hexadecene Copolymer, Glycerin, Polyglyceryl-4 Isostearate, Synthetic Beeswax, Polyglyceryl-2 Oleate, Polyhydroxystearic Acid, Ethylcellulose, Disteardimonium Hectorite, Polyglyceryl-3 Stearate, Magnesium Sulfate, Propylene Carbonate, Ethylhexylglycerin, Trisodium Ethylenediamine Disuccinate, Aluminum Hydroxide, Ammonium Polyacrylate, Propyl Gallate, Phenoxyethanol, Menthol, Titanium Dioxide (Ci 77891), Red 33 (Ci 17200), Yellow 6 (Ci 15985), Yellow 5 (Ci 19140), Blue 1 (Ci 42090)\n#04 Peach Chou: Diisostearayl Malate, Water, Bis-Diglyceryl Polyacyladipate-2, Hydrogenated Polyisobutene, Octyldodecanol, Dipentaerythrityl Tetrahydroxystearate, Butylene Glycol, Pentylene Glycol, Sorbitan Olivate, Vp/Hexadecene Copolymer, Glycerin, Polyglyceryl-4 Isostearate, Synthetic Beeswax, Polyglyceryl-2 Oleate, Polyhydroxystearic Acid, Ethylcellulose, Disteardimonium Hectorite, Polyglyceryl-3 Stearate, Magnesium Sulfate, Propylene Carbonate, Ethylhexylglycerin, Trisodium Ethylenediamine Disuccinate, Aluminum Hydroxide, Ammonium Polyacrylate, Propyl Gallate, Phenoxyethanol, Menthol, Titanium Dioxide (Ci 77891), Red 33 (Ci 17200), Yellow 5 (Ci 19140), Yellow 6 (Ci 15985), Red 28 (Ci 45410)\n#05 Bubbly: Diisostearayl Malate, Water, Bis-Diglyceryl Polyacyladipate-2, Hydrogenated Polyisobutene, Octyldodecanol, Dipentaerythrityl Tetrahydroxystearate, Butylene Glycol, Pentylene Glycol, Sorbitan Olivate, Vp/Hexadecene Copolymer, Glycerin, Polyglyceryl-4 Isostearate, Synthetic Beeswax, Polyglyceryl-2 Oleate, Polyhydroxystearic Acid, Ethylcellulose, Disteardimonium Hectorite, Polyglyceryl-3 Stearate, Magnesium Sulfate, Propylene Carbonate, Ethylhexylglycerin, Trisodium Ethylenediamine Disuccinate, Aluminum Hydroxide, Ammonium Polyacrylate, Propyl Gallate, Phenoxyethanol, Menthol, Red 33 (Ci 17200), Yellow 6 (Ci 15985), Titanium Dioxide (Ci 77891), Yellow 5 (Ci 19140), Blue 1 (Ci 42090)\n#06 Berry Shower: Diisostearayl Malate, Water, Bis-Diglyceryl Polyacyladipate-2, Hydrogenated Polyisobutene, Octyldodecanol, Dipentaerythrityl Tetrahydroxystearate, Butylene Glycol, Pentylene Glycol, Sorbitan Olivate, Vp/Hexadecene Copolymer, Glycerin, Polyglyceryl-4 Isostearate, Synthetic Beeswax, Polyglyceryl-2 Oleate, Polyhydroxystearic Acid, Ethylcellulose, Disteardimonium Hectorite, Polyglyceryl-3 Stearate, Magnesium Sulfate, Propylene Carbonate, Ethylhexylglycerin, Trisodium Ethylenediamine Disuccinate, Aluminum Hydroxide, Ammonium Polyacrylate, Propyl Gallate, Phenoxyethanol, Menthol, Titanium Dioxide (Ci 77891), Red 33 (Ci 17200), Red 28 (Ci 45410), Yellow 6 (Ci 15985), Yellow 5 (Ci 19140), Blue 1 (Ci 42090)\n#09 Candy Chew: Diisostearayl Malate, Water, Bis-Diglyceryl Polyacyladipate-2, Hydrogenated Polyisobutene, Octyldodecanol, Dipentaerythrityl Tetrahydroxystearate, Butylene Glycol, Pentylene Glycol, Sorbitan Olivate, Vp/Hexadecene Copolymer, Glycerin, Polyglyceryl-4 Isostearate, Synthetic Beeswax, Polyglyceryl-2 Oleate, Polyhydroxystearic Acid, Ethylcellulose, Disteardimonium Hectorite, Polyglyceryl-3 Stearate, Magnesium Sulfate, Propylene Carbonate, Ethylhexylglycerin, Trisodium Ethylenediamine Disuccinate, Propyl Gallate, Phenoxyethanol, Menthol, Red 33 (Ci 17200), Yellow 6 (Ci 15985), Red 28 (Ci 45410)\n#11 Peach Ade: Diisostearayl Malate, Water, Bis-Diglyceryl Polyacyladipate-2, Hydrogenated Polyisobutene, Octyldodecanol, Dipentaerythrityl Tetrahydroxystearate, Butylene Glycol, Pentylene Glycol, Sorbitan Olivate, Vp/Hexadecene Copolymer, Glycerin, Polyglyceryl-4 Isostearate, Synthetic Beeswax, Polyglyceryl-2 Oleate, Polyhydroxystearic Acid, Ethylcellulose, Disteardimonium Hectorite, Polyglyceryl-3 Stearate, Magnesium Sulfate, Propylene Carbonate, Ethylhexylglycerin, Trisodium Ethylenediamine Disuccinate, Aluminum Hydroxide, Ammonium Polyacrylate, Propyl Gallate, Phenoxyethanol, Menthol, Titanium Dioxide (Ci 77891), Red 33, Yellow 6, Red 28, Yellow 5, Blue 1\n#12 Cherry Juice: Diisostearayl Malate, Water, Bis-Diglyceryl Polyacyladipate-2, Hydrogenated Polyisobutene, Octyldodecanol, Dipentaerythrityl Tetrahydroxystearate, Butylene Glycol, Pentylene Glycol, Sorbitan Olivate, Vp/Hexadecene Copolymer, Glycerin, Polyglyceryl-4 Isostearate, Synthetic Beeswax, Polyglyceryl-2 Oleate, Polyhydroxystearic Acid, Ethylcellulose, Disteardimonium Hectorite, Polyglyceryl-3 Stearate, Magnesium Sulfate, Propylene Carbonate, Ethylhexylglycerin, Trisodium Ethylenediamine Disuccinate, Aluminum Hydroxide, Ammonium Polyacrylate, Propyl Gallate, Phenoxyethanol, Menthol, Titanium Dioxide (Ci 77891), Red 33, Yellow 6, Red 28, Yellow 5, Blue 1",
+      "note": "Solo los nueve tonos del propietario: 01 NUDY COCO, 02 ROSY MOCHA, 03 LAZY, 04 PEACH CHOU, 05 BUBBLY, 06 BERRY SHOWER, 09 CANDY CHEW, 11 PEACH ADE y 12 CHERRY JUICE. Nueve listas distintas de Jolse, sin inferir igualdad entre tonos. Se conservan erratas quimicas del comercio (Diisostearayl, etc.); cotejar envases."
+    },
+    {
+      "ids": [
+        85
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://jolse.com/product/%F0%9F%92%9811-2an-gleaming-tension-pact-13g-cushion-foundation/109513/category/3413/display/1/",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "#23 NATURAL BEIGE: Water, Titanium Dioxide (CI 77891), Phenyl Trimethicone, Isononyl Isononanoate, Butylene Glycol, Cyclopentasiloxane, Glycerin, Pentaerythrityl Tetraethylhexanoate, Cetyl PEG/PPG-10/1 Dimethicone, Caprylic/Capric Triglyceride, Cyclohexasiloxane, 1,2-Hexanediol, Iron Oxides (CI 77492), Disteardimonium Hectorite, Isododecane, Mica (CI 77019), Bis-PEG/PPG-14/14 Dimethicone, Acrylates/Polytrimethylsiloxymethacrylate Copolymer, Magnesium Sulfate, Stearoyl Inulin, Glyceryl Tribehenate/Isostearate/Eicosandioate, Chlorella Vulgaris Extract, Glucose, Polyglyceryl-2 Diisostearate, Iron Oxides (CI 77491), Glyceryl Caprylate, Aluminum Hydroxide, Fructooligosaccharides, Fructose, Triethoxycaprylylsilane, Iron Oxides (CI 77499), Dimethicone, Cetearyl Dimethicone/Vinyl Dimethicone Crosspolymer, Ethylhexylglycerin, Centella Asiatica Extract, Chamomilla Recutita (Matricaria) Flower Extract, Fragrance (Parfum), Aluminum Dimyristate, Trisodium Ethylenediamine Disuccinate, Ceramide NP, Panthenol, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Centella Asiatica Leaf Extract\n#25 Sand Beige: Water, Phenyl Trimethicone, Titanium Dioxide (CI 77891), Isononyl Isononanoate, Butylene Glycol, Cyclopentasiloxane, Glycerin, Pentaerythrityl Tetraethylhexanoate, Mica (CI 77019), Cetyl PEG/PPG-10/1 Dimethicone, Caprylic/Capric Triglyceride, Cyclohexasiloxane, 1,2-Hexanediol, Iron Oxides (CI 77492), Disteardimonium Hectorite, Isododecane, Bis-PEG/PPG-14/14 Dimethicone, Acrylates/Polytrimethylsiloxymethacrylate Copolymer, Magnesium Sulfate, Stearoyl Inulin, Glyceryl Tribehenate/Isostearate/Eicosandioate, Chlorella Vulgaris Extract, Glucose, Iron Oxides (CI 77491), Polyglyceryl-2 Diisostearate, Glyceryl Caprylate, Fructooligosaccharides, Fructose, Iron Oxides (CI 77499), Aluminum Hydroxide, Triethoxycaprylylsilane, Aluminum Dimyristate, Dimethicone, Cetearyl Dimethicone/Vinyl Dimethicone Crosspolymer, Ethylhexylglycerin, Centella Asiatica Extract, Chamomilla Recutita (Matricaria) Flower Extract, Fragrance (Parfum), Trisodium Ethylenediamine Disuccinate, Ceramide NP, Panthenol, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Centella Asiatica Leaf Extract",
+      "note": "Solo tonos del propietario No. 23 NATURAL BEIGE y No. 25 SAND BEIGE. Dos formulas separadas publicadas por Jolse para el pact de 13 g. Se unen exclusivamente palabras cortadas por guiones de salto de linea del comercio, sin cambiar orden ni ingredientes."
+    },
+    {
+      "ids": [
+        60
+      ],
+      "status": "pending",
+      "sources": [
+        {
+          "url": "https://kbeauty.us/collections/apieu/products/apieu-honey-milk-lip-oil-peach-5g",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://www.kosco.cz/en/p/a-pieu-honey-milk-lip-oil-5g-peach",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "",
+      "note": "PEACH pendiente: dos comercios abiertos publican formulas incompatibles (base Polyglyceryl-2 Isostearate/Dimer Dilinoleate Copolymer frente a Polybutene). La primera pagina ademas agrupa opciones y no prueba exclusividad de Peach. No copiar el INCI de NORMAL ni elegir una formula sin envase/fabricante."
+    },
+    {
+      "ids": [
+        115
+      ],
+      "status": "pending",
+      "sources": [],
+      "ingredientes_completos": "",
+      "note": "Pendiente: el catalogo no distingue Black Rice Hyaluronic Toner Original de Fragrance Free. Se requiere variante/envase exacto antes de asignar INCI."
+    },
+    {
+      "ids": [
+        38
+      ],
+      "status": "pending",
+      "sources": [],
+      "ingredientes_completos": "",
+      "note": "Pendiente: The Real Noni Energy Ampoule tiene formula anterior (71.77% noni) y renovada; no se identifica la version del lote del propietario. No escoger ni combinar las formulas."
+    },
+    {
+      "ids": [
+        102
+      ],
+      "status": "pending",
+      "sources": [],
+      "ingredientes_completos": "",
+      "note": "Pendiente: la fuente del catalogo es Collagen Jelly Cream EU/UK; no esta confirmada la region/formula del lote de tienda. No extrapolar una formula estadounidense ni presentar la EU/UK como universal."
+    },
+    {
+      "ids": [
+        71
+      ],
+      "status": "pending",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/vt-collagen-reedle-shot-100-2step-mask-1-5g-25g-x-1-sheet/info.html/pid.1137842967",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "",
+      "note": "Pendiente: la ficha enlazada publica una unica lista sin identificar de forma suficiente ambas formulas del set. Se necesitan por separado paso 1 Collagen Reedle Shot 100 (1.5 g) y paso 2 mascarilla (25 g), version actual de tela; no confundir con hidrogel anterior."
+    },
+    {
+      "ids": [
+        39
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.skin1004.com/products/skin1004-madagascar-centella-ampoule",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Water, Glycerin, Butylene Glycol, Centella Asiatica Extract, 1,2-Hexanediol, Cellulose Gum, Ethylhexylglycerin",
+      "note": "Madagascar Centella Ampoule: FULL INGREDIENTS de la pagina actual del fabricante que ofrece explicitamente 100 ml (ademas de 55 y 30 ml) y muestra el frasco de 100 ml. Se confirma asi la opcion 100 ml sin extrapolar desde una ficha exclusiva de 55 ml. Formula publicada de siete ingredientes, no Centella Asiatica Extract como unico ingrediente; cotejar version del lote."
+    }
+  ]
+}

@@ -9,7 +9,7 @@ import {computed} from 'vue'
 import {ChevronDown,LockKeyhole} from 'lucide-vue-next'
 const props=defineProps({modelValue:{type:Object,required:true},tones:{type:Array,default:()=>[]}})
 const form=computed(()=>props.modelValue)
-const fields=[{key:'contenido',label:'Contenido / tamaño',max:120},{key:'textura',label:'Textura',max:160},{key:'paso_rutina',label:'Paso de la rutina',max:160},{key:'modo_uso',label:'Cómo usarlo',max:1800,long:true},{key:'ingredientes',label:'Ingredientes según el fabricante (usa "Destacados:" si es un resumen)',max:3000,long:true},{key:'precauciones',label:'Precauciones',max:1200,long:true}]
+const fields=[{key:'contenido',label:'Contenido / tamaño',max:120},{key:'textura',label:'Textura',max:160},{key:'paso_rutina',label:'Paso de la rutina',max:160},{key:'modo_uso',label:'Cómo usarlo',max:1800,long:true},{key:'ingredientes',label:'Ingredientes destacados',max:3000,long:true},{key:'ingredientes_completos',label:'Ingredientes completos (INCI)',max:20000,long:true},{key:'precauciones',label:'Precauciones',max:1200,long:true}]
 const baseMargin=computed(()=>{const cost=form.value.costs.base_clp,price=Number(form.value.precio_clp);return cost!=='' && cost!==null && cost!==undefined && Number.isFinite(Number(cost)) && price>0 ? price-Number(cost) : null})
 const money=value=>new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0}).format(value)
 </script>

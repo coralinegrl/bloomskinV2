@@ -8,7 +8,7 @@ const { requireAdminAuth } = require('../middleware/auth');
 const { normalizeVariantMeta } = require('../lib/variants');
 const { hydrateProductAttributes, attributeUpdateJson, validateBulkAttributes, mergeProductAttributes } = require('../lib/productAttributes');
 const { validatePublication } = require('../lib/productPublication');
-const { hydrateCommerce, ensureCommerceSchema } = require('../lib/productCommerce');
+const { hydrateCommerce, ensureCommerceSchema, detailsUpdateSql } = require('../lib/productCommerce');
 
 const uploadsRoot = process.env.UPLOADS_DIR
   ? path.resolve(process.env.UPLOADS_DIR)
@@ -494,6 +494,7 @@ router.put('/:id', requireAdminAuth, async (req, res) => {
     const result = await pool.request()
       .input('id', sql.Int, req.params.id)
       .input('details_json', sql.NVarChar(sql.MAX), Object.hasOwn(req.body,'details') ? JSON.stringify(product.details) : null)
+      .input('has_complete_ingredients', sql.Bit, Boolean(req.body.details&&Object.hasOwn(req.body.details,'ingredientes_completos')))
       .input('costs_json', sql.NVarChar(sql.MAX), Object.hasOwn(req.body,'costs') ? JSON.stringify(product.costs) : null)
       .input('marca', sql.NVarChar, product.marca)
       .input('nombre', sql.NVarChar, product.nombre)
@@ -521,7 +522,7 @@ router.put('/:id', requireAdminAuth, async (req, res) => {
       .input('expected_tones', sql.NVarChar(sql.MAX), req.body.expected_tones_json ?? null)
       .query(`
         UPDATE productos SET
-          details_json=COALESCE(@details_json,details_json),
+          details_json=${detailsUpdateSql},
           costs_json=COALESCE(@costs_json,costs_json),
           marca=@marca,
           nombre=@nombre,

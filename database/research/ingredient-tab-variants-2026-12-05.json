@@ -1,0 +1,504 @@
+{
+  "version": 1,
+  "researched_at": "2026-12-05",
+  "scope": "Research only for Bloomskin catalog variant ingredient data. Only this new JSON is written; no DB writes, application edits, or commits.",
+  "identity_source": "database/research/product-content-identities-2026-12-05.json",
+  "prior_research": "database/research/product-content-2026-12-05.json",
+  "requested_product_ids": [
+    66,
+    85,
+    64,
+    60
+  ],
+  "transcription_policy": {
+    "preserve": "Exact published chemical ingredient strings and order, including source wrapping/hyphenation artifacts. No inferred ingredients, translations, shade transfers, pigment unions, or source mixing.",
+    "raw_definition": "Exact text of retrieved ingredient blocks/cells, not original HTML bytes. All published ingredients in each selected block are retained.",
+    "source_completeness": "YesStyle labels lists Major Ingredients; source-complete transcription does not independently establish current batch/packaging completeness.",
+    "manufacturer_common_formula_rule": "A retailer-wide combined list or shared-looking base is not proof of a manufacturer-declared common INCI with +/- pigments. Only an explicit producer declaration establishes that model.",
+    "pending": "null means not established, not ingredient-free. Unverified variants must not fall back to another shade's list.",
+    "display": "full_tab_string_raw contains ingredients only, without external links. Source URLs are separate provenance. All non-null strings are below 20000 characters.",
+    "retrieval": "YesStyle reads were intermittent; cached/indexed search text was used where direct open failed. Manufacturer TIRTIR Mini CSV was fetched live and parsed with ConvertFrom-Csv entirely in memory.",
+    "stock_match": "No Bloomskin batch/back labels were supplied; market or reformulation differences remain possible."
+  },
+  "sources": [
+    {
+      "id": "ys_glaze_per_shade",
+      "publisher": "YesStyle",
+      "type": "requested_retailer",
+      "url": "https://www.yesstyle.com/en/yesstyle-gift-free-gift-2an-glaze-bouncing-tint-random-color-1pc/info.html/pid.1134379288",
+      "consulted_at": "2026-12-05",
+      "section_heading_raw": "Major Ingredients",
+      "context": "Free Gift - 2aN Glaze Bouncing Tint (Random Color), 1pc; lists separately labeled shades 01 through 10. Promotional context is preserved, not claimed to be a manufacturer declaration or packaging match."
+    },
+    {
+      "id": "ys_glaze_combined",
+      "publisher": "YesStyle",
+      "type": "combined_list_not_shade_verified",
+      "url": "https://www.yesstyle.com/en/2an-glaze-bouncing-tint-12-colors-01-nudy-coco/info.html/pid.1133945230",
+      "consulted_at": "2026-12-05",
+      "section_heading_raw": "Major Ingredients",
+      "exact_warning_excerpt": "Actual ingredients in a given product option may vary from this list.",
+      "finding": "Retailer describes its one combined list as covering options while warning that individual options vary. Not an explicit manufacturer common-base +/- pigments declaration."
+    },
+    {
+      "id": "ys_pact23",
+      "publisher": "YesStyle",
+      "type": "shade_specific_retailer",
+      "url": "https://www.yesstyle.com/en/tcuc.USD/coc.UY/info.html/pid.1131627757",
+      "consulted_at": "2026-12-05",
+      "selected_variant_raw": "#23 Natural Beige",
+      "catalog_number": "1131627757",
+      "finding": "Shade-specific listing/image identifies 23 Natural Beige; retains its own ordered ingredient string."
+    },
+    {
+      "id": "ys_pact25",
+      "publisher": "YesStyle",
+      "type": "shade_specific_promotional_retailer",
+      "url": "https://www.yesstyle.com/en/2an-free-gift-2an-gleaming-tension-pact-25-sand-beige-1-pc/info.html/pid.1135170400",
+      "consulted_at": "2026-12-05",
+      "product_title_raw": "2aN - Free Gift - 2aN Gleaming Tension Pact #25 Sand Beige",
+      "catalog_number": "1135170400",
+      "finding": "Explicitly shade 25, not a generic range list. Full-size commercial listing/current-stock equivalence has not been independently established."
+    },
+    {
+      "id": "ys_pact_previous21",
+      "publisher": "YesStyle",
+      "type": "previous_reference_wrong_owned_shade",
+      "url": "https://www.yesstyle.com/en/tcuc.USD/coc.AR/info.html/pid.1131627756",
+      "consulted_at": "2026-12-05",
+      "observed_selected_variant_raw": "#21 Light Beige",
+      "finding": "Retrieved image identifies 21 Light Beige. Its list must not be assigned to owned shades 23 or 25."
+    },
+    {
+      "id": "producer_2an_store",
+      "publisher": "2aN",
+      "type": "manufacturer_search_scope",
+      "url": "https://2an.co.kr/",
+      "related_urls": [
+        "https://en.2an.co.kr/",
+        "https://en.2an.co.kr/product/list.html?cate_no=29"
+      ],
+      "consulted_at": "2026-12-05",
+      "finding": "Opened official Korean/English storefront and English MAKE UP catalog; searched producer domains. No readable product-specific common INCI +/- pigments declaration was located in this bounded pass. This does not establish that no such declaration exists."
+    },
+    {
+      "id": "producer_tirtir_mini_page",
+      "publisher": "TIRTIR",
+      "type": "manufacturer",
+      "url": "https://tirtir.global/products/mini-waterism-glow-tint",
+      "consulted_at": "2026-12-05",
+      "ingredient_link_label_raw": "View Full Ingredient List",
+      "ingredient_link_url": "https://docs.google.com/spreadsheets/d/1l_7KS-Dh7T797XeSZ-Zk0AuqLj5WMU7m/edit?gid=570798155",
+      "finding": "Official Mini Waterism Glow Tint page directly links to spreadsheet gid 570798155. This independently ties the sheet to Mini, without assuming the full-size formula applies."
+    },
+    {
+      "id": "producer_tirtir_mini_sheet",
+      "publisher": "TIRTIR",
+      "type": "manufacturer_linked_ingredient_sheet",
+      "url": "https://docs.google.com/spreadsheets/d/1l_7KS-Dh7T797XeSZ-Zk0AuqLj5WMU7m/edit?gid=570798155",
+      "csv_url": "https://docs.google.com/spreadsheets/d/1l_7KS-Dh7T797XeSZ-Zk0AuqLj5WMU7m/export?format=csv&gid=570798155",
+      "consulted_at": "2026-12-05",
+      "sheet_title_raw": "TIRTIR Ingredient List",
+      "product_column_header_raw": "NAME OF PRODUCT",
+      "ingredient_column_header_raw": "INGREDIENTS (moCRA)",
+      "finding": "CSV parsed as structured cells. Separate exact rows for 01 MAUVE ROSE, 03 SAND MOND and 15 GRAPEN were retrieved. The column heading is reproduced as the manufacturer's text, not a claim of regulatory approval."
+    },
+    {
+      "id": "ys_tirtir_mini_bundle",
+      "publisher": "YesStyle",
+      "type": "corroborating_retailer_different_transcription",
+      "url": "https://www.yesstyle.com/en/yesstyle-gift-free-gift-bundle-tirtir-waterism-glow-tint-mini-3-colors/info.html/pid.1132528491",
+      "consulted_at": "2026-12-05",
+      "finding": "Separate Mini lists for 01,07,15 corroborate per-shade publication. Their order/nomenclature differs from current producer sheet. Not mixed into the producer lists."
+    },
+    {
+      "id": "ys_apieu_standard",
+      "publisher": "YesStyle",
+      "type": "standard_product_retailer",
+      "url": "https://www.yesstyle.com/en/apieu-honey-milk-lip-oil-5g/info.html/pid.1064442448",
+      "consulted_at": "2026-12-05",
+      "title_raw": "A'PIEU - Honey & Milk Lip Oil",
+      "finding": "Standard Honey & Milk Lip Oil list, 5g. No declaration that this is also the PEACH formula. Catalog NORMAL mapping is qualified, not established by a Bloomskin package label."
+    },
+    {
+      "id": "ys_apieu_peach_identity_only",
+      "publisher": "YesStyle",
+      "type": "separate_light_product_identity",
+      "url": "https://www.yesstyle.com/en/apieu-honey-milk-lip-oil-2-types-peach/info.html/pid.1122196627?cpid=1122196626",
+      "consulted_at": "2026-12-05",
+      "finding": "Search identifies Honey & Milk Lip Oil Light, Peach option. This is a distinct Light product listing; no formula is transferred into Bloomskin PEACH. Other researcher is handling Peach."
+    }
+  ],
+  "products": [
+    {
+      "product_id": 66,
+      "brand": "2aN",
+      "catalog_name_raw": "Glaze Bouncing Tint 4.5g",
+      "owned_variants_raw": [
+        "01 NUDY COCO",
+        "02 ROSY MOCHA",
+        "03 LAZY",
+        "04 PEACH CHOU",
+        "05 BUBBLY",
+        "06 BERRY SHOWER",
+        "09 CANDY CHEW",
+        "11 PEACH ADE",
+        "12 CHERRY JUICE"
+      ],
+      "status": "seven_owned_shades_source_transcribed_two_pending",
+      "formula_declaration": {
+        "manufacturer_declares_common_inci_plus_minus_pigments": null,
+        "manufacturer_declaration_status": "not_located",
+        "evidence_model": "YesStyle publishes separate labeled lists for shades 01-10 and a different generic combined list.",
+        "retailer_combined_list_is_not_manufacturer_declaration": true,
+        "exact_retailer_warning_excerpt": "Actual ingredients in a given product option may vary from this list.",
+        "conclusion": "Use individually sourced shade strings only. Do not apply the generic combined list to the nine owned shades.",
+        "source_ids": [
+          "ys_glaze_per_shade",
+          "ys_glaze_combined",
+          "producer_2an_store"
+        ],
+        "concrete_shade_difference": "The 01 Nudy Coco list does not include Yellow 6 (CI 15985), whereas 02 Rosy Mocha does. 09 Candy Chew lists Red 28 (CI 45410) and no Blue 1 (CI 42090). No +/- declaration has been invented."
+      },
+      "combined_list_not_approved_for_any_owned_shade": {
+        "source_id": "ys_glaze_combined",
+        "ingredients_raw": "Diisostearyl Malate, Water, Bis-Diglyceryl Polyacyladipate-2, Hydrogenated Polyisobutene, Octyldodecanol, Dipentaerythrityl Tri-Polyhydroxystearate, Butylene Glycol, Pentylene Glycol, Sorbitan Olivate, VP/Hexadecene Copolymer, Glycerin, Polyglyceryl-4 Isostearate, Synthetic Beeswax, Polyglyceryl-2 Oleate, Polyhydroxystearic Acid, Phenoxyethanol, Ethylcellulose, Disteardimonium Hectorite, Menthol, Titanium Dioxide (CI 77891), Polyglyceryl-2 Stearate, Magnesium Sulfate, Propylene Carbonate, Ethylhexylglycerin, Trisodium Ethylenediamine Disuccinate, Red 33 (CI 17200), Aluminum Hydroxide, Ammonium Polyacrylate, Yellow 5 (CI 19140), Yellow 6 (CI 15985), Blue 1 (CI 42090), Propyl Gallate",
+        "accepted_as_variant_full_inci": false
+      },
+      "variants": [
+        {
+          "catalog_variant_raw": "01 NUDY COCO",
+          "source_variant_label_raw": "[#01 Nudy Coco]",
+          "status": "qualified_shade_specific_yesstyle_transcription",
+          "source_id": "ys_glaze_per_shade",
+          "source_url": "https://www.yesstyle.com/en/yesstyle-gift-free-gift-2an-glaze-bouncing-tint-random-color-1pc/info.html/pid.1134379288",
+          "full_tab_string_raw": "Diisostearyl Malate, Water, Bis-Diglyceryl Polyacyladipate-2, Hydrogenated Polyisobutene, Octyldodecanol, Dipentaerythrityl Tri-Polyhydrox- ystearate, Butylene Glycol, Pentylene Glycol, Sorbitan Olivate, VP/Hexadecene Copolymer, Glycerin, Polyglyceryl-4 Isostearate, Synthetic Beeswax, Polyglyceryl-2 Oleate, Polyhydroxystearic Acid, Ethylcellulose, Disteardimonium Hectorite, Polyglyceryl-2 Stearate, Magnesium Sul- fate, Propylene Carbonate, Ethylhexylglycerin, Trisodium Ethylenediamine Disuccinate, Aluminum Hydroxide, Ammonium Polyacrylate, Propyl Gallate, Phenoxyethanol, Menthol, Titanium Dioxide (CI 77891), Yellow 5 (CI 19140), Red 33 (CI 17200), Blue 1 (CI 42090)",
+          "full_tab_string_character_count": 673,
+          "manufacturer_formula_verified": false,
+          "current_stock_packaging_match_verified": false,
+          "qualification": "Complete ingredient block as published for this named shade on the promotional product page. Preserve source artifacts; not claimed to be independently normalized manufacturer INCI."
+        },
+        {
+          "catalog_variant_raw": "02 ROSY MOCHA",
+          "source_variant_label_raw": "[#02 Rosy Mocha]",
+          "status": "qualified_shade_specific_yesstyle_transcription",
+          "source_id": "ys_glaze_per_shade",
+          "source_url": "https://www.yesstyle.com/en/yesstyle-gift-free-gift-2an-glaze-bouncing-tint-random-color-1pc/info.html/pid.1134379288",
+          "full_tab_string_raw": "Diisostearyl Malate, Water, Bis-Diglyceryl Polyacyladipate-2, Hydrogenated Polyisobutene, Octyldodecanol, Dipentaerythrityl Tri-Polyhydrox- ystearate, Butylene Glycol, Pentylene Glycol, Sorbitan Olivate, VP/Hexadecene Copolymer, Glycerin, Polyglyceryl-4 Isostearate, Synthetic Beeswax, Polyglyceryl-2 Oleate, Polyhydroxystearic Acid, Ethylcellulose, Disteardimonium Hectorite, Polyglyceryl-2 Stearate, Magnesium Sul- fate, Propylene Carbonate, Ethylhexylglycerin, Trisodium Ethylenediamine Disuccinate, Aluminum Hydroxide, Ammonium Polyacrylate, Propyl Gallate, Phenoxyethanol, Menthol, Titanium Dioxide (CI 77891), Red 33 (CI 17200), Yellow 6 (CI 15985), Yellow 5 (CI 19140), Blue 1 (CI 42090)",
+          "full_tab_string_character_count": 694,
+          "manufacturer_formula_verified": false,
+          "current_stock_packaging_match_verified": false,
+          "qualification": "Complete ingredient block as published for this named shade on the promotional product page. Preserve source artifacts; not claimed to be independently normalized manufacturer INCI."
+        },
+        {
+          "catalog_variant_raw": "03 LAZY",
+          "source_variant_label_raw": "[#03 Lazy]",
+          "status": "qualified_shade_specific_yesstyle_transcription",
+          "source_id": "ys_glaze_per_shade",
+          "source_url": "https://www.yesstyle.com/en/yesstyle-gift-free-gift-2an-glaze-bouncing-tint-random-color-1pc/info.html/pid.1134379288",
+          "full_tab_string_raw": "Diisostearyl Malate, Water, Bis-Diglyceryl Polyacyladipate-2, Hydrogenated Polyisobutene, Octyldodecanol, Dipentaerythrityl Tri-Polyhydrox- ystearate, Butylene Glycol, Pentylene Glycol, Sorbitan Olivate, VP/Hexadecene Copolymer, Glycerin, Polyglyceryl-4 Isostearate, Synthetic Beeswax, Polyglyceryl-2 Oleate, Polyhydroxystearic Acid, Ethylcellulose, Disteardimonium Hectorite, Polyglyceryl-2 Stearate, Magnesium Sul- fate, Propylene Carbonate, Ethylhexylglycerin, Trisodium Ethylenediamine Disuccinate, Aluminum Hydroxide, Ammonium Polyacrylate, Propyl Gallate, Phenoxyethanol, Menthol, Titanium Dioxide (CI 77891), Red 33 (CI 17200), Yellow 6 (CI 15985), Yellow 5 (CI 19140), Blue 1 (CI 42090)",
+          "full_tab_string_character_count": 694,
+          "manufacturer_formula_verified": false,
+          "current_stock_packaging_match_verified": false,
+          "qualification": "Complete ingredient block as published for this named shade on the promotional product page. Preserve source artifacts; not claimed to be independently normalized manufacturer INCI."
+        },
+        {
+          "catalog_variant_raw": "04 PEACH CHOU",
+          "source_variant_label_raw": "[#04 Peach Chou]",
+          "status": "qualified_shade_specific_yesstyle_transcription",
+          "source_id": "ys_glaze_per_shade",
+          "source_url": "https://www.yesstyle.com/en/yesstyle-gift-free-gift-2an-glaze-bouncing-tint-random-color-1pc/info.html/pid.1134379288",
+          "full_tab_string_raw": "Diisostearyl Malate, Water, Bis-Diglyceryl Polyacyladipate-2, Hydrogenated Polyisobutene, Octyldodecanol, Dipentaerythrityl Tri-Polyhydrox- ystearate, Butylene Glycol, Pentylene Glycol, Sorbitan Olivate, VP/Hexadecene Copolymer, Glycerin, Polyglyceryl-4 Isostearate, Synthetic Beeswax, Polyglyceryl-2 Oleate, Polyhydroxystearic Acid, Ethylcellulose, Disteardimonium Hectorite, Polyglyceryl-2 Stearate, Magnesium Sul- fate, Propylene Carbonate, Ethylhexylglycerin, Trisodium Ethylenediamine Disuccinate, Aluminum Hydroxide, Ammonium Polyacrylate, Propyl Gallate, Phenoxyethanol, Menthol, Titanium Dioxide (CI 77891), Red 33 (CI 17200), Yellow 5 (CI 19140), Yellow 6 (CI 15985), Red 28 (CI 45410)",
+          "full_tab_string_character_count": 694,
+          "manufacturer_formula_verified": false,
+          "current_stock_packaging_match_verified": false,
+          "qualification": "Complete ingredient block as published for this named shade on the promotional product page. Preserve source artifacts; not claimed to be independently normalized manufacturer INCI."
+        },
+        {
+          "catalog_variant_raw": "05 BUBBLY",
+          "source_variant_label_raw": "[#05 Bubbly]",
+          "status": "qualified_shade_specific_yesstyle_transcription",
+          "source_id": "ys_glaze_per_shade",
+          "source_url": "https://www.yesstyle.com/en/yesstyle-gift-free-gift-2an-glaze-bouncing-tint-random-color-1pc/info.html/pid.1134379288",
+          "full_tab_string_raw": "Diisostearyl Malate, Water, Bis-Diglyceryl Polyacyladipate-2, Hydrogenated Polyisobutene, Octyldodecanol, Dipentaerythrityl Tri-Polyhydrox- ystearate, Butylene Glycol, Pentylene Glycol, Sorbitan Olivate, VP/Hexadecene Copolymer, Glycerin, Polyglyceryl-4 Isostearate, Synthetic Beeswax, Polyglyceryl-2 Oleate, Polyhydroxystearic Acid, Ethylcellulose, Disteardimonium Hectorite, Polyglyceryl-2 Stearate, Magnesium Sul- fate, Propylene Carbonate, Ethylhexylglycerin, Trisodium Ethylenediamine Disuccinate, Aluminum Hydroxide, Ammonium Polyacrylate, Propyl Gallate, Phenoxyethanol, Menthol, Red 33 (CI 17200), Yellow 6 (CI 15985), Titanium Dioxide (CI 77891), Yellow 5 (CI 19140), Blue 1 (CI 42090)",
+          "full_tab_string_character_count": 694,
+          "manufacturer_formula_verified": false,
+          "current_stock_packaging_match_verified": false,
+          "qualification": "Complete ingredient block as published for this named shade on the promotional product page. Preserve source artifacts; not claimed to be independently normalized manufacturer INCI."
+        },
+        {
+          "catalog_variant_raw": "06 BERRY SHOWER",
+          "source_variant_label_raw": "[#06 Berry Shower]",
+          "status": "qualified_shade_specific_yesstyle_transcription",
+          "source_id": "ys_glaze_per_shade",
+          "source_url": "https://www.yesstyle.com/en/yesstyle-gift-free-gift-2an-glaze-bouncing-tint-random-color-1pc/info.html/pid.1134379288",
+          "full_tab_string_raw": "Diisostearyl Malate, Water, Bis-Diglyceryl Polyacyladipate-2, Hydrogenated Polyisobutene, Octyldodecanol, Dipentaerythrityl Tri-Polyhydrox- ystearate, Butylene Glycol, Pentylene Glycol, Sorbitan Olivate, VP/Hexadecene Copolymer, Glycerin, Polyglyceryl-4 Isostearate, Synthetic Beeswax, Polyglyceryl-2 Oleate, Polyhydroxystearic Acid, Ethylcellulose, Disteardimonium Hectorite, Polyglyceryl-2 Stearate, Magnesium Sul- fate, Propylene Carbonate, Ethylhexylglycerin, Trisodium Ethylenediamine Disuccinate, Aluminum Hydroxide, Ammonium Polyacrylate, Propyl Gallate, Phenoxyethanol, Menthol, Titanium Dioxide (CI 77891), Red 33 (CI 17200), Red 28 (CI 45410), Yellow 6 (CI 15985), Yellow 5 (CI 19140), Blue 1 (CI 42090)",
+          "full_tab_string_character_count": 713,
+          "manufacturer_formula_verified": false,
+          "current_stock_packaging_match_verified": false,
+          "qualification": "Complete ingredient block as published for this named shade on the promotional product page. Preserve source artifacts; not claimed to be independently normalized manufacturer INCI."
+        },
+        {
+          "catalog_variant_raw": "09 CANDY CHEW",
+          "source_variant_label_raw": "[#09 Candy Chew]",
+          "status": "qualified_shade_specific_yesstyle_transcription",
+          "source_id": "ys_glaze_per_shade",
+          "source_url": "https://www.yesstyle.com/en/yesstyle-gift-free-gift-2an-glaze-bouncing-tint-random-color-1pc/info.html/pid.1134379288",
+          "full_tab_string_raw": "Diisostearyl Malate, Water, Bis-Diglyceryl Polyacyladipate-2, Hydrogenated Polyisobutene, Octyldodecanol, Dipentaerythrityl Tri-Polyhydroxys- tearate, Butylene Glycol, Pentylene Glycol, Sorbitan Olivate, VP/Hexadecene Copolymer, Glycerin, Polyglyceryl-4 Isostearate, Synthetic Bees- wax, Polyglyceryl-2 Oleate, Polyhydroxystearic Acid, Ethylcellulose, Disteardimonium Hectorite, Polyglyceryl-2 Stearate, Magnesium Sulfate, Propylene Carbonate, Ethylhexylglycerin, Trisodium Ethylenediamine Disuccinate, Aluminum Hydroxide, Ammonium Polyacrylate, Propyl Gal- late, Phenoxyethanol, Menthol, Red 33 (CI 17200), Yellow 6 (CI 15985), Titanium Dioxide (CI 77891), Red 28 (CI 45410), Yellow 5 (CI 19140)",
+          "full_tab_string_character_count": 696,
+          "manufacturer_formula_verified": false,
+          "current_stock_packaging_match_verified": false,
+          "qualification": "Complete ingredient block as published for this named shade on the promotional product page. Preserve source artifacts; not claimed to be independently normalized manufacturer INCI."
+        },
+        {
+          "catalog_variant_raw": "11 PEACH ADE",
+          "status": "pending_shade_specific_list",
+          "source_variant_label_raw": null,
+          "source_id": null,
+          "source_url": null,
+          "full_tab_string_raw": null,
+          "manufacturer_formula_verified": false,
+          "unresolved": "Owned shade appears in the range, but the separately labeled gift source stops at 10. No accepted individual list was located for this shade in this bounded pass; do not reuse another tone or the combined list."
+        },
+        {
+          "catalog_variant_raw": "12 CHERRY JUICE",
+          "status": "pending_shade_specific_list",
+          "source_variant_label_raw": null,
+          "source_id": null,
+          "source_url": null,
+          "full_tab_string_raw": null,
+          "manufacturer_formula_verified": false,
+          "unresolved": "Owned shade appears in the range, but the separately labeled gift source stops at 10. No accepted individual list was located for this shade in this bounded pass; do not reuse another tone or the combined list."
+        }
+      ],
+      "unresolved_items": [
+        {
+          "id": "glaze11_and_12",
+          "variants": [
+            "11 PEACH ADE",
+            "12 CHERRY JUICE"
+          ],
+          "issue": "Need explicitly labeled YesStyle/producer lists or legible packaging. Name appearing in an option menu is not ingredient proof."
+        },
+        {
+          "id": "glaze_source_wrapping",
+          "exact_source_strings": [
+            "Dipentaerythrityl Tri-Polyhydrox- ystearate",
+            "Magnesium Sul- fate",
+            "Dipentaerythrityl Tri-Polyhydroxys- tearate",
+            "Synthetic Bees- wax",
+            "Propyl Gal- late"
+          ],
+          "issue": "Exact published wrapping/hyphenation artifacts retained. Correct INCI spelling requires independently verified producer/package text, not silent joining."
+        },
+        {
+          "id": "glaze_gift_context",
+          "issue": "Seven sourced lists are retailer promotional-page transcriptions; current-stock equivalence and producer common-formula declaration remain unverified."
+        }
+      ]
+    },
+    {
+      "product_id": 85,
+      "brand": "2aN",
+      "catalog_name_raw": "Gleaming Tension Pact",
+      "owned_variants_raw": [
+        "No. 25 SAND BEIGE",
+        "No. 23 NATURAL BEIGE"
+      ],
+      "status": "both_owned_shades_source_transcribed_with_qualifications",
+      "formula_declaration": {
+        "manufacturer_declares_common_inci_plus_minus_pigments": null,
+        "manufacturer_declaration_status": "not_located",
+        "evidence_model": "Separate shade-specific YesStyle lists, with different ingredient order.",
+        "conclusion": "Do not treat one list as common +/- pigments. Preserve both ordered strings separately.",
+        "source_ids": [
+          "ys_pact23",
+          "ys_pact25",
+          "producer_2an_store"
+        ],
+        "concrete_difference": "23 begins Water, Titanium Dioxide (CI 77891), Phenyl Trimethicone; 25 begins Water, Phenyl Trimethicone, Titanium Dioxide (CI 77891). Mica and iron oxide positions also differ. Same ingredient membership would still not prove identical formula or order."
+      },
+      "variants": [
+        {
+          "catalog_variant_raw": "No. 25 SAND BEIGE",
+          "source_variant_raw": "#25 Sand Beige",
+          "status": "qualified_shade_specific_promotional_yesstyle_transcription",
+          "source_id": "ys_pact25",
+          "source_url": "https://www.yesstyle.com/en/2an-free-gift-2an-gleaming-tension-pact-25-sand-beige-1-pc/info.html/pid.1135170400",
+          "full_tab_string_raw": "Water, Phenyl Trimethicone, Titanium Dioxide (CI 77891), Isononyl Isononanoate, Butylene Glycol, Cyclopentasiloxane, Glycerin, Pentaerythrityl Tetraethylhexanoate, Mica (CI 77019), Cetyl PEG/PPG-10/1 Dimethicone, Caprylic/Capric Triglyceride, Cyclohexasiloxane, 1,2-Hexanediol, Iron Oxides (CI 77492), Disteardimonium Hectorite, Isododecane, Bis-PEG/PPG-14/14 Dimethicone, Acrylates/Polytrimethylsiloxymethacrylate Copolymer, Magnesium Sulfate, Stearoyl Inulin, Glyceryl Tribehenate/Isostearate/Eicosandioate, Chlorella Vulgaris Extract, Glucose, Iron Oxides (CI 77491), Polyglyceryl-2 Diisostearate, Glyceryl Caprylate, Fructooligosaccharides, Fructose, Iron Oxides (CI 77499), Aluminum Hydroxide, Triethoxycaprylylsilane, Aluminum Dimyristate, Dimethicone, Cetearyl Dimethicone/Vinyl Dimethicone Crosspolymer, Ethylhexylglycerin, Centella Asiatica Extract, Chamomilla Recutita (Matricaria) Flower Extract, Fragrance(Parfum), Trisodium Ethylenediamine Disuccinate, Ceramide NP, Panthenol, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Centella Asiatica Leaf Extract",
+          "full_tab_string_character_count": 1076,
+          "manufacturer_formula_verified": false,
+          "current_stock_packaging_match_verified": false,
+          "qualification": "Explicit shade-25 promotional listing. Do not infer that its formula matches every market, renewal or Bloomskin lot."
+        },
+        {
+          "catalog_variant_raw": "No. 23 NATURAL BEIGE",
+          "source_variant_raw": "#23 Natural Beige",
+          "status": "qualified_shade_specific_yesstyle_transcription",
+          "source_id": "ys_pact23",
+          "source_url": "https://www.yesstyle.com/en/tcuc.USD/coc.UY/info.html/pid.1131627757",
+          "full_tab_string_raw": "Water, Titanium Dioxide (CI 77891), Phenyl Trimethicone, Isononyl Isononanoate, Butylene Glycol, Cyclopentasiloxane, Glycerin, Pentaerythrityl Tetraethylhexanoate, Cetyl PEG/PPG-10/1 Dimethicone, Caprylic/Capric Triglyceride, Cyclohexasiloxane, 1,2-Hexanediol, Iron Oxides (CI 77492), Disteardimonium Hectorite, Isododecane, Mica (CI 77019), Bis-PEG/PPG-14/14 Dimethicone, Acrylates/Polytrimethylsiloxymethacrylate Copolymer, Magnesium Sulfate, Stearoyl Inulin, Glyceryl Tribehenate/Isostearate/Eicosandioate, Chlorella Vulgaris Extract, Glucose, Polyglyceryl-2 Diisostearate, Iron Oxides (CI 77491), Glyceryl Caprylate, Aluminum Hydroxide, Fructooligosaccharides, Fructose, Triethoxycaprylylsilane, Iron Oxides (CI 77499), Dimethicone, Cetearyl Dimethicone/Vinyl Dimethicone Crosspolymer, Ethylhexylglycerin, Centella Asiatica Extract, Chamomilla Recutita (Matricaria) Flower Extract, Fragrance(Parfum), Aluminum Dimyristate, Trisodium Ethylenediamine Disuccinate, Ceramide NP, Panthenol, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Centella Asiatica Leaf Extract",
+          "full_tab_string_character_count": 1076,
+          "manufacturer_formula_verified": false,
+          "current_stock_packaging_match_verified": false,
+          "qualification": "Complete published ingredient block for selected shade 23; current packaging not independently checked."
+        }
+      ],
+      "unresolved_items": [
+        {
+          "id": "pact_previous_reference",
+          "issue": "Previous source catalog 1131627756 identifies 21 Light Beige, not either owned shade. Do not reuse that list.",
+          "source_id": "ys_pact_previous21"
+        },
+        {
+          "id": "pact_renewals",
+          "issue": "Other search results include older Refill Only/SPF versions with different ingredients. Not transferred into these lists; actual stock packaging/version remains to be matched."
+        },
+        {
+          "id": "pact_manufacturer_declaration",
+          "issue": "No explicit producer common-INCI +/- pigment declaration located. Separate retailer lists are evidence of publication, not manufacturer corroboration."
+        }
+      ]
+    },
+    {
+      "product_id": 64,
+      "brand": "TIRTIR",
+      "catalog_name_raw": "Waterism Glow Tint Mini (grapen/mauve rose/sand mond)",
+      "owned_variants_raw": [
+        "No. 01 MAUVE ROSE",
+        "No. 03 SAND MOND",
+        "No. 15 GRAPEN"
+      ],
+      "status": "all_three_owned_shades_manufacturer_linked_mini_sheet_verified",
+      "formula_declaration": {
+        "manufacturer_declares_common_inci_plus_minus_pigments": false,
+        "declaration_scope": "The consulted manufacturer-linked Mini ingredient sheet, not every possible document or market.",
+        "manufacturer_declaration_status": "per_shade_rows_verified",
+        "evidence_model": "Official Mini page links directly to a spreadsheet with separate rows for named shades, each with its own ordered full string; no common +/- pigment label in those three cells.",
+        "conclusion": "Manufacturer supplies per-shade lists, not a single common INCI with optional pigments in the consulted declaration.",
+        "source_ids": [
+          "producer_tirtir_mini_page",
+          "producer_tirtir_mini_sheet"
+        ],
+        "non_pigment_differences": [
+          "Polyglyceryl-2 Triisostearate is present in the GRAPEN row, not the MAUVE ROSE or SAND MOND rows.",
+          "Calcium Titanium Borosilicate and Tin Oxide occur in the MAUVE ROSE and SAND MOND rows but not the GRAPEN row."
+        ],
+        "order_difference": "MAUVE ROSE and SAND MOND have different CI 77891/Titanium Dioxide and pigment ordering. These are not interchangeable ordered lists."
+      },
+      "variants": [
+        {
+          "catalog_variant_raw": "No. 01 MAUVE ROSE",
+          "source_product_name_raw": "WATERISM GLOW TINT 01 MAUVE ROSE",
+          "status": "manufacturer_linked_mini_sheet_shade_verified",
+          "source_id": "producer_tirtir_mini_sheet",
+          "source_url": "https://docs.google.com/spreadsheets/d/1l_7KS-Dh7T797XeSZ-Zk0AuqLj5WMU7m/edit?gid=570798155",
+          "manufacturer_product_url": "https://tirtir.global/products/mini-waterism-glow-tint",
+          "sheet_gid": "570798155",
+          "source_row_number": 2,
+          "source_ingredient_column_header_raw": "INGREDIENTS (moCRA)",
+          "full_tab_string_raw": "Diisostearyl Malate, Aqua/Water/Eau, Bis-Diglyceryl Polyacyladipate-2, Diphenylsiloxy Phenyl Trimethicone, Trimethyl Pentaphenyl Trisiloxane, Hydrogenated Polyisobutene, Diglycerin, Glycerin, Pentylene Glycol, Cetyl PEG/PPG-10/1 Dimethicone, Calcium Titanium Borosilicate, Sorbitan Isostearate, Ceteareth-20, Phenoxyethanol, CI 77891/Titanium Dioxide, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Squalane, Chlorella Vulgaris Extract, Glucose, Butylene Glycol, Fructooligosaccharides, Fructose, Parfum/Fragrance, Sodium Dilauramidoglutamide Lysine, Ethylhexylglycerin, Polysorbate 60, Trisodium Ethylenediamine Disuccinate, Ammonium Polyacrylate, Tin Oxide, Aluminum Hydroxide, 1,2-Hexanediol, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Ethylhexyl Palmitate, Persea Gratissima (Avocado) Fruit Extract, Maltodextrin, Tribehenin, Sucrose Palmitate, Hydrogenated Lecithin, Macadamia Integrifolia Seed Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Vitis Vinifera (Grape) Seed Oil, Olea Europaea (Olive) Fruit Oil, Lactic Acid, Palmitoyl Tripeptide-1, CI 17200/Red 33, CI 15985/Yellow 6, CI 42090/Blue 1, CI 19140/Yellow 5",
+          "full_tab_string_character_count": 1149,
+          "manufacturer_formula_verified": true,
+          "current_stock_packaging_match_verified": false,
+          "qualification": "Exact live CSV cell from the ingredient sheet linked by the official Mini product page. No full-size-to-mini assumption or shade transfer."
+        },
+        {
+          "catalog_variant_raw": "No. 03 SAND MOND",
+          "source_product_name_raw": "WATERISM GLOW TINT 03 SAND MOND",
+          "status": "manufacturer_linked_mini_sheet_shade_verified",
+          "source_id": "producer_tirtir_mini_sheet",
+          "source_url": "https://docs.google.com/spreadsheets/d/1l_7KS-Dh7T797XeSZ-Zk0AuqLj5WMU7m/edit?gid=570798155",
+          "manufacturer_product_url": "https://tirtir.global/products/mini-waterism-glow-tint",
+          "sheet_gid": "570798155",
+          "source_row_number": 4,
+          "source_ingredient_column_header_raw": "INGREDIENTS (moCRA)",
+          "full_tab_string_raw": "Diisostearyl Malate, Aqua/Water/Eau, Bis-Diglyceryl Polyacyladipate-2, Diphenylsiloxy Phenyl Trimethicone, Trimethyl Pentaphenyl Trisiloxane, Hydrogenated Polyisobutene, Diglycerin, Glycerin, Pentylene Glycol, Cetyl PEG/PPG-10/1 Dimethicone, Calcium Titanium Borosilicate, Sorbitan Isostearate, Ceteareth-20, Phenoxyethanol, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, CI 77891/Titanium Dioxide, Squalane, Chlorella Vulgaris Extract, Glucose, Butylene Glycol, Fructooligosaccharides, Fructose, Parfum/Fragrance, Sodium Dilauramidoglutamide Lysine, Ethylhexylglycerin, Polysorbate 60, Trisodium Ethylenediamine Disuccinate, Tin Oxide, Ammonium Polyacrylate, 1,2-Hexanediol, Aluminum Hydroxide, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Ethylhexyl Palmitate, Persea Gratissima (Avocado) Fruit Extract, Maltodextrin, Tribehenin, Sucrose Palmitate, Hydrogenated Lecithin, Macadamia Integrifolia Seed Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Vitis Vinifera (Grape) Seed Oil, Olea Europaea (Olive) Fruit Oil, Lactic Acid, Palmitoyl Tripeptide-1, CI 42090/Blue 1, CI 17200/Red 33, CI 19140/Yellow 5, CI 15985/Yellow 6",
+          "full_tab_string_character_count": 1149,
+          "manufacturer_formula_verified": true,
+          "current_stock_packaging_match_verified": false,
+          "qualification": "Exact live CSV cell from the ingredient sheet linked by the official Mini product page. No full-size-to-mini assumption or shade transfer."
+        },
+        {
+          "catalog_variant_raw": "No. 15 GRAPEN",
+          "source_product_name_raw": "WATERISM GLOW TINT 15 GRAPEN",
+          "status": "manufacturer_linked_mini_sheet_shade_verified",
+          "source_id": "producer_tirtir_mini_sheet",
+          "source_url": "https://docs.google.com/spreadsheets/d/1l_7KS-Dh7T797XeSZ-Zk0AuqLj5WMU7m/edit?gid=570798155",
+          "manufacturer_product_url": "https://tirtir.global/products/mini-waterism-glow-tint",
+          "sheet_gid": "570798155",
+          "source_row_number": 16,
+          "source_ingredient_column_header_raw": "INGREDIENTS (moCRA)",
+          "full_tab_string_raw": "Diisostearyl Malate, Aqua/Water/Eau, Bis-Diglyceryl Polyacyladipate-2, Diphenylsiloxy Phenyl Trimethicone, Trimethyl Pentaphenyl Trisiloxane, Hydrogenated Polyisobutene, Diglycerin, Glycerin, Pentylene Glycol, Cetyl PEG/PPG-10/1 Dimethicone, Sorbitan Isostearate, Ceteareth-20, Phenoxyethanol, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Squalane, Chlorella Vulgaris Extract, Glucose, Polyglyceryl-2 Triisostearate, Butylene Glycol, Fructooligosaccharides, Fructose, Parfum/Fragrance, Polysorbate 60, Sodium Dilauramidoglutamide Lysine, Ethylhexylglycerin, CI 77891/Titanium Dioxide, Trisodium Ethylenediamine Disuccinate, 1,2-Hexanediol, Ammonium Polyacrylate, Aluminum Hydroxide, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Ethylhexyl Palmitate, Persea Gratissima (Avocado) Fruit Extract, Maltodextrin, Tribehenin, Sucrose Palmitate, Hydrogenated Lecithin, Macadamia Integrifolia Seed Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Vitis Vinifera (Grape) Seed Oil, Olea Europaea (Olive) Fruit Oil, Lactic Acid, Palmitoyl Tripeptide-1, CI 17200/Red 33, CI 17200/Red 33 lake, CI 15985/Yellow 6, CI 19140/Yellow 5, CI 45410/Red 28, CI 42090/Blue 1",
+          "full_tab_string_character_count": 1177,
+          "manufacturer_formula_verified": true,
+          "current_stock_packaging_match_verified": false,
+          "qualification": "Exact live CSV cell from the ingredient sheet linked by the official Mini product page. No full-size-to-mini assumption or shade transfer."
+        }
+      ],
+      "unresolved_items": [
+        {
+          "id": "tirtir_market_batch_match",
+          "issue": "Manufacturer declaration verified online; Bloomskin's actual lot/regional back label and formula revision date remain unverified."
+        },
+        {
+          "id": "tirtir_retailer_differences",
+          "issue": "YesStyle bundle names/order differ from the producer sheet, including Water versus Aqua/Water/Eau and positions of Hydrogenated Polyisobutene/Diglycerin. Producer sheet is retained as its own source, not blended with retailer text."
+        }
+      ]
+    },
+    {
+      "product_id": 60,
+      "brand": "A'PIEU",
+      "catalog_name_raw": "Honey & Milk Lip Oil 5g",
+      "owned_variants_raw": [
+        "NORMAL",
+        "PEACH"
+      ],
+      "status": "standard_list_qualified_peach_deferred_pending",
+      "formula_declaration": {
+        "manufacturer_declares_common_inci_plus_minus_pigments": null,
+        "manufacturer_declaration_status": "not_established",
+        "evidence_model": "One standard Honey & Milk retailer list. Peach Light is a separate listing, not proof of a common formula.",
+        "conclusion": "Do not apply standard Honey & Milk ingredients to PEACH. Coordinate with the other research artifact before approving a Peach formula.",
+        "source_ids": [
+          "ys_apieu_standard",
+          "ys_apieu_peach_identity_only"
+        ]
+      },
+      "variants": [
+        {
+          "catalog_variant_raw": "NORMAL",
+          "source_product_name_raw": "A'PIEU - Honey & Milk Lip Oil",
+          "status": "qualified_standard_product_list_catalog_mapping_not_packaging_verified",
+          "source_id": "ys_apieu_standard",
+          "source_url": "https://www.yesstyle.com/en/apieu-honey-milk-lip-oil-5g/info.html/pid.1064442448",
+          "full_tab_string_raw": "Polybutene, Diisostearyl Malate, Hydrogenated Polyisobutene, Tridecyl Trimellitate, Silica Silylate, Silica Dimethyl Silylate, Milk Protein Extract, Honey Extract, Polyglyceryl-2 Triisostearate, Tocopheryl Acetate, 1,2-Hexanediol, Ethylhexylglycerin, Dehydroacetic Acid, Phenoxyethanol, Fragrance, Tartrazine (CI 19140), Sunset Yellow FCF (CI 15985)",
+          "full_tab_string_character_count": 349,
+          "manufacturer_formula_verified": false,
+          "current_stock_packaging_match_verified": false,
+          "qualification": "Standard 5g Honey & Milk list only. Mapping Bloomskin NORMAL to this standard product is qualified; verify package identity. Does not cover Peach or Light."
+        },
+        {
+          "catalog_variant_raw": "PEACH",
+          "status": "pending_other_researcher_and_exact_product_identity",
+          "source_id": null,
+          "source_url": null,
+          "full_tab_string_raw": null,
+          "manufacturer_formula_verified": false,
+          "unresolved": "Other agent is researching Peach. Need exact product identity/Light versus standard mapping and its own complete source string; no copied standard formula."
+        }
+      ],
+      "unresolved_items": [
+        {
+          "id": "apieu_peach_handoff",
+          "issue": "Peach left pending to avoid conflicting or duplicate research; this file does not claim another agent's result was reviewed."
+        },
+        {
+          "id": "apieu_normal_identity",
+          "issue": "No Bloomskin NORMAL packaging photo was supplied. Standard-product list is source-verifiable, but local variant/package mapping remains qualified."
+        }
+      ]
+    }
+  ]
+}

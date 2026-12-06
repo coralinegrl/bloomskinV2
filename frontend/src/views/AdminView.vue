@@ -1846,6 +1846,7 @@ import { CHILE_REGIONS, buildApiCustomerPayload, buildProfileForm, formatPhoneIn
 import { validateCustomerProfile } from '../utils/validation.js'
 import ProductAttributeEditor from '../components/admin/ProductAttributeEditor.vue'
 import ProductCommerceEditor from '../components/admin/ProductCommerceEditor.vue'
+import {editableIngredientDetails} from '../utils/productIngredients.mjs'
 import AdminFinance from '../components/admin/AdminFinance.vue'
 import { attributeLabels, attributeOptions, skinTypeLabels } from '../utils/catalogFilters.mjs'
 
@@ -2408,7 +2409,7 @@ async function saveBulkAttributes() {
 
 function resetForm() {
   form.value = {
-    details:{contenido:'',textura:'',paso_rutina:'',modo_uso:'',ingredientes:'',precauciones:''},
+    details:{contenido:'',textura:'',paso_rutina:'',modo_uso:'',ingredientes:'',ingredientes_completos:'',precauciones:''},
     costs:{base_clp:'',variants:{}},
     publication_status:'draft',
     marca: '',
@@ -2466,7 +2467,7 @@ function openProductoModal(producto = null) {
     const existingBrand = findExistingBrand(producto.marca)
     form.value = {
       ...producto,
-      details:{...(producto.details || {})},
+      details:editableIngredientDetails(producto.details || {}),
       costs:{base_clp:producto.costs?.base_clp ?? '',variants:{...(producto.costs?.variants || {})}},
       publication_status:producto.activo===false ? 'draft' : producto.publication_status || 'published',
       expected_stock:producto.stock,expected_tones_json:producto.tonos_stock_json || '',

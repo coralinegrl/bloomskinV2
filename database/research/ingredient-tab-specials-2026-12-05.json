@@ -1,0 +1,654 @@
+{
+  "version": 1,
+  "researched_at": "2026-12-05",
+  "task": "Research only: exact ingredient data for a future internal Ingredientes completos tab.",
+  "prior_research_file": "database/research/product-content-2026-12-05.json",
+  "identity_reference_file": "database/research/product-content-identities-2026-12-05.json",
+  "product_ids": [
+    61,
+    79
+  ],
+  "constraints": {
+    "only_new_research_file": true,
+    "database_writes": false,
+    "application_changes": false,
+    "git_commit": false,
+    "full_tab_string_max_characters": 20000,
+    "full_tab_strings_contain_external_links": false,
+    "transfer_clear_patch_formula_to_shaped_patch": false
+  },
+  "transcription_policy": {
+    "ingredient_data": "Factual chemical ingredient names and their source order are retained without shortening, deduplication, translation, spelling correction, or combining formulas across pans.",
+    "raw_string_scope": "Exact strings from the ingredient blocks in the retrieved YesStyle English page text. HTML markup is not retained. No claim of byte-for-byte original HTML or a direct live packaging transcription.",
+    "comma_handling": "Lists remain strings. Do not split on every comma: 1,2-Hexanediol is one ingredient name.",
+    "pan_order": "Source block order, not an independently verified physical grid orientation.",
+    "pearl_components": "Prime and Delight each have separate Base Pearl and Point Pearl lists. They are not additional pans and must not be merged or deduplicated.",
+    "completeness": "For palettes, all nine pans and every ingredient string published in the retrieved YesStyle Major Ingredients block are transcribed. This is complete source coverage, not independent manufacturer, batch, regulatory-INCI, or current-packaging verification.",
+    "pending_values": "null means unresolved, not ingredient-free. Retailer candidate lists for Ariul are quarantined research evidence, not approved full-tab content.",
+    "source_access": "YesStyle retrieval was intermittent and the web tool returned cached/indexed page text, with crawl ages ranging from months to days. The research date is the consultation date, not a manufacturer formula revision date."
+  },
+  "sources": [
+    {
+      "id": "yesstyle_no1",
+      "publisher": "YesStyle",
+      "type": "requested_retailer",
+      "url": "https://www.yesstyle.com/en/unleashia-glitterpedia-eye-palette-7-types-n-1-all-of-glitter/info.html/pid.1100580254",
+      "alternative_verified_url": "https://www.yesstyle.com/fr/unleashia-glitterpedia/info.html/pid.1100580254",
+      "consulted_at": "2026-12-05",
+      "catalog_number": "1100580254",
+      "selected_variant_raw": "N°1 All Of Glitter",
+      "section_heading_raw": "Major Ingredients",
+      "observed_pan_names": [
+        "Refine",
+        "Symbol",
+        "Mirage",
+        "Occult",
+        "Stuck",
+        "Prime",
+        "Crush",
+        "Desire",
+        "Vital"
+      ],
+      "finding": "Selected NO1 page has all nine expected pan blocks, with separate pearl lists within Prime. The French page independently returned the same English ingredient strings under its translated heading."
+    },
+    {
+      "id": "yesstyle_no3",
+      "publisher": "YesStyle",
+      "type": "requested_retailer",
+      "url": "https://www.yesstyle.com/en/tcuc.EUR/coc.PT/info.html/pid.1100580273?googtrans=pt",
+      "alternative_verified_url": "https://www.yesstyle.com/en/info.html/pid.1100580273",
+      "consulted_at": "2026-12-05",
+      "catalog_number": "1100580273",
+      "selected_variant_raw": "N°3 All Of Coral Pink",
+      "section_heading_raw": "Major Ingredients",
+      "observed_pan_names": [
+        "Flash",
+        "Tender",
+        "Pound",
+        "Mellow",
+        "Trick",
+        "Delight",
+        "Veiled",
+        "Grace",
+        "Story"
+      ],
+      "finding": "Selected NO3 page has all nine pan blocks, with separate pearl lists within Delight. The source has a missing closing bracket before the Grace ingredients."
+    },
+    {
+      "id": "yesstyle_previous_no1_url_mismatch",
+      "publisher": "YesStyle",
+      "type": "rejected_variant_mapping",
+      "url": "https://www.yesstyle.com/en/unleashia-glitterpedia-eye-palette-8-types-n-1-all-of-glitter/info.html/pid.1100580255",
+      "consulted_at": "2026-12-05",
+      "catalog_number": "1100580255",
+      "observed_pan_labels_raw": [
+        "Halo",
+        "Muse",
+        "Stardew",
+        "Roselle",
+        "Glint",
+        "Whim - Pink",
+        "Whim - Purple",
+        "Whim - Gold",
+        "Bloom",
+        "Pixie Pink",
+        "Blush Wave"
+      ],
+      "finding": "Despite the NO1 URL slug, retrieved ingredient text belongs to a different shade set. Do not assign it to NO1. Identify the selected variant and actual pan names, not just the slug.",
+      "related_previous_url": "https://www.yesstyle.com/en/unleashia-glitterpedia-eye-palette-7-types-n-3-all-of-coral-pink/info.html/pid.1100580255?cpid=1100580273",
+      "related_previous_url_finding": "Retrieval did not provide a dependable complete ingredient block for this mixed parent/child URL. Use the directly verified child catalog number 1100580273 instead."
+    },
+    {
+      "id": "unleashia_manufacturer_palette",
+      "publisher": "UNLEASHIA",
+      "type": "manufacturer",
+      "url": "https://unleashiacosmetics.com/product/detail.html?item_code=P00000FL00HP&product_no=141",
+      "consulted_at": "2026-12-05",
+      "finding": "Manufacturer Glitterpedia Eye Palette page was opened. Its retrieved Product section did not expose a readable English full per-pan ingredient table. It is not the transcription source and does not resolve the YesStyle spelling anomalies."
+    },
+    {
+      "id": "ariul_manufacturer_page",
+      "publisher": "Ariul",
+      "type": "manufacturer",
+      "url": "https://www.ariul.com/global/item/detail/ARTR015/ARTR020",
+      "consulted_at": "2026-12-05",
+      "section_heading_raw": "True AC Point Spot Cover Patch",
+      "finding": "The Point section and its two linked manufacturer images identify the heart/star product. The same page describes other True AC products separately; those formulas must not be substituted for Point."
+    },
+    {
+      "id": "ariul_manufacturer_image_1",
+      "publisher": "Ariul",
+      "type": "manufacturer_product_image",
+      "url": "https://www.ariul.com/pic/upload/13DD8B08F9FF469DB429EC39E4D6BB16.jpg",
+      "parent_url": "https://www.ariul.com/global/item/detail/ARTR015/ARTR020",
+      "consulted_at": "2026-12-05",
+      "inspection": "Visually inspected the full image at reduced size and a larger bottom-section crop, in memory without writing an image file.",
+      "finding": "Identifies the 30-piece heart/star product, Calamine/Vitamin C key ingredients, and a three-layer structure. No complete chemical material list was located in the readable content."
+    },
+    {
+      "id": "ariul_manufacturer_image_2",
+      "publisher": "Ariul",
+      "type": "manufacturer_product_image",
+      "url": "https://www.ariul.com/pic/upload/F0A4658B5F33486380A4E07FB9AD95C4.jpg",
+      "parent_url": "https://www.ariul.com/global/item/detail/ARTR015/ARTR020",
+      "consulted_at": "2026-12-05",
+      "inspection": "Visually inspected the full image at reduced size and a larger bottom-section crop, in memory without writing an image file.",
+      "finding": "Point.02 names Heart Patch / Calamine and Star Patch / Ascorbyl Tetraisopalmitate. Shows 15 patches of each shape and packaging photographs. The key-ingredient text is not a full adhesive/material declaration, and no legible complete chemical list was located."
+    },
+    {
+      "id": "jolse_point_30",
+      "publisher": "Jolse",
+      "type": "existing_retailer_reference",
+      "url": "https://www.jolse.com/product/ariul-true-ac-point-spot-cover-patch-30-patches/80492/",
+      "consulted_at": "2026-12-05",
+      "ingredient_heading_raw": "Ingredients",
+      "ingredient_value_raw": "none",
+      "finding": "Confirms 15 stars and 15 hearts. The literal Ingredients value none is a missing-data placeholder, not a formula or evidence that the patch has no ingredients."
+    },
+    {
+      "id": "douglas_point_candidates",
+      "publisher": "Douglas Latvia",
+      "type": "conflicting_retailer_candidate_only",
+      "url": "https://www.douglas.lv/lv/katalogs/ariul-true-ac-point-spot-cover-patch/",
+      "corroborating_same_retailer_url": "https://www.douglas.ee/ee/kataloog/ariul-true-ac-point-spot-cover-patch/",
+      "consulted_at": "2026-12-05",
+      "finding": "Publishes separate HEART PATCH INGREDIENTS (INCI) and STAR PATCH INGREDIENTS (INCI) lists for a 30-piece heart/star product. These are real publicly listed candidates, but their base composition is not confirmed by the manufacturer and differs from PURESEOUL."
+    },
+    {
+      "id": "pureseoul_point_conflict",
+      "publisher": "PURESEOUL",
+      "type": "conflicting_retailer_candidate_only",
+      "url": "https://pureseoul.co.uk/products/ariul-true-ac-point-spot-cover-patch",
+      "consulted_at": "2026-12-05",
+      "finding": "Publishes one unlabeled ingredient list containing Polyisobutene and Ascorbyl Tetraisopalmitate. Does not supply separate heart/star formulas. Description instead attributes niacinamide to stars and tea tree to hearts, conflicting with its own list and the manufacturer's Calamine/Vitamin C identification."
+    },
+    {
+      "id": "sweetcare_point_conflict",
+      "publisher": "SweetCare",
+      "type": "conflicting_retailer_candidate_only",
+      "url": "https://www.sweetcare.com/au/ariul-true-ac-point-spot-blemish-cover-patch-p-026828u0?st=01",
+      "consulted_at": "2026-12-05",
+      "finding": "Publishes an unlabeled Niacinamide / Melaleuca Alternifolia (Tea Tree) Leaf Oil list under Point, without separate heart/star formulas. It does not match the manufacturer's identified key ingredients and is not accepted for this product's full tab."
+    }
+  ],
+  "products": [
+    {
+      "product_id": 61,
+      "brand": "UNLEASHIA",
+      "catalog_name_raw": "Glitterpedia EyePalette 6.6g",
+      "prior_research_selector": {
+        "ids_contains": 61
+      },
+      "status": "all_18_pans_transcribed_from_yesstyle",
+      "internal_tab_title": "Ingredientes completos",
+      "variants": [
+        {
+          "catalog_variant_raw": "NO1 All of Glitter",
+          "source_variant_raw": "N°1 All Of Glitter",
+          "source_id": "yesstyle_no1",
+          "source_url": "https://www.yesstyle.com/en/unleashia-glitterpedia-eye-palette-7-types-n-1-all-of-glitter/info.html/pid.1100580254",
+          "status": "complete_as_published_all_nine_pans",
+          "expected_pan_count": 9,
+          "transcribed_pan_count": 9,
+          "transcribed_ingredient_list_count": 10,
+          "source_heading_raw": "Major Ingredients",
+          "full_tab_string_raw": "[Refine] Polymethylsilsesquioxane, Diisostearyl Malate, Phenyl Trimethicone, Dimethicone, Calcium Titanium Borosilicate, Dimethicone Crosspolymer, Titanium Dioxide, Mica, Calcium Aluminum Borosilicate, Synthetic Fluorphlogopite, 1,2-Hexanediol, Phenoxyethanol, Tin Oxide, Iron Oxide Red [Symbol] Ethylene/VA Copolymer, Bis-Diglyceryl Polyacyladipate-2, Polybutylene Terephthalate, Calcium Aluminum Borosilicate, Acrylates Copolymer, Polyglyceryl-2 Triisostearate, Mica, 1,2-Hexanediol, Titanium Dioxide, Phenoxyethanol, Iron Oxide Red, Phenylmethicone, Tin Oxide, Polyvinyl Alcohol, Polyvinyl Butyral, Polyvinyl Acetate [Mirage] Calcium Aluminum Borosilicate, Diphenylsiloxy Phenyl Trimethicone, Polypropylene, Phytosteryl/Isostearyl/Cetyl/Stearyl/Behenyl Dimer Dilinoleate, Silica, Petrolatum, Bis-Diglyceryl Polyacyladipate-2, Diisostearyl Malate, Titanium Dioxide, Mica, Iron Oxide Red, Tin Oxide, Ethylhexylglycerin, Glyceryl Caprylate, Purified Water [Occult] Ethylene/VA Copolymer, Bis-Diglyceryl Polyacyladipate-2, Acrylates Copolymer, Calcium Aluminum Borosilicate, Polyglyceryl-2 Triisostearate, Polybutylene Terephthalate, 1,2-Hexanediol, Titanium Dioxide, Phenoxyethanol, Tin Oxide, Synthetic Fluorphlogopite, Polyvinyl Acetate, Mica, Lithol Rubine BCA, Ferric Ferrocyanide [Stuck] Ethylene/VA Copolymer, Bis-Diglyceryl Polyacyladipate-2, Polybutylene Terephthalate, Calcium Aluminum Borosilicate, Acrylates Copolymer, Polyglyceryl-2 Triisostearate, 1,2-Hexanediol, Titanium Dioxide, Phenoxyethanol, Tin Oxide, Polyvinyl Acetate [Prime] (Base Pearl) Polymethylsilsesquioxane, Calcium Titanium Borosilicate, Diisostearyl Malate, Dimethicone, Phenyl Trimethicone, Dimethicone Crosspolymer, Titanium Dioxide, Trimethylpentanediol/Adipic Acid/Glycerin Crosspolymer, Calcium Aluminum Borosilicate, Silica, Mica, 1,2-Hexanediol, Phenoxyethanol, Tin Oxide, Iron Oxide Red, Lithol Rubine BCA, Hydrogenated Polyisobutene, Palmitic Acid (Point Pearl) Calcium Aluminum Borosilicate, Polymethylsilsesquioxane, Diisostearyl Malate, Dimethicone, Phenyl Trimethicone, Dimethicone Crosspolymer, Trimethylpentanediol/Adipic Acid/Glycerin Crosspolymer, Titanium Dioxide, Silica, 1,2-Hexanediol, Phenoxyethanol, Tin Oxide [Crush] Calcium Aluminum Borosilicate, Mica, Talc, Iron Oxide Red, Phenyl Trimethicone, Hydrogenated Poly(C6-14 Olefin), Titanium Dioxide, Zinc Stearate, Polyethylene, Nylon-12, Silica, Methyl Methacrylate Crosspolymer, Diisostearyl Malate, Dipentaerythrityl Hexahydroxystearate/Hexastearate/Hexarosinate, Isostearyl Neopentanoate, Polyisobutene, Octyldodecyl Stearoyl Stearate, Iron Oxide Black, Ethylhexylglycerin, Tin Oxide, Glyceryl Caprylate, Purified Water [Desire] Calcium Aluminum Borosilicate, Polypropylene, Diphenylsiloxy Phenyl Trimethicone, Bis-Behenyl/Isostearyl/Dimer Dilinoleyl Dimer Dilinoleate, Petrolatum, Bis-Diglyceryl Polyacyladipate-2, Diisostearyl Malate, Mica, Titanium Dioxide, Silica, Iron Oxide Red, Ethylhexylglycerin, Tin Oxide, Glyceryl Caprylate, Purified Water [Vital] Phytocalcium Titanium Borosilicate, Diphenylsiloxy Phenyl Trimethicone, Polypropylene, Titanium Dioxide, Bis-Behenyl/Isostearyl/Phytosteryl Dimer Dilinoleyl Dimer Dilinoleate, Calcium Aluminum Borosilicate, Petrolatum, Bis-Diglyceryl Polyacyladipate-2, Diisostearyl Malate, Ethylhexylglycerin, Tin Oxide, Mica, Glyceryl Caprylate, Iron Oxide Red, Lithol Rubine BCA, Hydrogenated Polyisobutene, Purified Water, Palmitic Acid",
+          "full_tab_string_character_count": 3439,
+          "full_tab_string_contains_external_links": false,
+          "independently_verified_full_current_packaging_inci": false,
+          "pans": [
+            {
+              "source_order": 1,
+              "pan_name": "Refine",
+              "source_label_raw": "[Refine]",
+              "ingredients_raw": "Polymethylsilsesquioxane, Diisostearyl Malate, Phenyl Trimethicone, Dimethicone, Calcium Titanium Borosilicate, Dimethicone Crosspolymer, Titanium Dioxide, Mica, Calcium Aluminum Borosilicate, Synthetic Fluorphlogopite, 1,2-Hexanediol, Phenoxyethanol, Tin Oxide, Iron Oxide Red",
+              "ingredient_lists": [
+                {
+                  "part_label_raw": null,
+                  "ingredients_raw": "Polymethylsilsesquioxane, Diisostearyl Malate, Phenyl Trimethicone, Dimethicone, Calcium Titanium Borosilicate, Dimethicone Crosspolymer, Titanium Dioxide, Mica, Calcium Aluminum Borosilicate, Synthetic Fluorphlogopite, 1,2-Hexanediol, Phenoxyethanol, Tin Oxide, Iron Oxide Red"
+                }
+              ]
+            },
+            {
+              "source_order": 2,
+              "pan_name": "Symbol",
+              "source_label_raw": "[Symbol]",
+              "ingredients_raw": "Ethylene/VA Copolymer, Bis-Diglyceryl Polyacyladipate-2, Polybutylene Terephthalate, Calcium Aluminum Borosilicate, Acrylates Copolymer, Polyglyceryl-2 Triisostearate, Mica, 1,2-Hexanediol, Titanium Dioxide, Phenoxyethanol, Iron Oxide Red, Phenylmethicone, Tin Oxide, Polyvinyl Alcohol, Polyvinyl Butyral, Polyvinyl Acetate",
+              "ingredient_lists": [
+                {
+                  "part_label_raw": null,
+                  "ingredients_raw": "Ethylene/VA Copolymer, Bis-Diglyceryl Polyacyladipate-2, Polybutylene Terephthalate, Calcium Aluminum Borosilicate, Acrylates Copolymer, Polyglyceryl-2 Triisostearate, Mica, 1,2-Hexanediol, Titanium Dioxide, Phenoxyethanol, Iron Oxide Red, Phenylmethicone, Tin Oxide, Polyvinyl Alcohol, Polyvinyl Butyral, Polyvinyl Acetate"
+                }
+              ]
+            },
+            {
+              "source_order": 3,
+              "pan_name": "Mirage",
+              "source_label_raw": "[Mirage]",
+              "ingredients_raw": "Calcium Aluminum Borosilicate, Diphenylsiloxy Phenyl Trimethicone, Polypropylene, Phytosteryl/Isostearyl/Cetyl/Stearyl/Behenyl Dimer Dilinoleate, Silica, Petrolatum, Bis-Diglyceryl Polyacyladipate-2, Diisostearyl Malate, Titanium Dioxide, Mica, Iron Oxide Red, Tin Oxide, Ethylhexylglycerin, Glyceryl Caprylate, Purified Water",
+              "ingredient_lists": [
+                {
+                  "part_label_raw": null,
+                  "ingredients_raw": "Calcium Aluminum Borosilicate, Diphenylsiloxy Phenyl Trimethicone, Polypropylene, Phytosteryl/Isostearyl/Cetyl/Stearyl/Behenyl Dimer Dilinoleate, Silica, Petrolatum, Bis-Diglyceryl Polyacyladipate-2, Diisostearyl Malate, Titanium Dioxide, Mica, Iron Oxide Red, Tin Oxide, Ethylhexylglycerin, Glyceryl Caprylate, Purified Water"
+                }
+              ]
+            },
+            {
+              "source_order": 4,
+              "pan_name": "Occult",
+              "source_label_raw": "[Occult]",
+              "ingredients_raw": "Ethylene/VA Copolymer, Bis-Diglyceryl Polyacyladipate-2, Acrylates Copolymer, Calcium Aluminum Borosilicate, Polyglyceryl-2 Triisostearate, Polybutylene Terephthalate, 1,2-Hexanediol, Titanium Dioxide, Phenoxyethanol, Tin Oxide, Synthetic Fluorphlogopite, Polyvinyl Acetate, Mica, Lithol Rubine BCA, Ferric Ferrocyanide",
+              "ingredient_lists": [
+                {
+                  "part_label_raw": null,
+                  "ingredients_raw": "Ethylene/VA Copolymer, Bis-Diglyceryl Polyacyladipate-2, Acrylates Copolymer, Calcium Aluminum Borosilicate, Polyglyceryl-2 Triisostearate, Polybutylene Terephthalate, 1,2-Hexanediol, Titanium Dioxide, Phenoxyethanol, Tin Oxide, Synthetic Fluorphlogopite, Polyvinyl Acetate, Mica, Lithol Rubine BCA, Ferric Ferrocyanide"
+                }
+              ]
+            },
+            {
+              "source_order": 5,
+              "pan_name": "Stuck",
+              "source_label_raw": "[Stuck]",
+              "ingredients_raw": "Ethylene/VA Copolymer, Bis-Diglyceryl Polyacyladipate-2, Polybutylene Terephthalate, Calcium Aluminum Borosilicate, Acrylates Copolymer, Polyglyceryl-2 Triisostearate, 1,2-Hexanediol, Titanium Dioxide, Phenoxyethanol, Tin Oxide, Polyvinyl Acetate",
+              "ingredient_lists": [
+                {
+                  "part_label_raw": null,
+                  "ingredients_raw": "Ethylene/VA Copolymer, Bis-Diglyceryl Polyacyladipate-2, Polybutylene Terephthalate, Calcium Aluminum Borosilicate, Acrylates Copolymer, Polyglyceryl-2 Triisostearate, 1,2-Hexanediol, Titanium Dioxide, Phenoxyethanol, Tin Oxide, Polyvinyl Acetate"
+                }
+              ]
+            },
+            {
+              "source_order": 6,
+              "pan_name": "Prime",
+              "source_label_raw": "[Prime]",
+              "ingredients_raw": "(Base Pearl) Polymethylsilsesquioxane, Calcium Titanium Borosilicate, Diisostearyl Malate, Dimethicone, Phenyl Trimethicone, Dimethicone Crosspolymer, Titanium Dioxide, Trimethylpentanediol/Adipic Acid/Glycerin Crosspolymer, Calcium Aluminum Borosilicate, Silica, Mica, 1,2-Hexanediol, Phenoxyethanol, Tin Oxide, Iron Oxide Red, Lithol Rubine BCA, Hydrogenated Polyisobutene, Palmitic Acid (Point Pearl) Calcium Aluminum Borosilicate, Polymethylsilsesquioxane, Diisostearyl Malate, Dimethicone, Phenyl Trimethicone, Dimethicone Crosspolymer, Trimethylpentanediol/Adipic Acid/Glycerin Crosspolymer, Titanium Dioxide, Silica, 1,2-Hexanediol, Phenoxyethanol, Tin Oxide",
+              "ingredient_lists": [
+                {
+                  "part_label_raw": "(Base Pearl)",
+                  "ingredients_raw": "Polymethylsilsesquioxane, Calcium Titanium Borosilicate, Diisostearyl Malate, Dimethicone, Phenyl Trimethicone, Dimethicone Crosspolymer, Titanium Dioxide, Trimethylpentanediol/Adipic Acid/Glycerin Crosspolymer, Calcium Aluminum Borosilicate, Silica, Mica, 1,2-Hexanediol, Phenoxyethanol, Tin Oxide, Iron Oxide Red, Lithol Rubine BCA, Hydrogenated Polyisobutene, Palmitic Acid"
+                },
+                {
+                  "part_label_raw": "(Point Pearl)",
+                  "ingredients_raw": "Calcium Aluminum Borosilicate, Polymethylsilsesquioxane, Diisostearyl Malate, Dimethicone, Phenyl Trimethicone, Dimethicone Crosspolymer, Trimethylpentanediol/Adipic Acid/Glycerin Crosspolymer, Titanium Dioxide, Silica, 1,2-Hexanediol, Phenoxyethanol, Tin Oxide"
+                }
+              ]
+            },
+            {
+              "source_order": 7,
+              "pan_name": "Crush",
+              "source_label_raw": "[Crush]",
+              "ingredients_raw": "Calcium Aluminum Borosilicate, Mica, Talc, Iron Oxide Red, Phenyl Trimethicone, Hydrogenated Poly(C6-14 Olefin), Titanium Dioxide, Zinc Stearate, Polyethylene, Nylon-12, Silica, Methyl Methacrylate Crosspolymer, Diisostearyl Malate, Dipentaerythrityl Hexahydroxystearate/Hexastearate/Hexarosinate, Isostearyl Neopentanoate, Polyisobutene, Octyldodecyl Stearoyl Stearate, Iron Oxide Black, Ethylhexylglycerin, Tin Oxide, Glyceryl Caprylate, Purified Water",
+              "ingredient_lists": [
+                {
+                  "part_label_raw": null,
+                  "ingredients_raw": "Calcium Aluminum Borosilicate, Mica, Talc, Iron Oxide Red, Phenyl Trimethicone, Hydrogenated Poly(C6-14 Olefin), Titanium Dioxide, Zinc Stearate, Polyethylene, Nylon-12, Silica, Methyl Methacrylate Crosspolymer, Diisostearyl Malate, Dipentaerythrityl Hexahydroxystearate/Hexastearate/Hexarosinate, Isostearyl Neopentanoate, Polyisobutene, Octyldodecyl Stearoyl Stearate, Iron Oxide Black, Ethylhexylglycerin, Tin Oxide, Glyceryl Caprylate, Purified Water"
+                }
+              ]
+            },
+            {
+              "source_order": 8,
+              "pan_name": "Desire",
+              "source_label_raw": "[Desire]",
+              "ingredients_raw": "Calcium Aluminum Borosilicate, Polypropylene, Diphenylsiloxy Phenyl Trimethicone, Bis-Behenyl/Isostearyl/Dimer Dilinoleyl Dimer Dilinoleate, Petrolatum, Bis-Diglyceryl Polyacyladipate-2, Diisostearyl Malate, Mica, Titanium Dioxide, Silica, Iron Oxide Red, Ethylhexylglycerin, Tin Oxide, Glyceryl Caprylate, Purified Water",
+              "ingredient_lists": [
+                {
+                  "part_label_raw": null,
+                  "ingredients_raw": "Calcium Aluminum Borosilicate, Polypropylene, Diphenylsiloxy Phenyl Trimethicone, Bis-Behenyl/Isostearyl/Dimer Dilinoleyl Dimer Dilinoleate, Petrolatum, Bis-Diglyceryl Polyacyladipate-2, Diisostearyl Malate, Mica, Titanium Dioxide, Silica, Iron Oxide Red, Ethylhexylglycerin, Tin Oxide, Glyceryl Caprylate, Purified Water"
+                }
+              ]
+            },
+            {
+              "source_order": 9,
+              "pan_name": "Vital",
+              "source_label_raw": "[Vital]",
+              "ingredients_raw": "Phytocalcium Titanium Borosilicate, Diphenylsiloxy Phenyl Trimethicone, Polypropylene, Titanium Dioxide, Bis-Behenyl/Isostearyl/Phytosteryl Dimer Dilinoleyl Dimer Dilinoleate, Calcium Aluminum Borosilicate, Petrolatum, Bis-Diglyceryl Polyacyladipate-2, Diisostearyl Malate, Ethylhexylglycerin, Tin Oxide, Mica, Glyceryl Caprylate, Iron Oxide Red, Lithol Rubine BCA, Hydrogenated Polyisobutene, Purified Water, Palmitic Acid",
+              "ingredient_lists": [
+                {
+                  "part_label_raw": null,
+                  "ingredients_raw": "Phytocalcium Titanium Borosilicate, Diphenylsiloxy Phenyl Trimethicone, Polypropylene, Titanium Dioxide, Bis-Behenyl/Isostearyl/Phytosteryl Dimer Dilinoleyl Dimer Dilinoleate, Calcium Aluminum Borosilicate, Petrolatum, Bis-Diglyceryl Polyacyladipate-2, Diisostearyl Malate, Ethylhexylglycerin, Tin Oxide, Mica, Glyceryl Caprylate, Iron Oxide Red, Lithol Rubine BCA, Hydrogenated Polyisobutene, Purified Water, Palmitic Acid"
+                }
+              ]
+            }
+          ],
+          "unresolved_items": [
+            {
+              "id": "no1_vital_source_spelling",
+              "pan_name": "Vital",
+              "exact_source_string": "Phytocalcium Titanium Borosilicate",
+              "issue": "Unusual source ingredient name. Preserved verbatim; not silently changed to Calcium Titanium Borosilicate. Manufacturer or packaging confirmation needed."
+            },
+            {
+              "id": "no1_desire_source_spelling",
+              "pan_name": "Desire",
+              "exact_source_string": "Bis-Behenyl/Isostearyl/Dimer Dilinoleyl Dimer Dilinoleate",
+              "issue": "Source spelling differs from similarly named ingredients in other pans. Preserved verbatim; do not insert Phytosteryl or normalize across shades."
+            },
+            {
+              "id": "no1_packaging_match",
+              "issue": "Bloomskin's actual lot/back label was not supplied. All nine source lists are retained, but an exact match to the currently stocked formula and a fully standardized INCI declaration remain unverified."
+            }
+          ]
+        },
+        {
+          "catalog_variant_raw": "NO3 All of Coralpink",
+          "source_variant_raw": "N°3 All Of Coral Pink",
+          "source_id": "yesstyle_no3",
+          "source_url": "https://www.yesstyle.com/en/tcuc.EUR/coc.PT/info.html/pid.1100580273?googtrans=pt",
+          "status": "complete_as_published_all_nine_pans",
+          "expected_pan_count": 9,
+          "transcribed_pan_count": 9,
+          "transcribed_ingredient_list_count": 10,
+          "source_heading_raw": "Major Ingredients",
+          "full_tab_string_raw": "[Flash] Ethylene/VA Copolymer, Bis-Diglyceryl Polyacyladipate-2, Polybutylene Terephthalate, Calcium Aluminum Borosilicate, Acrylates Copolymer, Polyglyceryl-2 Triisostearate, 1,2-Hexanediol, Titanium Dioxide, Mica, Phenoxyethanol, Iron Oxide Red, Tin Oxide, Polyvinyl Acetate [Tender] Talc, Mica, Nylon-12, Magnesium/Potassium/Silicon/Fluoride/Hydroxide/Oxide, Boron Nitride, Magnesium Myristate, Vinyl Dimethicone/Methicone Silsesquioxane Crosspolymer, Hexyl Laurate, Dimethicone, Diisostearyl Malate, Phenyl Trimethicone, Dipentaerythrityl Hexahydroxystearate/Hexastearate/Hexarosinate, Octyldodecyl Stearoyl Stearate, Iron Oxide Yellow, Iron Oxide Red, Isostearyl Neopentanoate, Ethylhexylglycerin, Glyceryl Caprylate, Hydrogen Dimethicone, Lithol Rubine BCA, Iron Oxide Black, Purified Water [Pound] Mica, Talc, Nylon-12, Magnesium/Potassium/Silicon/Fluoride/Hydroxide/Oxide, Titanium Dioxide, Boron Nitride, Magnesium Myristate, Vinyl Dimethicone/Methicone Silsesquioxane Crosspolymer, Hexyl Laurate, Iron Oxide Yellow, Iron Oxide Red, Phenyl Trimethicone, Diisostearyl Malate, Dimethicone, Dipentaerythrityl Hexahydroxystearate/Hexastearate/Hexarosinate, Lithol Rubine BCA, Octyldodecyl Stearoyl Stearate, Isostearyl Neopentanoate, Iron Oxide Black, Ethylhexylglycerin, Glyceryl Caprylate, Hydrogen Dimethicone, Purified Water [Mellow] Mica, Talc, Silica, Titanium Dioxide, Polyethylene, Octyldodecanol, Calcium Titanium Borosilicate, Octyldodecyl Stearoyl Stearate, Calcium Aluminum Borosilicate, Lauroyl Lysine, Iron Oxide Red, Iron Oxide Yellow, Phenyl Trimethicone, Lithol Rubine BCA, Diisostearyl Malate, Iron Oxide Black, Dimethicone, Ethylhexylglycerin, Glyceryl Caprylate, Sorbitan Sesquioleate, Tartrazine, Tin Oxide, Purified Water [Trick] Ethylene/VA Copolymer, Bis-Diglyceryl Polyacyladipate-2, Acrylates Copolymer, Polybutylene Terephthalate, Calcium Titanium Borosilicate, Polyglyceryl-2 Triisostearate, Titanium Dioxide, 1,2-Hexanediol, Phenoxyethanol, Mica, Iron Oxide Red, Tin Oxide, Phenylmethicone, Polyvinyl Alcohol, Polyvinyl Butyral, Polyvinyl Acetate [Delight] (Base Pearl) Polymethylsilsesquioxane, Calcium Titanium Borosilicate, Diisostearyl Malate, Dimethicone, Phenyl Trimethicone, Dimethicone Crosspolymer, Calcium Aluminum Borosilicate, Titanium Dioxide, Trimethylpentanediol/Adipic Acid/Glycerin Crosspolymer, Silica, Mica, 1,2-Hexanediol, Synthetic Fluorphlogopite, Phenoxyethanol, Iron Oxide Red, Tin Oxide, Lithol Rubine BCA (Point Pearl) Calcium Aluminum Borosilicate, Polymethylsilsesquioxane, Diisostearyl Malate, Dimethicone, Phenyl Trimethicone, Dimethicone Crosspolymer, Trimethylpentanediol/Adipic Acid/Glycerin Crosspolymer, Titanium Dioxide, Silica, 1,2-Hexanediol, Phenoxyethanol, Tin Oxide [Veiled] Calcium Titanium Borosilicate, Diphenylsiloxy Phenyl Trimethicone, Polypropylene, Titanium Dioxide, Phytosteryl/Isostearyl/Cetyl/Stearyl/Behenyl Dimer Dilinoleate, Petrolatum, Bis-Diglyceryl Polyacyladipate-2, Diisostearyl Malate, Mica, Ethylhexylglycerin, Tin Oxide, Glyceryl Caprylate, Iron Oxide Red, Iron Oxide Black, Purified Water [Grace Calcium Titanium Borosilicate, Mica, Titanium Dioxide, Calcium Aluminum Borosilicate, Talc, Phenyl Trimethicone, Hydrogenated Poly(C6-14 Olefin), Polyethylene, Nylon-12, Zinc Stearate, Methyl Methacrylate Crosspolymer , Diisostearyl Malate, Dipentaerythrityl Hexahydroxystearate/Hexastearate/Hexarosinate, Isostearyl Neopentanoate, Iron Oxide Red, Iron Oxide Yellow, Polyisobutene, Octyldodecyl Stearoyl Stearate, Iron Oxide Black, Ethylhexylglycerin, Lithol Rubine BCA, Tin Oxide, Glyceryl Caprylate, Purified Water [Story] Talc, Mica, Nylon-12, Iron Oxide Red, Magnesium/Potassium/Silicon/Fluoride/Hydroxide/Oxide, Iron Oxide Black, Boron Nitride, Magnesium Myristate, Manganise Violet, Vinyl Dimethicone/Methicone Silsesquioxane Crosspolymer, Hexyl Laurate, Diisostearyl Malate, Phenyl Trimethicone, Lithol Rubine BCA, Dimethicone, Dipentaerythrityl Hexahydroxystearate/Hexastearate/Hexarosinate, Octyldodecyl Stearoyl Stearate, Isostearyl Neopentanoate, Ethylhexylglycerin, Glyceryl Caprylate, Hydrogen Dimethicone, Purified Water",
+          "full_tab_string_character_count": 4128,
+          "full_tab_string_contains_external_links": false,
+          "independently_verified_full_current_packaging_inci": false,
+          "pans": [
+            {
+              "source_order": 1,
+              "pan_name": "Flash",
+              "source_label_raw": "[Flash]",
+              "ingredients_raw": "Ethylene/VA Copolymer, Bis-Diglyceryl Polyacyladipate-2, Polybutylene Terephthalate, Calcium Aluminum Borosilicate, Acrylates Copolymer, Polyglyceryl-2 Triisostearate, 1,2-Hexanediol, Titanium Dioxide, Mica, Phenoxyethanol, Iron Oxide Red, Tin Oxide, Polyvinyl Acetate",
+              "ingredient_lists": [
+                {
+                  "part_label_raw": null,
+                  "ingredients_raw": "Ethylene/VA Copolymer, Bis-Diglyceryl Polyacyladipate-2, Polybutylene Terephthalate, Calcium Aluminum Borosilicate, Acrylates Copolymer, Polyglyceryl-2 Triisostearate, 1,2-Hexanediol, Titanium Dioxide, Mica, Phenoxyethanol, Iron Oxide Red, Tin Oxide, Polyvinyl Acetate"
+                }
+              ]
+            },
+            {
+              "source_order": 2,
+              "pan_name": "Tender",
+              "source_label_raw": "[Tender]",
+              "ingredients_raw": "Talc, Mica, Nylon-12, Magnesium/Potassium/Silicon/Fluoride/Hydroxide/Oxide, Boron Nitride, Magnesium Myristate, Vinyl Dimethicone/Methicone Silsesquioxane Crosspolymer, Hexyl Laurate, Dimethicone, Diisostearyl Malate, Phenyl Trimethicone, Dipentaerythrityl Hexahydroxystearate/Hexastearate/Hexarosinate, Octyldodecyl Stearoyl Stearate, Iron Oxide Yellow, Iron Oxide Red, Isostearyl Neopentanoate, Ethylhexylglycerin, Glyceryl Caprylate, Hydrogen Dimethicone, Lithol Rubine BCA, Iron Oxide Black, Purified Water",
+              "ingredient_lists": [
+                {
+                  "part_label_raw": null,
+                  "ingredients_raw": "Talc, Mica, Nylon-12, Magnesium/Potassium/Silicon/Fluoride/Hydroxide/Oxide, Boron Nitride, Magnesium Myristate, Vinyl Dimethicone/Methicone Silsesquioxane Crosspolymer, Hexyl Laurate, Dimethicone, Diisostearyl Malate, Phenyl Trimethicone, Dipentaerythrityl Hexahydroxystearate/Hexastearate/Hexarosinate, Octyldodecyl Stearoyl Stearate, Iron Oxide Yellow, Iron Oxide Red, Isostearyl Neopentanoate, Ethylhexylglycerin, Glyceryl Caprylate, Hydrogen Dimethicone, Lithol Rubine BCA, Iron Oxide Black, Purified Water"
+                }
+              ]
+            },
+            {
+              "source_order": 3,
+              "pan_name": "Pound",
+              "source_label_raw": "[Pound]",
+              "ingredients_raw": "Mica, Talc, Nylon-12, Magnesium/Potassium/Silicon/Fluoride/Hydroxide/Oxide, Titanium Dioxide, Boron Nitride, Magnesium Myristate, Vinyl Dimethicone/Methicone Silsesquioxane Crosspolymer, Hexyl Laurate, Iron Oxide Yellow, Iron Oxide Red, Phenyl Trimethicone, Diisostearyl Malate, Dimethicone, Dipentaerythrityl Hexahydroxystearate/Hexastearate/Hexarosinate, Lithol Rubine BCA, Octyldodecyl Stearoyl Stearate, Isostearyl Neopentanoate, Iron Oxide Black, Ethylhexylglycerin, Glyceryl Caprylate, Hydrogen Dimethicone, Purified Water",
+              "ingredient_lists": [
+                {
+                  "part_label_raw": null,
+                  "ingredients_raw": "Mica, Talc, Nylon-12, Magnesium/Potassium/Silicon/Fluoride/Hydroxide/Oxide, Titanium Dioxide, Boron Nitride, Magnesium Myristate, Vinyl Dimethicone/Methicone Silsesquioxane Crosspolymer, Hexyl Laurate, Iron Oxide Yellow, Iron Oxide Red, Phenyl Trimethicone, Diisostearyl Malate, Dimethicone, Dipentaerythrityl Hexahydroxystearate/Hexastearate/Hexarosinate, Lithol Rubine BCA, Octyldodecyl Stearoyl Stearate, Isostearyl Neopentanoate, Iron Oxide Black, Ethylhexylglycerin, Glyceryl Caprylate, Hydrogen Dimethicone, Purified Water"
+                }
+              ]
+            },
+            {
+              "source_order": 4,
+              "pan_name": "Mellow",
+              "source_label_raw": "[Mellow]",
+              "ingredients_raw": "Mica, Talc, Silica, Titanium Dioxide, Polyethylene, Octyldodecanol, Calcium Titanium Borosilicate, Octyldodecyl Stearoyl Stearate, Calcium Aluminum Borosilicate, Lauroyl Lysine, Iron Oxide Red, Iron Oxide Yellow, Phenyl Trimethicone, Lithol Rubine BCA, Diisostearyl Malate, Iron Oxide Black, Dimethicone, Ethylhexylglycerin, Glyceryl Caprylate, Sorbitan Sesquioleate, Tartrazine, Tin Oxide, Purified Water",
+              "ingredient_lists": [
+                {
+                  "part_label_raw": null,
+                  "ingredients_raw": "Mica, Talc, Silica, Titanium Dioxide, Polyethylene, Octyldodecanol, Calcium Titanium Borosilicate, Octyldodecyl Stearoyl Stearate, Calcium Aluminum Borosilicate, Lauroyl Lysine, Iron Oxide Red, Iron Oxide Yellow, Phenyl Trimethicone, Lithol Rubine BCA, Diisostearyl Malate, Iron Oxide Black, Dimethicone, Ethylhexylglycerin, Glyceryl Caprylate, Sorbitan Sesquioleate, Tartrazine, Tin Oxide, Purified Water"
+                }
+              ]
+            },
+            {
+              "source_order": 5,
+              "pan_name": "Trick",
+              "source_label_raw": "[Trick]",
+              "ingredients_raw": "Ethylene/VA Copolymer, Bis-Diglyceryl Polyacyladipate-2, Acrylates Copolymer, Polybutylene Terephthalate, Calcium Titanium Borosilicate, Polyglyceryl-2 Triisostearate, Titanium Dioxide, 1,2-Hexanediol, Phenoxyethanol, Mica, Iron Oxide Red, Tin Oxide, Phenylmethicone, Polyvinyl Alcohol, Polyvinyl Butyral, Polyvinyl Acetate",
+              "ingredient_lists": [
+                {
+                  "part_label_raw": null,
+                  "ingredients_raw": "Ethylene/VA Copolymer, Bis-Diglyceryl Polyacyladipate-2, Acrylates Copolymer, Polybutylene Terephthalate, Calcium Titanium Borosilicate, Polyglyceryl-2 Triisostearate, Titanium Dioxide, 1,2-Hexanediol, Phenoxyethanol, Mica, Iron Oxide Red, Tin Oxide, Phenylmethicone, Polyvinyl Alcohol, Polyvinyl Butyral, Polyvinyl Acetate"
+                }
+              ]
+            },
+            {
+              "source_order": 6,
+              "pan_name": "Delight",
+              "source_label_raw": "[Delight]",
+              "ingredients_raw": "(Base Pearl) Polymethylsilsesquioxane, Calcium Titanium Borosilicate, Diisostearyl Malate, Dimethicone, Phenyl Trimethicone, Dimethicone Crosspolymer, Calcium Aluminum Borosilicate, Titanium Dioxide, Trimethylpentanediol/Adipic Acid/Glycerin Crosspolymer, Silica, Mica, 1,2-Hexanediol, Synthetic Fluorphlogopite, Phenoxyethanol, Iron Oxide Red, Tin Oxide, Lithol Rubine BCA (Point Pearl) Calcium Aluminum Borosilicate, Polymethylsilsesquioxane, Diisostearyl Malate, Dimethicone, Phenyl Trimethicone, Dimethicone Crosspolymer, Trimethylpentanediol/Adipic Acid/Glycerin Crosspolymer, Titanium Dioxide, Silica, 1,2-Hexanediol, Phenoxyethanol, Tin Oxide",
+              "ingredient_lists": [
+                {
+                  "part_label_raw": "(Base Pearl)",
+                  "ingredients_raw": "Polymethylsilsesquioxane, Calcium Titanium Borosilicate, Diisostearyl Malate, Dimethicone, Phenyl Trimethicone, Dimethicone Crosspolymer, Calcium Aluminum Borosilicate, Titanium Dioxide, Trimethylpentanediol/Adipic Acid/Glycerin Crosspolymer, Silica, Mica, 1,2-Hexanediol, Synthetic Fluorphlogopite, Phenoxyethanol, Iron Oxide Red, Tin Oxide, Lithol Rubine BCA"
+                },
+                {
+                  "part_label_raw": "(Point Pearl)",
+                  "ingredients_raw": "Calcium Aluminum Borosilicate, Polymethylsilsesquioxane, Diisostearyl Malate, Dimethicone, Phenyl Trimethicone, Dimethicone Crosspolymer, Trimethylpentanediol/Adipic Acid/Glycerin Crosspolymer, Titanium Dioxide, Silica, 1,2-Hexanediol, Phenoxyethanol, Tin Oxide"
+                }
+              ]
+            },
+            {
+              "source_order": 7,
+              "pan_name": "Veiled",
+              "source_label_raw": "[Veiled]",
+              "ingredients_raw": "Calcium Titanium Borosilicate, Diphenylsiloxy Phenyl Trimethicone, Polypropylene, Titanium Dioxide, Phytosteryl/Isostearyl/Cetyl/Stearyl/Behenyl Dimer Dilinoleate, Petrolatum, Bis-Diglyceryl Polyacyladipate-2, Diisostearyl Malate, Mica, Ethylhexylglycerin, Tin Oxide, Glyceryl Caprylate, Iron Oxide Red, Iron Oxide Black, Purified Water",
+              "ingredient_lists": [
+                {
+                  "part_label_raw": null,
+                  "ingredients_raw": "Calcium Titanium Borosilicate, Diphenylsiloxy Phenyl Trimethicone, Polypropylene, Titanium Dioxide, Phytosteryl/Isostearyl/Cetyl/Stearyl/Behenyl Dimer Dilinoleate, Petrolatum, Bis-Diglyceryl Polyacyladipate-2, Diisostearyl Malate, Mica, Ethylhexylglycerin, Tin Oxide, Glyceryl Caprylate, Iron Oxide Red, Iron Oxide Black, Purified Water"
+                }
+              ]
+            },
+            {
+              "source_order": 8,
+              "pan_name": "Grace",
+              "source_label_raw": "[Grace",
+              "ingredients_raw": "Calcium Titanium Borosilicate, Mica, Titanium Dioxide, Calcium Aluminum Borosilicate, Talc, Phenyl Trimethicone, Hydrogenated Poly(C6-14 Olefin), Polyethylene, Nylon-12, Zinc Stearate, Methyl Methacrylate Crosspolymer , Diisostearyl Malate, Dipentaerythrityl Hexahydroxystearate/Hexastearate/Hexarosinate, Isostearyl Neopentanoate, Iron Oxide Red, Iron Oxide Yellow, Polyisobutene, Octyldodecyl Stearoyl Stearate, Iron Oxide Black, Ethylhexylglycerin, Lithol Rubine BCA, Tin Oxide, Glyceryl Caprylate, Purified Water",
+              "ingredient_lists": [
+                {
+                  "part_label_raw": null,
+                  "ingredients_raw": "Calcium Titanium Borosilicate, Mica, Titanium Dioxide, Calcium Aluminum Borosilicate, Talc, Phenyl Trimethicone, Hydrogenated Poly(C6-14 Olefin), Polyethylene, Nylon-12, Zinc Stearate, Methyl Methacrylate Crosspolymer , Diisostearyl Malate, Dipentaerythrityl Hexahydroxystearate/Hexastearate/Hexarosinate, Isostearyl Neopentanoate, Iron Oxide Red, Iron Oxide Yellow, Polyisobutene, Octyldodecyl Stearoyl Stearate, Iron Oxide Black, Ethylhexylglycerin, Lithol Rubine BCA, Tin Oxide, Glyceryl Caprylate, Purified Water"
+                }
+              ]
+            },
+            {
+              "source_order": 9,
+              "pan_name": "Story",
+              "source_label_raw": "[Story]",
+              "ingredients_raw": "Talc, Mica, Nylon-12, Iron Oxide Red, Magnesium/Potassium/Silicon/Fluoride/Hydroxide/Oxide, Iron Oxide Black, Boron Nitride, Magnesium Myristate, Manganise Violet, Vinyl Dimethicone/Methicone Silsesquioxane Crosspolymer, Hexyl Laurate, Diisostearyl Malate, Phenyl Trimethicone, Lithol Rubine BCA, Dimethicone, Dipentaerythrityl Hexahydroxystearate/Hexastearate/Hexarosinate, Octyldodecyl Stearoyl Stearate, Isostearyl Neopentanoate, Ethylhexylglycerin, Glyceryl Caprylate, Hydrogen Dimethicone, Purified Water",
+              "ingredient_lists": [
+                {
+                  "part_label_raw": null,
+                  "ingredients_raw": "Talc, Mica, Nylon-12, Iron Oxide Red, Magnesium/Potassium/Silicon/Fluoride/Hydroxide/Oxide, Iron Oxide Black, Boron Nitride, Magnesium Myristate, Manganise Violet, Vinyl Dimethicone/Methicone Silsesquioxane Crosspolymer, Hexyl Laurate, Diisostearyl Malate, Phenyl Trimethicone, Lithol Rubine BCA, Dimethicone, Dipentaerythrityl Hexahydroxystearate/Hexastearate/Hexarosinate, Octyldodecyl Stearoyl Stearate, Isostearyl Neopentanoate, Ethylhexylglycerin, Glyceryl Caprylate, Hydrogen Dimethicone, Purified Water"
+                }
+              ]
+            }
+          ],
+          "unresolved_items": [
+            {
+              "id": "no3_grace_source_label",
+              "pan_name": "Grace",
+              "exact_source_string": "[Grace Calcium Titanium Borosilicate",
+              "issue": "Source lacks the closing ] after Grace. The pan is structurally identified as Grace, but source_label_raw and full_tab_string_raw retain the missing bracket."
+            },
+            {
+              "id": "no3_grace_source_spacing",
+              "pan_name": "Grace",
+              "exact_source_string": "Methyl Methacrylate Crosspolymer ,",
+              "issue": "Preserved the source's space before the comma."
+            },
+            {
+              "id": "no3_story_source_spelling",
+              "pan_name": "Story",
+              "exact_source_string": "Manganise Violet",
+              "issue": "Preserved verbatim; do not silently replace with Manganese Violet."
+            },
+            {
+              "id": "no3_nonstandard_source_names",
+              "exact_source_strings": [
+                "Hydrogen Dimethicone",
+                "Iron Oxide Red",
+                "Iron Oxide Yellow",
+                "Iron Oxide Black",
+                "Lithol Rubine BCA",
+                "Purified Water"
+              ],
+              "issue": "Retained source names, not a normalization to an independently verified regulatory INCI nomenclature. No CI numbers have been invented."
+            },
+            {
+              "id": "no3_packaging_match",
+              "issue": "Bloomskin's actual lot/back label was not supplied. All nine source lists are retained, but the current stocked formula and manufacturer spelling corrections remain unverified."
+            }
+          ]
+        }
+      ],
+      "tab_data_usage": "Each full_tab_string_raw is a complete, unshortened source transcription for only its selected palette, with no URLs. Pans and their pearl components are also available separately. Render internally; keep source URLs as research provenance, not as a replacement for the ingredient text. Do not present these strings as independently verified current-batch manufacturer INCI.",
+      "unresolved_items": [
+        {
+          "id": "previous_source_pid_1100580255",
+          "source_id": "yesstyle_previous_no1_url_mismatch",
+          "issue": "The previous NO1 link is not a trustworthy variant mapping. Its observed pan names differ from NO1's Refine through Vital set. This research uses directly verified 1100580254 for NO1 and 1100580273 for NO3."
+        },
+        {
+          "id": "source_completeness_label",
+          "issue": "YesStyle labels the section Major Ingredients and points readers to packaging for the most complete/current list. No pans or published ingredient names are omitted here, but the source alone cannot establish an independently complete, current packaging declaration."
+        },
+        {
+          "id": "physical_pan_orientation",
+          "issue": "Source order is retained; grid coordinates and physical pan placement have not been independently verified."
+        }
+      ]
+    },
+    {
+      "product_id": 79,
+      "brand": "Ariul",
+      "catalog_name_raw": "True AC Point Spot Cover Patch 30 patches",
+      "prior_research_selector": {
+        "ids_contains": 79
+      },
+      "status": "pending_full_shaped_patch_adhesive_and_material_composition",
+      "pack_identity": {
+        "total_patches": 30,
+        "heart_patches": 15,
+        "star_patches": 15,
+        "source_ids": [
+          "ariul_manufacturer_image_2",
+          "jolse_point_30"
+        ]
+      },
+      "full_tab_string_raw": null,
+      "full_inci_verified": false,
+      "full_material_list_verified": false,
+      "publicly_listed_shape_specific_inci_candidates_found": true,
+      "manufacturer_full_list_located": false,
+      "yesstyle_matching_shape_specific_full_list_located": false,
+      "search_scope_note": "A matching full heart/star formula was not found on YesStyle. Manufacturer page and both linked product images were inspected; they confirm selected components, not a complete material list. This is not proof that no full list exists anywhere.",
+      "variants": [
+        {
+          "variant_kind": "shape_within_same_pack_not_catalog_option",
+          "shape": "heart",
+          "source_shape_raw": "Heart Patch",
+          "full_tab_string_raw": null,
+          "full_inci_raw": null,
+          "status": "pending_adhesive_formula",
+          "verified_key_ingredients_raw": [
+            "Calamine"
+          ],
+          "key_ingredient_source_id": "ariul_manufacturer_image_2",
+          "key_ingredients_are_full_list": false,
+          "unverified_retailer_candidates": [
+            {
+              "source_id": "douglas_point_candidates",
+              "source_url": "https://www.douglas.lv/lv/katalogs/ariul-true-ac-point-spot-cover-patch/",
+              "label_raw": "HEART PATCH INGREDIENTS (INCI):",
+              "ingredients_raw": "CELLULOSE GUM, GLYCERYL HYDROGENATED ROSINATE, STYRENE/ISOPRENE COPOLYMER, POLYSILICONE-11, MINERAL OIL, PENTAERYTHRITYL TETRA-DI-T-BUTYL HYDROXYHYDROCINNAMATE, CALAMINE.",
+              "accepted_for_full_tab": false,
+              "reason": "A separately labeled public retailer list exists, but the adhesive/base composition is not manufacturer-confirmed. POLYSILICONE-11 conflicts with the Polyisobutene found in another retailer's Point list; no selection or substitution has been made."
+            }
+          ]
+        },
+        {
+          "variant_kind": "shape_within_same_pack_not_catalog_option",
+          "shape": "star",
+          "source_shape_raw": "Star Patch",
+          "full_tab_string_raw": null,
+          "full_inci_raw": null,
+          "status": "pending_adhesive_formula",
+          "verified_key_ingredients_raw": [
+            "Ascorbyl Tetraisopalmitate"
+          ],
+          "key_ingredient_source_id": "ariul_manufacturer_image_2",
+          "manufacturer_generic_ingredient_name_raw": "Vitamin C",
+          "key_ingredients_are_full_list": false,
+          "unverified_retailer_candidates": [
+            {
+              "source_id": "douglas_point_candidates",
+              "source_url": "https://www.douglas.lv/lv/katalogs/ariul-true-ac-point-spot-cover-patch/",
+              "label_raw": "STAR PATCH INGREDIENTS (INCI):",
+              "ingredients_raw": "CELLULOSE GUM, GLYCERYL HYDROGENATED ROSINATE, STYRENE/ISOPRENE COPOLYMER, POLYSILICONE-11, MINERAL OIL, PENTAERYTHRITYL TETRA-DI-T-BUTYL HYDROXYHYDROCINNAMATE, ASCORBYL TETRAISOPALMITATE.",
+              "accepted_for_full_tab": false,
+              "reason": "A separately labeled public retailer list exists and its key ingredient agrees with the manufacturer image, but the full adhesive/base composition is not verified. Do not resolve POLYSILICONE-11 versus Polyisobutene by guessing."
+            }
+          ]
+        }
+      ],
+      "manufacturer_structure_observations": {
+        "source_id": "ariul_manufacturer_image_1",
+        "layer_labels_raw": [
+          "01. Protective Layer",
+          "(Outer Layer)",
+          "02. Absorption Layer",
+          "03. Adhesive Layer"
+        ],
+        "full_material_list": false,
+        "finding": "A layer diagram and a statement that color is on the topmost layer do not identify every polymer, adhesive, pigment, film, or backing material."
+      },
+      "conflicting_unassigned_retailer_lists": [
+        {
+          "source_id": "pureseoul_point_conflict",
+          "source_url": "https://pureseoul.co.uk/products/ariul-true-ac-point-spot-cover-patch",
+          "source_shape_label_raw": null,
+          "ingredients_raw": "Cellulose Gum, Glyceryl Hydrogenated Rosinate, Styrene/Isoprene Copolymer, Polyisobutene, Mineral Oil, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Ascorbyl Tetraisopalmitate",
+          "assigned_shape": null,
+          "accepted_for_full_tab": false,
+          "conflict": "No shape is attached to this one list. It contains Polyisobutene, whereas Douglas lists POLYSILICONE-11. The page's niacinamide/tea-tree description also conflicts with the manufacturer. Do not copy this list to hearts or treat it as a combined pack formula."
+        },
+        {
+          "source_id": "sweetcare_point_conflict",
+          "source_url": "https://www.sweetcare.com/au/ariul-true-ac-point-spot-blemish-cover-patch-p-026828u0?st=01",
+          "source_shape_label_raw": null,
+          "ingredients_raw": "Cellulose Gum, Glyceryl Hydrogenated Rosinate, Styrene/Isoprene Copolymer, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Niacinamide, Melaleuca Alternifolia (Tea Tree) Leaf Oil,",
+          "assigned_shape": null,
+          "accepted_for_full_tab": false,
+          "conflict": "Unlabeled list does not match the manufacturer's Calamine heart / Vitamin C derivative star identification. Its trailing comma is preserved. Do not use it as either shape's full formula."
+        }
+      ],
+      "unresolved_items": [
+        {
+          "id": "ariul_heart_full_adhesive",
+          "shape": "heart",
+          "issue": "Need a complete manufacturer/legible packaging declaration for the heart patch, including the adhesive/base and any other declared materials. Calamine alone is not a full INCI."
+        },
+        {
+          "id": "ariul_star_full_adhesive",
+          "shape": "star",
+          "issue": "Need a complete manufacturer/legible packaging declaration for the star patch. Ascorbyl Tetraisopalmitate alone is not a full INCI."
+        },
+        {
+          "id": "ariul_base_conflict",
+          "exact_source_strings": [
+            "POLYSILICONE-11",
+            "Polyisobutene"
+          ],
+          "issue": "Conflicting retailer base ingredients cannot be resolved from the consulted manufacturer content. They are not synonyms to substitute or ingredients to combine."
+        },
+        {
+          "id": "ariul_all_layer_materials",
+          "issue": "No complete manufacturer material list for colored outer layer, absorption layer, adhesive layer, and any declared film/backing was located. Retailer cosmetic ingredient lists do not establish a full multilayer bill of materials."
+        },
+        {
+          "id": "ariul_current_lot_match",
+          "issue": "No readable Bloomskin-stock back label, batch identifier, or manufacturer full composition statement was supplied. Retailer candidates may reflect errors or different market/formula versions; the research cannot determine which."
+        },
+        {
+          "id": "ariul_primary_source_next_evidence",
+          "issue": "Obtain legible package/back-label and both shape-sachet ingredient panels from Bloomskin stock, or a manufacturer statement explicitly for True AC Point Spot Cover Patch 30 (15 hearts + 15 stars). Request both shape-specific ingredient lists and clarification of the base polymer."
+        }
+      ],
+      "full_tab_disposition": "Keep full ingredient data pending/null. Do not substitute any clear/round True AC Spot Cover Patch, After, Before, or Duo Set formula, and do not mix retailer candidates into a guessed formula."
+    }
+  ]
+}

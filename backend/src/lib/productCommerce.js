@@ -1,13 +1,20 @@
-const detailLimits = { contenido: 120, textura: 160, paso_rutina: 160, modo_uso: 1800, ingredientes: 3000, precauciones: 1200 };
+const detailLimits = { contenido: 120, textura: 160, paso_rutina: 160, modo_uso: 1800, ingredientes: 3000, precauciones: 1200, ingredientes_completos: 20000 };
 function invalid(message) { const error = new Error(message); error.code = 'INVALID_COMMERCE'; error.status = 400; throw error; }
 function object(value, label) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) invalid(`${label} debe ser un objeto.`);
   return value;
 }
 function parse(value, fallback = {}) { try { return typeof value === 'string' ? JSON.parse(value) : value || fallback; } catch { return fallback; } }
+// OPENJSON retains long INCI text when older admin clients omit the new field.
+const detailsUpdateSql=`CASE
+  WHEN @details_json IS NULL THEN details_json
+  WHEN @has_complete_ingredients=1 THEN @details_json
+  WHEN EXISTS(SELECT 1 FROM OPENJSON(COALESCE(details_json,'{}')) WHERE [key]='ingredientes_completos')
+    THEN JSON_MODIFY(@details_json,'$.ingredientes_completos',(SELECT [value] FROM OPENJSON(details_json) WHERE [key]='ingredientes_completos'))
+  ELSE @details_json END`;
 function sanitizeDetails(input = {}) {
   object(input, 'La ficha');
-  return Object.fromEntries(Object.entries(detailLimits).map(([key, limit]) => {
+  return Object.fromEntries(Object.entries(detailLimits).filter(([key])=>key!=='ingredientes_completos'||Object.hasOwn(input,key)).map(([key, limit]) => {
     const value = input[key] ?? '';
     if (typeof value !== 'string' || value.length > limit || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(value)) invalid(`Revisa el campo ${key} de la ficha (máximo ${limit} caracteres).`);
     return [key, value.trim()];
@@ -45,4 +52,4 @@ async function ensureCommerceSchema(pool) {
       captured_at DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME());
   `);
 }
-module.exports = { sanitizeDetails, sanitizeCosts, optionalMoney, unitCost, hydrateCommerce, ensureCommerceSchema, parse, invalid };
+module.exports = { sanitizeDetails, sanitizeCosts, optionalMoney, unitCost, hydrateCommerce, ensureCommerceSchema, parse, invalid, detailsUpdateSql };

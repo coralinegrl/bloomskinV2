@@ -1,0 +1,126 @@
+{
+  "products": [
+    {
+      "ids": [
+        122
+      ],
+      "status": "pending",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/107-beauty-scalp-cooling-breeze-shampoo-380ml/info.html/pid.1136413820",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://107beauty.com/products/scalp-purifying-microbiome-shampoo-copy",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "",
+      "note": "Pendiente Scalp Cooling Breeze Shampoo 380 ml: YesStyle no devuelve pagina accesible en esta comprobacion. SEE FULL INGREDIENTS del fabricante esta realmente cortado en Lavandula Angust antes de Formulation Notes; no se publica esa lista como completa ni se inventa el final. La lista de iHerb previamente encontrada cambia orden/componentes; version del lote sin resolver. Intento de acceso directo de solo lectura al fabricante devolvio local_rate_limited."
+    },
+    {
+      "ids": [
+        44
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/info.html/pid.1124698945",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://www.yesstyle.com/en/dr-althea-345-%E8%88%92%E7%B7%A9%E9%9C%9C-renewed/info.html/pid.1124698946",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Water, Propanediol, Glycerin, Cyclohexasiloxane, 1,2-Hexanediol, Caprylic/Capric Triglyceride, Niacinamide, Panthenol, Polyglycerin-3, Polyglyceryl-10 Stearate, Hydrogenated Poly(C6-14 Olefin), Hydrogenated Polydecene, Laminaria Japonica Extract, Eclipta Prostrata Leaf Extract, Melia Azadirachta Flower Extract, Houttuynia Cordata Extract, Melia Azadirachta Leaf Extract, Oenothera Biennis (Evening Primrose) Flower Extract, Curcuma Longa (Turmeric) Root Extract, Ocimum Sanctum Leaf Extract, Calendula Officinalis Flower Extract, Agave Tequilana Leaf Extract, Sargassum Fulvellum Extract, Corallina Officinalis Extract, Lavandula Angustifolia (Lavender) Flower Extract, Centella Asiatica Leaf Extract, Opuntia Ficus-Indica Stem Extract, Gardenia Florida Fruit Extract, Perilla Ocymoides Leaf Extract, Hibiscus Sabdariffa Flower Extract, Sodium Hyaluronate, Hydrogenated Lecithin, Empetrum Nigrum Fruit Juice, Dicaprylyl Carbonate, C14-22 Alcohols, Ammonium Acryloyldimethyltaurate/Vp Copolymer, Polymethylsilsesquioxane, Dipropylene Glycol, Butylene Glycol, C12-20 Alkyl Glucoside, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Ethylhexylglycerin, Polyquaternium-51, Tromethamine, Fructooligosaccharides, Adenosine, Beta-Glucan, Glycine Soja (Soybean) Sterols, PEG-40 Castor Oil, Hydrolyzed Hyaluronic Acid, Resveratrol, Tocopherol, Ceramide Np, Oligopeptide-1, Phenoxyethanol, Potassium Sorbate",
+      "note": "Solo 345 Relief Cream FORMULA ANTERIOR 50 ml con Cyclohexasiloxane, investigada como posible versión anterior, no confirmada para el lote de la tienda: INCI de la opcion YesStyle PID 1124698945, titulo 345 Relief Cream 50ml. No es la actual formula con Tea Tree Leaf Water segundo y Sodium DNA. La fuente canonical PID 1124698946 agrupa opciones y mezcla ingredientes, incluso 1 separado de 2-hexanediol; no se usa esa union como INCI. El snapshot generico no identifica el lote: aplicar exclusivamente a envase confirmado de formula anterior."
+    },
+    {
+      "ids": [
+        113
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://petitemaisonglobal.com/product/petite-maison-tonic/",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Aqua (Water), Glycerin, Sodium Cocoamphoacetate, Olive Oil PEG-7 Esters, Propylene Glycol, Sodium Benzoate, Parfum (Fragrance), Potassium Sorbate, Polysorbate 20, Tetrasodium EDTA, Benzophenone-4, Citric Acid, Tocopheryl Acetate (Vitamin E), Panthenol (Vitamin B5), Citrus Paradisi (Grapefruit) Fruit Extract, CI 16035(FD&C Red No. 40).",
+      "note": "Identidad confirmada en snapshot: Petite Maison Tonico Visage / Tonic, NO Medicube. INCI completo de Ingredients del fabricante, presentacion publicada de 200 ml. La lista termina CI 16035(FD&C Red No. 40); se obtuvo el texto completo, no se completo el colorante por inferencia. Cotejar etiqueta regional; no sustituir por variantes comerciales que omiten Tetrasodium EDTA y Benzophenone-4."
+    },
+    {
+      "ids": [
+        115
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/haruharu-wonder-black-rice-hyaluronic-toner-original-tonique-150-ml/info.html/pid.1096583609",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Water, Betaine, Glycerin, Propanediol, Oryza Sativa (Rice) Extract (2,000ppm), Phyllostachys Pubescens Shoot Bark Extract (2,000ppm), Aspergillus Ferment Extract Filtrate, Panax Ginseng Root Extract, Cyclodextrin, Scutellaria Baicalensis Root Extract, Hyaluronic Acid(600ppm), Beta-Glucan, Cellulose Gum, Xanthan Gum, Butylene Glycol, Usnea Barbata (Lichen) Extract, Zanthoxylum Piperitum Fruit Extract, Pulsatilla Koreana Extract, Sodium Phytate, Tamarindus Indica Seed Gum, Polyglyceryl-10 Laurate, Polyglyceryl-10 Myristate, Glucose, 1,2-Hexanediol, Ethanol, Lavandula Angustifolia (Lavender) Oil*, Linalool* (*Natural essential oil and the ingredient included)",
+      "note": "Black Rice Hyaluronic Toner Original 150 ml, version investigada como posibilidad, no confirmada para el lote de la tienda: INCI completo de Major Ingredients. Contiene Ethanol, Lavender Oil y Linalool; NO corresponde a Fragrance Free. El nombre generico del catalogo no distingue versiones: aplicar solo tras confirmar que el lote es Original."
+    },
+    {
+      "ids": [
+        38
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/blog/2020-04-28/recharging-tired-skin-with-celimaxs-the-real-noni-energy-ampule-mask-beauty-lab/",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://www.yesstyle.com/en/celimax-the-real-noni-energy-ampule-30ml/info.html/pid.1087597597",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://jolse.com/product/celimax-the-real-noni-energy-ampoule-30ml/75705/category/8674/display/1/",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Morinda Citrifolia Fruit Extract (71.77%), Butylene Glycol, Propanediol, Glycerin, 1,2-Hexanediol, Diethoxyethyl Succinate, Glyceryl Acrylate/Acrylic Acid Copolymer, Morinda Citrifolia Seed Oil (1 ppm), Ceramide NP, Olea Europaea (Olive) Fruit Oil, Butyrospermum Parkii (Shea) Butter, Squalane, Rosmarinus Officinalis (Rosemary) Leaf Oil, Melia Azadirachta Leaf Extract, Melia Azadirachta Flower Extract, Theobroma Cacao (Cocoa) Extract, Dextrin, Phytosphingosine, Cholesterol, Sodium Hyaluronate, Hydrogenated Lecithin, C12-13 Pareth-9, Sodium Polyacryloyldimethyl Taurate, Caprylic/Capric Triglyceride, Water, Allantoin, Adenosine, Disodium EDTA, Chlorphenesin",
+      "note": "Solo formula ORIGINAL 71.77% investigada como posibilidad: lista factual expresamente rotulada Ingredients bajo The Real Noni Energy Ampule en la publicacion de YesStyle del 2020-04-28 (no la lista posterior de la mascarilla, ni prosa de opiniones). Incluye Noni Seed Oil 1 ppm y termina Chlorphenesin. Las fichas comerciales actuales conservan claims 71.77% pero ahora listan 0.7%/200 ppm: no son esta formula. El catalogo generico no acredita lote; aplicar exclusivamente a envase original confirmado."
+    },
+    {
+      "ids": [
+        102
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/tcuc.NZD/coc.NZ/info.html/pid.1134418115?googtrans=en",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://www.asianbeautywholesale.com/en/medicube-collagen-jelly-cream-eu-uk-packaging-110ml/info.html/pid.1134418115",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "Water, Propanediol, Dipropylene Glycol, Butylene Glycol, Methylpropanediol, Diethoxyethyl Succinate, Ethoxydiglycol, Ammonium Acryloyldimethyltaurate/Beheneth-25 Methacrylate Crosspolymer, Niacinamide, Trehalose, 1,2-Hexanediol, Chlorella Vulgaris Extract, Collagen, Hydrolyzed Collagen, Cynanchum Atratum Extract, Althaea Rosea Flower Extract, Soluble Collagen, Allium Sativum (Garlic) Bulb Extract, Avena Sativa (Oat) Kernel Extract, Bertholletia Excelsa Seed Extract, Brassica Oleracea Italica (Broccoli) Extract, Camellia Sinensis Seed Extract, Salmon Egg Extract, Solanum Lycopersicum (Tomato) Fruit Extract, Spinacia Oleracea (Spinach) Leaf Extract, Vaccinium Angustifolium (Blueberry) Fruit Extract, Wine Extract, Polyglyceryl-10 Isostearate, Tromethamine, Glucose, Polyglyceryl-10 Oleate, Ethylhexylglycerin, Fructooligosaccharides, Fructose, Adenosine, Sodium Phytate, Cyanocobalamin, Tocopherol, Pullulan, Glycerin, Hydroxypropyltrimonium Hyaluronate, Squalane, Soluble Proteoglycan, Hydrolyzed Elastin, Sodium DNA, Carbomer, Xanthan Gum, Fragrance(Parfum)",
+      "note": "Solo Collagen Jelly Cream EU/UK Packaging, ficha 110 ml, PID 1134418115 que coincide exactamente con la fuente canonical de ID 102. INCI completo de Major Ingredients, corroborado en AsianBeautyWholesale. No extrapolar a formula US/Asia ni asumir que un lote sin region confirmada es EU/UK."
+    },
+    {
+      "ids": [
+        71
+      ],
+      "status": "pending",
+      "sources": [
+        {
+          "url": "https://www.yesstyle.com/en/vt-collagen-reedle-shot-100-2step-mask-1-5g-25g-x-1-sheet/info.html/pid.1137842967",
+          "checked_at": "2026-12-05"
+        },
+        {
+          "url": "https://onsemiro.it/en/products/vt-collagen-reedle-shot-100-2step-mask",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "ingredientes_completos": "",
+      "note": "Pendiente lista completa de AMBOS pasos para la version canonical actual de tela, 1.5 g + 25 g. Onsemiro declara ese gramaje y separa STEP 1 / STEP 2, pero STEP 1 es una lista aparentemente abreviada (sin los ingredientes de colageno y otros componentes presentes en fuentes de Collagen Reedle Shot 100). No se considera completa ni se combina con el paso 1 de la version hidrogel de 33 g o de tela de 27 g. YesStyle no confirma ambas formulas separadas. Se conserva el campo vacio."
+    }
+  ]
+}
