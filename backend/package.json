@@ -12,7 +12,9 @@
     "check-db": "node src/scripts/check-db.js",
     "test:settings": "node --test src/lib/siteSettings.test.js",
     "test:commerce": "node --test src/lib/commerce.test.js",
-    "qa:commerce": "node src/scripts/qa-commerce.js"
+    "qa:commerce": "node src/scripts/qa-commerce.js",
+    "test:newsletter": "node --test src/lib/newsletterContent.test.js src/lib/newsletter.test.js",
+    "qa:newsletter": "node src/scripts/qa-newsletter.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -25,10 +27,12 @@
     "file-type": "^21.3.4",
     "google-news-decoder": "^1.0.1",
     "jsonwebtoken": "^9.0.2",
+    "luxon": "^3.7.2",
     "msnodesqlv8": "^5.1.9",
     "mssql": "^11.0.1",
     "multer": "^1.4.5-lts.1",
-    "nodemailer": "^10.6.0"
+    "nodemailer": "^10.6.0",
+    "validator": "^13.15.35"
   },
   "devDependencies": {
     "nodemon": "^3.1.0"

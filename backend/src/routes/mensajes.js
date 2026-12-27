@@ -1,6 +1,7 @@
 const router = require('express').Router();
 const { getPool, sql } = require('../config/db');
 const { requireAdminAuth } = require('../middleware/auth');
+const { rateLimit } = require('express-rate-limit');
 
 // GET /api/mensajes — privado
 router.get('/', requireAdminAuth, async (req, res) => {
@@ -67,21 +68,12 @@ router.patch('/:id/respondido', requireAdminAuth, async (req, res) => {
 });
 
 // POST /api/suscriptores — público
-router.post('/suscribir', async (req, res) => {
-  const email = normalizeEmail(req.body.email);
-  if (!isValidEmail(email)) return res.status(400).json({ error: 'Ingresa un email válido' });
+router.post('/suscribir', rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders:'draft-7', legacyHeaders:false,
+  message:{error:'Espera unos minutos antes de intentar otra suscripción.'} }), async (req, res) => {
   try {
-    const pool = await getPool();
-    await pool.request()
-      .input('email', sql.NVarChar, email)
-      .query(`
-        IF EXISTS (SELECT 1 FROM suscriptores WHERE email=@email)
-          UPDATE suscriptores SET activo=1 WHERE email=@email
-        ELSE
-          INSERT INTO suscriptores (email) VALUES (@email)
-      `);
-    res.json({ ok: true });
+    res.json(await require('../lib/newsletter').subscribe(req.body?.email));
   } catch (err) {
+    if (err.status === 400) return res.status(400).json({ error:err.message });
     res.status(500).json({ error: 'Error al suscribirse' });
   }
 });
@@ -100,72 +92,7 @@ router.get('/suscriptores', requireAdminAuth, async (_req, res) => {
   }
 });
 
-router.post('/newsletter/enviar', requireAdminAuth, async (req, res) => {
-  const subject = String(req.body?.subject || '').trim();
-  const headline = String(req.body?.headline || '').trim();
-  const body = String(req.body?.body || '').trim();
-  const ctaLabel = String(req.body?.ctaLabel || '').trim();
-  let ctaUrl = String(req.body?.ctaUrl || '').trim();
-  const previewText = String(req.body?.previewText || '').trim();
-
-  if (!subject || !headline || !body) {
-    return res.status(400).json({ error: 'Asunto, titular y contenido son obligatorios' });
-  }
-
-  if (ctaUrl) {
-    try {
-      const url = new URL(ctaUrl, require('../lib/mail').storeBaseUrl());
-      if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password ||
-          (process.env.NODE_ENV === 'production' && (url.protocol !== 'https:' || url.hostname === 'localhost' || /^\d+\.\d+\.\d+\./.test(url.hostname)))) throw new Error('INVALID_URL');
-      ctaUrl = url.href;
-    } catch { return res.status(400).json({ error: 'El enlace del botón debe ser una dirección pública válida, con https.' }); }
-  }
-
-  const transporter = createMailer();
-  if (!transporter) {
-    return res.status(400).json({ error: 'Falta configurar SMTP en el backend para poder enviar newsletters' });
-  }
-
-  try {
-    const pool = await getPool();
-    const result = await pool.request().query(`
-      SELECT email
-      FROM suscriptores
-      WHERE activo=1
-      ORDER BY creado_en DESC
-    `);
-
-    const recipients = result.recordset
-      .map(row => normalizeEmail(row.email))
-      .filter(isValidEmail);
-
-    if (!recipients.length) {
-      return res.status(400).json({ error: 'No hay suscriptores activos para enviar esta campaña' });
-    }
-
-    const from = process.env.SMTP_FROM || process.env.SMTP_USER;
-    const { html, attachments } = renderNewsletterTemplate({ headline, body, ctaLabel, ctaUrl, previewText });
-    const text = renderNewsletterText({ headline, body, ctaLabel, ctaUrl });
-
-    const batches = chunk(recipients, 40);
-    for (const batch of batches) {
-      await transporter.sendMail({
-        from,
-        to: from,
-        bcc: batch,
-        subject,
-        html,
-        text,
-        attachments,
-      });
-    }
-
-    res.json({ ok: true, sent: recipients.length });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: 'No se pudo enviar el newsletter' });
-  }
-});
+router.use('/newsletter', require('./newsletter'));
 
 function createMailer() {
   return require('../lib/mail').createMailer();
@@ -213,46 +140,5 @@ function isValidEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value || ''));
 }
 
-function chunk(items, size) {
-  const result = [];
-  for (let i = 0; i < items.length; i += size) {
-    result.push(items.slice(i, i + size));
-  }
-  return result;
-}
-
-function renderNewsletterTemplate({ headline, body, ctaLabel, ctaUrl, previewText }) {
-  const { html, attachments } = require('../lib/mail').messageOptions({
-    title: headline, name: 'clienta', previewText,
-    paragraphs: [
-      ...body.split(/\r?\n\r?\n/).map(value => value.trim()).filter(Boolean),
-      'Recibes este correo porque te suscribiste a Bloomskin. Si prefieres no recibir novedades, responde este mensaje para solicitar tu baja.',
-    ],
-    actionLabel: ctaLabel || 'Ver catálogo', actionUrl: ctaUrl,
-  });
-  return { html, attachments };
-}
-
-function renderNewsletterText({ headline, body, ctaLabel, ctaUrl }) {
-  return [
-    `Bloomskin`,
-    `Tips, novedades y favoritos de K-Beauty`,
-    ``,
-    headline,
-    ``,
-    body,
-    ctaLabel && ctaUrl ? `` : null,
-    ctaLabel && ctaUrl ? `${ctaLabel}: ${ctaUrl}` : null,
-  ].filter(Boolean).join('\n');
-}
-
-function escapeHtml(value) {
-  return String(value || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
 
 module.exports = router;

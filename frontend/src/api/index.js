@@ -168,6 +168,20 @@ export const settingsApi = {
   guardarHome: payload => adminApi.put('/settings/home', payload),
 }
 
+export const newsletterApi = {
+  state: () => adminApi.get('/mensajes/newsletter/state'),
+  list: () => adminApi.get('/mensajes/newsletter/campaigns'),
+  create: data => adminApi.post('/mensajes/newsletter/campaigns', data),
+  update: (id, data) => adminApi.put(`/mensajes/newsletter/campaigns/${id}`, data),
+  schedule: (id, data) => adminApi.post(`/mensajes/newsletter/campaigns/${id}/schedule`, data),
+  cancel: (id, data) => adminApi.post(`/mensajes/newsletter/campaigns/${id}/cancel`, data),
+  retry: (id, data) => adminApi.post(`/mensajes/newsletter/campaigns/${id}/retry`, data),
+  preview: data => adminApi.post('/mensajes/newsletter/preview', data),
+  test: data => adminApi.post('/mensajes/newsletter/test', data),
+  welcome: data => adminApi.put('/mensajes/newsletter/welcome', data),
+  deliveries: id => adminApi.get(`/mensajes/newsletter/campaigns/${id}/deliveries`),
+}
+
 export const managementApi = {
   finance: params => adminApi.get('/management/finance', {params}),
   financeConfig: () => adminApi.get('/management/finance/config'),
@@ -201,7 +215,6 @@ export const mensajesApi = {
   marcarLeido: id => adminApi.patch(`/mensajes/${id}/leido`),
   marcarRespondido: id => adminApi.patch(`/mensajes/${id}/respondido`),
   suscribir: email => publicApi.post('/mensajes/suscribir', { email }),
-  enviarNewsletter: payload => adminApi.post('/mensajes/newsletter/enviar', payload),
 }
 
 export const newsApi = {

@@ -106,6 +106,7 @@ getPool()
     await require('./lib/orderAlerts').ensureAlertSchema(pool);
     await resenasRouter.ensureReviewsSchema(pool);
     await require('./lib/managementSchema').ensureManagementSchema(pool);
+    await require('./lib/newsletter').ensureNewsletterSchema(pool);
     try { require('./lib/season').expireChristmas(); }
     catch (err) { console.error('No se pudo actualizar el modo de temporada:', err.code || err.name); }
     pedidosRouter.runOrderMaintenance().catch(err => console.error('No se pudo completar el mantenimiento inicial:', err.message));
@@ -118,6 +119,7 @@ getPool()
       require('./lib/orderMail').retryOrderMail(pool).catch(err => console.error('No se pudieron reintentar correos:', err.message));
       require('./lib/orderAlerts').retryAdminOrderAlerts(pool).catch(err => console.error('No se pudieron reintentar avisos:', err.message));
       require('./routes/restock').notifyAvailable(pool).catch(err => console.error('Reposición:', err.code || err.name));
+      require('./lib/newsletter').runNewsletterQueue().catch(err => console.error('Newsletter:', err.code || err.name));
     }, 60 * 1000);
     setTimeout(() => { void require('./lib/adminFiles').dailyBackup(pool); }, 30000).unref();
     setInterval(() => { void require('./lib/adminFiles').dailyBackup(pool); }, 60 * 60 * 1000).unref();

@@ -87,6 +87,31 @@ Las fotos decorativas de campaña fueron generadas con la herramienta integrada 
 
 Verificación: `node --test backend/src/lib/season.test.js`; navegador: `frontend/tests/christmas.browser.cjs` con Playwright. Las pruebas simulan el cierre a medianoche y no crean ventas ni envían correos reales.
 
+### Newsletter
+
+En Admin > Campañas se guardan borradores, se previsualiza el correo y se puede
+enviar una prueba a una dirección elegida. El envío a la base requiere aprobación
+explícita: inmediato o con fecha y hora de `America/Santiago`. Editar una campaña
+programada la devuelve a borrador y exige aprobarla otra vez.
+
+La bienvenida empieza desactivada. Su activación solo afecta a suscriptoras nuevas,
+sin envíos retroactivos; pausar cancela las bienvenidas pendientes. Cada correo
+incluye baja de suscripción, también compatible con baja en un clic del proveedor.
+Abrir el enlace de baja en un navegador no modifica la suscripción sin confirmar.
+Los avisos transaccionales de pedidos permanecen independientes del newsletter.
+
+La cola persiste en SQL Server y se revisa cada minuto con el backend encendido
+(hasta 10 correos por ciclo). Reiniciar no borra la programación. Cancelar detiene
+entregas pendientes, pero no puede retirar correos que ya están en transmisión.
+El historial distingue fallos confirmados de entregas «Por verificar»: estas últimas
+no se reenvían automáticamente porque SMTP pudo haberlas aceptado antes del corte.
+La aceptación SMTP no demuestra que un mensaje llegó a la bandeja de entrada.
+
+Pruebas desde `backend`: `npm run test:newsletter` y `npm run qa:newsletter`.
+La segunda crea una base `bloomskin_qa_*` separada y usa transporte simulado;
+no envía correos reales ni altera datos de producción. Navegadores y móviles:
+`frontend/tests/newsletter.browser.cjs`, con todas las llamadas de API simuladas.
+
 ### Backend
 
 ```bash

@@ -707,98 +707,7 @@
           </template>
 
           <template v-if="activeSection === 'newsletter'">
-            <div class="section-actions">
-              <div>
-                <h2 class="section-h2">Campañas por correo</h2>
-                <p class="section-copy">Escribe un envío simple para tu base activa y revísalo antes de enviarlo.</p>
-              </div>
-              <div class="actions-row">
-                <input v-model.trim="suscriptorSearch" class="toolbar-input" type="text" placeholder="Buscar suscriptora por email">
-              </div>
-            </div>
-
-            <div class="summary-strip">
-              <div class="summary-pill">Activas: {{ suscriptoresActivos }}</div>
-              <div class="summary-pill">Total: {{ filteredSuscriptores.length }}</div>
-              <div class="summary-pill">Ultima carga: {{ lastSyncLabel || 'Sin datos' }}</div>
-            </div>
-
-            <div class="dash-grid newsletter-grid">
-              <div class="ad-card">
-                <div class="ad-card-title">Preparar campaña</div>
-
-                <div class="form-group">
-                  <label>Asunto</label>
-                  <input v-model="newsletterForm.subject" type="text" placeholder="Ej. Nuevos favoritos coreanos llegaron a Bloomskin">
-                </div>
-
-                <div class="form-group">
-                  <label>Título principal</label>
-                  <input v-model="newsletterForm.headline" type="text" placeholder="Skincare tips y hallazgos de la semana">
-                </div>
-
-                <div class="form-group">
-                  <label>Texto de vista previa</label>
-                  <input v-model="newsletterForm.previewText" type="text" placeholder="La línea corta que acompaña el asunto">
-                </div>
-
-                <div class="form-group">
-                  <label>Contenido</label>
-                  <textarea v-model="newsletterForm.body" rows="7" placeholder="Escribe aqui la campana. Puedes separar parrafos con una linea en blanco."></textarea>
-                </div>
-
-                <div class="form-row">
-                  <div class="form-group">
-                  <label>Botón CTA</label>
-                    <input v-model="newsletterForm.ctaLabel" type="text" placeholder="Ver catálogo">
-                  </div>
-                  <div class="form-group">
-                    <label>Enlace del botón</label>
-                    <input v-model="newsletterForm.ctaUrl" type="text" placeholder="https://bloomskin.cl/catalogo">
-                  </div>
-                </div>
-
-                <div class="form-hint">
-                  Si el correo no sale, revisa la configuración del servidor antes de hacer un envío masivo.
-                </div>
-
-                <div class="modal-actions">
-                  <button class="btn-ghost" type="button" @click="resetNewsletterForm">Limpiar</button>
-                  <button class="btn-primary" type="button" :disabled="sendingNewsletter" @click="enviarNewsletter">
-                    {{ sendingNewsletter ? 'Enviando...' : 'Enviar campaña' }}
-                  </button>
-                </div>
-              </div>
-
-              <div class="ad-card table-card">
-                <div class="newsletter-list-header">
-                  <div class="ad-card-title">Suscriptoras</div>
-                </div>
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Email</th>
-                      <th>Estado</th>
-                      <th>Alta</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr v-if="filteredSuscriptores.length === 0">
-                      <td colspan="3" class="empty-state table-empty">No hay suscriptoras para ese filtro.</td>
-                    </tr>
-                    <tr v-for="suscriptor in filteredSuscriptores" :key="suscriptor.id">
-                      <td class="td-bold">{{ suscriptor.email }}</td>
-                      <td>
-                        <span class="status-pill" :class="suscriptor.activo ? 's-delivered' : 's-cancelled'">
-                          {{ suscriptor.activo ? 'Activa' : 'Inactiva' }}
-                        </span>
-                      </td>
-                      <td class="muted">{{ formatDateTime(suscriptor.creado_en) }}</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            <AdminNewsletter />
           </template>
 
           <template v-if="activeSection === 'integraciones'">
@@ -1833,6 +1742,7 @@ import StoreOperationsEditor from '../components/admin/StoreOperationsEditor.vue
 import OrderFulfillment from '../components/admin/OrderFulfillment.vue'
 import AdminRecovery from '../components/admin/AdminRecovery.vue'
 import AdminMailCenter from '../components/admin/AdminMailCenter.vue'
+import AdminNewsletter from '../components/admin/AdminNewsletter.vue'
 import ProductQuickViewModal from '../components/store/ProductQuickViewModal.vue'
 import '../components/admin/management.css'
 import {defaultOperations} from '../constants/storeOperations.js'
@@ -2160,8 +2070,6 @@ const clienteEstadoFilter = ref('active')
 const mensajeSearch = ref('')
 const soloNoLeidos = ref(false)
 const selectedOrderId = ref(null)
-const suscriptorSearch = ref('')
-const sendingNewsletter = ref(false)
 const savingSiteSettings = ref(false)
 const showDiscountModal = ref(false)
 const showManualSaleModal = ref(false)
@@ -2182,14 +2090,6 @@ const manualSaleForm = ref({
 })
 const uploadingHomeIndex = ref(null)
 const uploadingAboutPhoto = ref(false), aboutPhotoError = ref('')
-const newsletterForm = ref({
-  subject: '',
-  headline: '',
-  previewText: '',
-  body: '',
-  ctaLabel: 'Ver catálogo',
-  ctaUrl: 'https://www.bloomskin.cl/catalogo',
-})
 
 const currentTitle = computed(() => titleMap[activeSection.value])
 const productosActivos = computed(() => productos.value.filter(p=>p.activo!==false && p.publication_status!=='draft').length)
@@ -2218,7 +2118,6 @@ const brandDuplicateWarning = computed(() => {
 const noLeidos = computed(() => mensajes.value.filter(m => !m.leido).length)
 const mensajesPendientes = computed(() => mensajes.value.filter(m => !m.respondido).length)
 const clientesConNotas = computed(() => clientes.value.filter(c => c.notas).length)
-const suscriptoresActivos = computed(() => suscriptores.value.filter(s => s.activo).length)
 const clientasActivas = computed(() => clientes.value.filter(c => c.activo !== false).length)
 const clientasInactivas = computed(() => clientes.value.filter(c => c.activo === false).length)
 const hasAnyData = computed(() => productos.value.length || pedidos.value.length || clientes.value.length || mensajes.value.length || suscriptores.value.length)
@@ -2333,12 +2232,6 @@ const filteredMensajes = computed(() => {
       .some(value => String(value).toLowerCase().includes(q))
     return matchesUnread && matchesSearch
   })
-})
-
-const filteredSuscriptores = computed(() => {
-  const q = suscriptorSearch.value.trim().toLowerCase()
-  if (!q) return suscriptores.value
-  return suscriptores.value.filter(suscriptor => String(suscriptor.email || '').toLowerCase().includes(q))
 })
 
 const selectedOrder = computed(() => pedidos.value.find(p => p.id === selectedOrderId.value) || null)
@@ -3079,34 +2972,6 @@ async function desactivarCliente(cliente) {
     showToast('Clienta desactivada correctamente.')
   } catch (err) {
     showToast(err.response?.data?.error || 'No se pudo desactivar la clienta.', 'error')
-  }
-}
-
-function resetNewsletterForm() {
-  newsletterForm.value = {
-    subject: '',
-    headline: '',
-    previewText: '',
-    body: '',
-    ctaLabel: 'Ver catálogo',
-    ctaUrl: 'https://www.bloomskin.cl/catalogo',
-  }
-}
-
-async function enviarNewsletter() {
-  if (!newsletterForm.value.subject || !newsletterForm.value.headline || !newsletterForm.value.body) {
-    showToast('Asunto, titular y contenido son obligatorios.', 'error')
-    return
-  }
-
-  sendingNewsletter.value = true
-  try {
-    const { data } = await mensajesApi.enviarNewsletter(newsletterForm.value)
-    showToast(`Newsletter enviado a ${data.sent || 0} suscriptoras.`)
-  } catch (err) {
-    showToast(err.response?.data?.error || 'No se pudo enviar el newsletter.', 'error')
-  } finally {
-    sendingNewsletter.value = false
   }
 }
 
