@@ -3,7 +3,7 @@
     <div ref="frameElement" class="product-tiktok-frame">
       <iframe v-if="loaded" :key="playerUrl" :src="playerUrl" :title="`TikTok de @${video.creator}: ${product.nombre}`"
         :allow="automatic ? 'autoplay; fullscreen' : 'fullscreen'" allowfullscreen
-        sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="no-referrer" @error="failed = true"></iframe>
+        sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin" @error="failed = true"></iframe>
       <div v-else class="product-tiktok-placeholder">
         <button type="button" class="product-tiktok-play" :aria-label="`Reproducir video de @${video.creator}`" @click="playManually"><Play :size="28" aria-hidden="true" /><span>Reproducir video</span></button>
         <p v-if="failed" role="status">No se pudo cargar el video.</p>

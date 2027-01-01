@@ -24,6 +24,7 @@ console.log('TikTok screenshots: ' + screenshots)
         await context.route('**/*', async route => {
           const request = route.request(), u = new URL(request.url()), p = u.pathname, method = request.method()
           if (u.hostname === 'www.tiktok.com' && p.startsWith('/player/v1/')) {
+            assert.equal(await request.headerValue('referer'), new URL(base).origin + '/', 'TikTok needs the store origin, without a page path or query')
             tiktokRequests.push(request.url())
             return route.fulfill({ status: 200, contentType: 'text/html', body: fakePlayer })
           }
@@ -75,6 +76,7 @@ console.log('TikTok screenshots: ' + screenshots)
           assert.deepEqual(Object.fromEntries(params), { autoplay: '1', muted: '1', force_muted: '1', loop: '0', controls: '1', description: '1', music_info: '1' })
           assert.equal(await first.locator('iframe').getAttribute('allow'), 'autoplay; fullscreen')
           assert.equal(await first.locator('iframe').getAttribute('sandbox'), 'allow-scripts allow-same-origin allow-presentation')
+          assert.equal(await first.locator('iframe').getAttribute('referrerpolicy'), 'strict-origin-when-cross-origin')
           stable(before, await positions(first))
           if (width <= 760) assert.equal(await articles.last().locator('iframe').count(), 0, 'Off-screen carousel videos must not load')
           const external = first.getByRole('link', { name: 'Ver en TikTok: @bloomskin_qa', exact: true })
