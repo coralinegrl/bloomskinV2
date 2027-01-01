@@ -1,0 +1,8 @@
+{
+  "tool": "image_gen (built-in)",
+  "use_case": "background-extraction",
+  "source_image": "/catalogo/catalogo-001.png",
+  "output_image": "/brand/cleanser-ampoule-foam-cutout-v1.png",
+  "transparent_background": true,
+  "prompt": "Use case: background-extraction.\nAsset type: transparent product cutout for the small Limpiadores category tile of the Bloomskin skincare shop.\nInput image 1 is the EDIT TARGET, the actual SKIN1004 Madagascar Centella Ampoule Foam cleanser tube.\nIsolate ONLY this exact tan/golden-brown squeeze tube and its clear cap. Remove both hands completely, the room, window, ledge, shadows and the entire background. Deliver genuine RGBA transparency, not a white or checkerboard background. Keep the tube's realistic silhouette, material, golden color, clear cap, black typography and white front label faithful to the reference. Reconstruct only the small tube area obscured by the fingers, continuing the same plain tube surface; do not invent text or branding. The readable front label says MADAGASCAR CENTELLA, AMPOULE FOAM and SKIN1004. Do not add new claims, decorations, foam, reflections on a surface or extra objects. Position the single tube upright, front facing, centered, completely visible with modest transparent padding. Clean anti-aliased product edges, no skin remnants, no cutout halo, no cast shadow. This must look like an existing ecommerce packshot, not a new product design."
+}
