@@ -126,7 +126,7 @@ async function scenario(browser, engine, width) {
     await increase.click(); await eventually(async () => (await drawer.locator('.qty-control span').textContent()) === '2', 'Quantity must increase to 2')
     await decrease.click(); await eventually(async () => (await drawer.locator('.qty-control span').textContent()) === '1', 'Quantity must return to 1')
     await noOverflow(page, drawer)
-    await drawer.getByRole('button', { name: 'Continuar compra', exact: true }).click()
+    await drawer.getByRole('button', { name: 'Ir a datos y pago', exact: true }).click()
 
     stage = 'coupon layout, contrast and checkout setup'
     const input = drawer.getByLabel(couponLabel, { exact: true }), coupon = drawer.locator('.coupon-panel')
@@ -152,7 +152,7 @@ async function scenario(browser, engine, width) {
     await coupon.getByText('Cup\u00f3n pendiente de aplicar', { exact: true }).waitFor()
     await outlinedIcon(coupon.getByRole('button', { name: 'Borrar c\u00f3digo', exact: true }))
     await drawer.getByRole('button', { name: 'Editar carrito', exact: true }).click()
-    await drawer.getByRole('button', { name: 'Continuar compra', exact: true }).click()
+    await drawer.getByRole('button', { name: 'Ir a datos y pago', exact: true }).click()
     assert.equal(await input.inputValue(), validCode)
     await coupon.getByText('Cup\u00f3n pendiente de aplicar', { exact: true }).waitFor()
     await pay.click()
@@ -229,7 +229,7 @@ async function scenario(browser, engine, width) {
     stage = 'applied discount survives cart view and removal restores totals'
     await drawer.getByRole('button', { name: 'Editar carrito', exact: true }).click()
     await drawer.locator('.summary-card .summary-save').filter({ hasText: '-' + money(799) }).waitFor()
-    await drawer.getByRole('button', { name: 'Continuar compra', exact: true }).click()
+    await drawer.getByRole('button', { name: 'Ir a datos y pago', exact: true }).click()
     await applied.waitFor()
     const removeCoupon = coupon.getByRole('button', { name: 'Quitar cup\u00f3n', exact: true })
     await outlinedIcon(removeCoupon); await removeCoupon.click()
@@ -251,7 +251,7 @@ async function scenario(browser, engine, width) {
     await input.press('Enter'); await eventually(() => validations.length > raceBefore, 'Stale validation request must start')
     await drawer.getByRole('button', { name: 'Editar carrito', exact: true }).click()
     await increase.click(); await eventually(async () => (await drawer.locator('.qty-control span').textContent()) === '2', 'Cart mutation must increase quantity')
-    await drawer.getByRole('button', { name: 'Continuar compra', exact: true }).click()
+    await drawer.getByRole('button', { name: 'Ir a datos y pago', exact: true }).click()
     releaseStale()
     await coupon.getByRole('alert').filter({ hasText: 'Tu carrito cambi\u00f3. Vuelve a aplicar el cup\u00f3n.' }).waitFor()
     assert.equal(await total(), money(15980)); assert.equal(await summary.locator('.summary-save').count(), 0)
@@ -261,7 +261,7 @@ async function scenario(browser, engine, width) {
 
     stage = 'successful discounted transfer order and outlined copy action, all mocked'
     await drawer.getByRole('button', { name: 'Editar carrito', exact: true }).click(); await decrease.click()
-    await drawer.getByRole('button', { name: 'Continuar compra', exact: true }).click()
+    await drawer.getByRole('button', { name: 'Ir a datos y pago', exact: true }).click()
     await input.fill(validCode); await input.press('Enter'); await applied.waitFor()
     assert.equal(await total(), money(7191)); allowOrder = true; await pay.click()
     await drawer.getByText('Pedido BS-QA-CUPON creado', { exact: true }).waitFor()

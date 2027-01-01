@@ -28,7 +28,7 @@
         <div v-if="cart.items.length === 0 && !checkoutOk" class="drawer-empty">
           <strong>Tu carrito está vacío</strong>
           <p>Agrega productos desde la tienda o el catálogo para empezar tu compra.</p>
-          <button class="ghost-btn" type="button" @click="closeDrawer">Seguir comprando</button>
+          <button class="ghost-btn" type="button" @click="returnToCatalog">Volver al catálogo</button>
           <a v-if="lastOrder" class="ghost-btn" :href="`/pedido/${lastOrder.id}`" @click="closeDrawer">Ver mi último pedido {{ lastOrder.codigo }}</a>
         </div>
 
@@ -97,8 +97,8 @@
               </div>
               <a class="ghost-btn whatsapp-btn" :href="whatsappUrl" target="_blank" rel="noreferrer">Hablar por WhatsApp</a>
               <p v-if="!operations.accepting_orders || previewMode" class="panel-error" role="status">{{ previewMode ? 'Las compras están desactivadas en la vista previa.' : operations.pause_message }}</p>
-              <button class="primary-btn" type="button" :disabled="!operations.accepting_orders || previewMode" @click="openCheckoutStep">Continuar compra</button>
-              <button class="ghost-btn" type="button" @click="closeDrawer">Seguir comprando</button>
+              <button class="primary-btn" type="button" :disabled="!operations.accepting_orders || previewMode" @click="openCheckoutStep">Ir a datos y pago</button>
+              <button class="ghost-btn" type="button" @click="returnToCatalog">Volver al catálogo</button>
             </div>
           </div>
 
@@ -691,6 +691,11 @@ function fmt(n) {
 function closeDrawer() {
   cart.open = false
   proofSuccessModalOpen.value = false
+}
+
+function returnToCatalog() {
+  closeDrawer()
+  router.push({ name: 'catalog' })
 }
 
 function cartReservationKey(items) {

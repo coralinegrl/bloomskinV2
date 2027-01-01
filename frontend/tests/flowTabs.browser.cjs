@@ -49,7 +49,7 @@ async function scenario(browser, viewport, mode) {
     if (checkout) {
       await page.goto(`${base}/catalogo`, { waitUntil: 'networkidle' })
       await page.getByRole('button', { name: 'Carrito', exact: true }).filter({ visible: true }).click()
-      await page.getByRole('button', { name: 'Continuar compra', exact: true }).click()
+      await page.getByRole('button', { name: 'Ir a datos y pago', exact: true }).click()
       const drawer = page.getByRole('dialog', { name: 'Carrito de compras' })
       await drawer.getByRole('radio', { name: /Retiro en Oficina Lina 210/ }).click()
       await drawer.getByPlaceholder('Nombre completo', { exact: true }).fill('Cliente QA')
