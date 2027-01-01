@@ -126,6 +126,13 @@
       </div>
     </section>
 
+    <section v-if="tiktokProducts.length" class="showcase-section home-tiktok-section" aria-labelledby="home-tiktok-title">
+      <div class="section-header"><h2 id="home-tiktok-title" class="section-title">Míralo en acción</h2></div>
+      <div class="home-tiktok-grid">
+        <ProductTikTok v-for="product in tiktokProducts" :key="product.id" :product="product" :suspended="!!quickViewProduct || cart.open || ui.authModalOpen" @select="openQuickView" />
+      </div>
+    </section>
+
     <div v-if="sectionVisibility.reviews && homeReviews.length" class="section-divider" aria-hidden="true"></div>
 
     <section v-if="sectionVisibility.reviews && homeReviews.length" class="home-reviews-section home-reviews-priority">
@@ -303,6 +310,8 @@ import { mensajesApi, newsApi, productosApi, resolveAssetUrl, reviewsApi, settin
 import AppHeader from '../components/store/AppHeader.vue'
 import ProductCard from '../components/store/ProductCard.vue'
 import ProductQuickViewModal from '../components/store/ProductQuickViewModal.vue'
+import ProductTikTok from '../components/store/ProductTikTok.vue'
+import { hasPublishedTikTok } from '../utils/productTikTok.mjs'
 import StarRating from '../components/store/StarRating.vue'
 import StoreFooter from '../components/store/StoreFooter.vue'
 import AnnouncementBar from '../components/ui/AnnouncementBar.vue'
@@ -386,6 +395,7 @@ const bestSellerIndex = ref(0)
 const renderedBestSellerIndex = ref(0)
 const bestSellerResetting = ref(false)
 const quickViewProduct = ref(null)
+const tiktokProducts = computed(() => productos.value.filter(hasPublishedTikTok))
 const whatsappClub = computed(() => ({ ...defaultWhatsappClub, ...siteSettings.value.home?.whatsappClub }))
 const sectionVisibility = computed(() => ({ ...defaultHomeSections, ...siteSettings.value.home?.sections }))
 const whatsappGroupUrl = computed(() => whatsappClub.value.url)
@@ -648,6 +658,8 @@ async function suscribir() {
 <style scoped>
 .hero > *, .whatsapp-club-card > *, .promo-item > *, .catalog-cta-card > * { min-width: 0; }
 .hero, .hero-right { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.home-tiktok-section{min-width:0}.home-tiktok-section .section-title{letter-spacing:0;font-size:36px;line-height:1.2;margin:0 0 28px}.home-tiktok-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+@media(max-width:760px){.home-tiktok-section .section-title{font-size:28px}.home-tiktok-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(82vw,320px);gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:4px 3px 14px}}
 .hero-desc, .section-copy, .whatsapp-club-copy { overflow-wrap: anywhere; }
 header { background: var(--white); border-bottom: 1px solid #edd8df; position: sticky; top: 0; z-index: 50; }
 .header-inner { max-width: 1280px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 80px; gap: 20px; }

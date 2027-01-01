@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { sanitizeProductAttributes } = require('./productAttributes');
 const { sanitizeDetails, sanitizeCosts } = require('./productCommerce');
+const { sanitizeTikTokUrl } = require('./productTikTok');
 
 const catalogPath = path.resolve(__dirname, '../../../database/catalogo-2026.json');
 
@@ -20,6 +21,7 @@ function sanitizeProduct(product, index = 0) {
       .filter(Boolean);
 
   return {
+    tiktok_url: sanitizeTikTokUrl(product.tiktok_url),
     details: sanitizeDetails(product.details),
     costs: sanitizeCosts(product.costs, product.usa_tonos ? tonos : []),
     publication_status: product.publication_status === 'draft' ? 'draft' : 'published',

@@ -9,6 +9,7 @@ const { normalizeVariantMeta } = require('../lib/variants');
 const { hydrateProductAttributes, attributeUpdateJson, validateBulkAttributes, mergeProductAttributes } = require('../lib/productAttributes');
 const { validatePublication } = require('../lib/productPublication');
 const { hydrateCommerce, ensureCommerceSchema, detailsUpdateSql } = require('../lib/productCommerce');
+const { sanitizeTikTokUrl, hydrateTikTokUrl } = require('../lib/productTikTok');
 
 const uploadsRoot = process.env.UPLOADS_DIR
   ? path.resolve(process.env.UPLOADS_DIR)
@@ -231,6 +232,7 @@ function hydrateProduct(product, admin = false) {
   return {
     ...hydrateCommerce(product, admin),
     ...hydrateProductAttributes(product),
+    tiktok_url: hydrateTikTokUrl(product?.tiktok_url),
     usa_tonos: usesTones,
     tonos: tones,
     tonos_stock: toneStock,
@@ -242,6 +244,7 @@ function hydrateProduct(product, admin = false) {
 async function ensureProductSchema(pool) {
   await ensureCommerceSchema(pool);
   await pool.request().batch(`
+    IF COL_LENGTH('dbo.productos', 'tiktok_url') IS NULL ALTER TABLE dbo.productos ADD tiktok_url NVARCHAR(500) NULL;
     IF COL_LENGTH('productos', 'tipos_piel_json') IS NULL ALTER TABLE productos ADD tipos_piel_json NVARCHAR(MAX) NULL;
     IF COL_LENGTH('productos', 'necesidades_json') IS NULL ALTER TABLE productos ADD necesidades_json NVARCHAR(MAX) NULL;
     IF COL_LENGTH('productos', 'variant_meta_json') IS NULL ALTER TABLE productos ADD variant_meta_json NVARCHAR(MAX) NULL;
@@ -272,7 +275,7 @@ router.get('/', async (req, res) => {
     await ensureProductSchema(pool);
     const result = await pool.request().query(`
       SELECT id, marca, nombre, descripcion, categoria, precio_clp, precio_oferta_clp,
-             oferta_hasta, stock, badge, estrellas, resenas, img_clase, imagen_url,
+             oferta_hasta, stock, badge, estrellas, resenas, img_clase, imagen_url, tiktok_url, publication_status,
              usa_tonos, tonos_json, tonos_stock_json, variant_meta_json, tipos_piel_json, necesidades_json, details_json
       FROM productos
       WHERE activo = 1 AND publication_status = 'published'
@@ -414,6 +417,7 @@ router.put('/catalogo-json', requireAdminAuth, async (req, res) => {
     res.json({ ok: true, total: sanitized.length });
   } catch (err) {
     console.error(err);
+    if (err.code === 'INVALID_TIKTOK') return res.status(400).json({ error: err.message, code: err.code });
     res.status(['INVALID_ATTRIBUTE','INVALID_COMMERCE'].includes(err.code) ? 400 : 500).json({ error: ['INVALID_ATTRIBUTE','INVALID_COMMERCE'].includes(err.code) ? err.message : 'No se pudo guardar el catalogo JSON' });
   }
 });
@@ -444,6 +448,7 @@ router.post('/catalogo-json/import', requireAdminAuth, async (req, res) => {
       }
     }
     console.error(err);
+    if (err.code === 'INVALID_TIKTOK') return res.status(400).json({ error: err.message, code: err.code });
     res.status(['INVALID_ATTRIBUTE','INVALID_COMMERCE'].includes(err.code) ? 400 : 500).json({ error: ['INVALID_ATTRIBUTE','INVALID_COMMERCE'].includes(err.code) ? err.message : 'No se pudo importar el catalogo JSON a la base' });
   }
 });
@@ -457,6 +462,7 @@ router.post('/', requireAdminAuth, async (req, res) => {
   }
 
   try {
+    sanitizeTikTokUrl(req.body.tiktok_url);
     const pool = await getPool();
     await ensureProductSchema(pool);
     const product = sanitizeProduct({
@@ -473,6 +479,7 @@ router.post('/', requireAdminAuth, async (req, res) => {
     res.status(201).json(hydrateProduct(result.recordset[0], true));
   } catch (err) {
     console.error(err);
+    if (err.code === 'INVALID_TIKTOK') return res.status(400).json({ error: err.message, code: err.code });
     res.status(['INVALID_VARIANT', 'INVALID_ATTRIBUTE', 'INVALID_COMMERCE'].includes(err.code) ? 400 : 500).json({ error: ['INVALID_VARIANT', 'INVALID_ATTRIBUTE', 'INVALID_COMMERCE'].includes(err.code) ? err.message : 'Error al crear producto' });
   }
 });
@@ -480,6 +487,7 @@ router.post('/', requireAdminAuth, async (req, res) => {
 router.put('/:id', requireAdminAuth, async (req, res) => {
   try {validatePublication(req.body);} catch(error){return res.status(400).json({error:error.message});}
   try {
+    sanitizeTikTokUrl(req.body.tiktok_url);
     const pool = await getPool();
     await ensureProductSchema(pool);
     const product = sanitizeProduct({
@@ -510,6 +518,8 @@ router.put('/:id', requireAdminAuth, async (req, res) => {
       .input('resenas', sql.Int, product.resenas)
       .input('img_clase', sql.NVarChar, product.img_clase)
       .input('imagen_url', sql.NVarChar, product.imagen_url)
+      .input('has_tiktok_url', sql.Bit, Object.hasOwn(req.body, 'tiktok_url'))
+      .input('tiktok_url', sql.NVarChar(500), product.tiktok_url)
       .input('usa_tonos', sql.Bit, toneConfig.usa_tonos)
       .input('tonos_json', sql.NVarChar(sql.MAX), toneConfig.tonos_json)
       .input('tonos_stock_json', sql.NVarChar(sql.MAX), toneConfig.tonos_stock_json)
@@ -538,6 +548,7 @@ router.put('/:id', requireAdminAuth, async (req, res) => {
           resenas=@resenas,
           img_clase=@img_clase,
           imagen_url=@imagen_url,
+          tiktok_url=CASE WHEN @has_tiktok_url=1 THEN @tiktok_url ELSE tiktok_url END,
           usa_tonos=@usa_tonos,
           tonos_json=@tonos_json,
           tonos_stock_json=@tonos_stock_json,
@@ -563,6 +574,7 @@ router.put('/:id', requireAdminAuth, async (req, res) => {
   } catch (err) {
     if (err.number===51000 || err.originalError?.info?.number===51000) return res.status(409).json({error:'El stock cambió o hay reservas/pedidos que necesitan los tipos actuales. Recarga el catálogo antes de guardar.'});
     console.error(err);
+    if (err.code === 'INVALID_TIKTOK') return res.status(400).json({ error: err.message, code: err.code });
     res.status(['INVALID_VARIANT', 'INVALID_ATTRIBUTE', 'INVALID_COMMERCE'].includes(err.code) ? 400 : 500).json({ error: ['INVALID_VARIANT', 'INVALID_ATTRIBUTE', 'INVALID_COMMERCE'].includes(err.code) ? err.message : 'Error al actualizar producto' });
   }
 });
@@ -706,6 +718,7 @@ async function insertProduct(request, product, index = 0) {
     .input('resenas', sql.Int, product.resenas || 0)
     .input('img_clase', sql.NVarChar, product.img_clase || `p-img-${(index % 8) + 1}`)
     .input('imagen_url', sql.NVarChar, product.imagen_url || null)
+    .input('tiktok_url', sql.NVarChar(500), sanitizeTikTokUrl(product.tiktok_url))
     .input('usa_tonos', sql.Bit, toneConfig.usa_tonos)
     .input('tonos_json', sql.NVarChar(sql.MAX), toneConfig.tonos_json)
     .input('tonos_stock_json', sql.NVarChar(sql.MAX), toneConfig.tonos_stock_json)
@@ -715,9 +728,9 @@ async function insertProduct(request, product, index = 0) {
     .input('publication_status', sql.NVarChar, product.publication_status || 'published')
     .query(`
       INSERT INTO productos
-      (marca, nombre, descripcion, categoria, precio_usd, precio_clp, precio_oferta_clp, oferta_hasta, stock, badge, estrellas, resenas, img_clase, imagen_url, usa_tonos, tonos_json, tonos_stock_json, variant_meta_json, tipos_piel_json, necesidades_json, publication_status, details_json, costs_json)
+      (marca, nombre, descripcion, categoria, precio_usd, precio_clp, precio_oferta_clp, oferta_hasta, stock, badge, estrellas, resenas, img_clase, imagen_url, tiktok_url, usa_tonos, tonos_json, tonos_stock_json, variant_meta_json, tipos_piel_json, necesidades_json, publication_status, details_json, costs_json)
       VALUES
-      (@marca, @nombre, @descripcion, @categoria, @precio_usd, @precio_clp, @precio_oferta_clp, @oferta_hasta, @stock, @badge, @estrellas, @resenas, @img_clase, @imagen_url, @usa_tonos, @tonos_json, @tonos_stock_json, @variant_meta_json, @tipos_piel_json, @necesidades_json, @publication_status, @details_json, @costs_json);
+      (@marca, @nombre, @descripcion, @categoria, @precio_usd, @precio_clp, @precio_oferta_clp, @oferta_hasta, @stock, @badge, @estrellas, @resenas, @img_clase, @imagen_url, @tiktok_url, @usa_tonos, @tonos_json, @tonos_stock_json, @variant_meta_json, @tipos_piel_json, @necesidades_json, @publication_status, @details_json, @costs_json);
       SELECT * FROM productos WHERE id=SCOPE_IDENTITY();
     `);
 }

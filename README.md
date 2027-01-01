@@ -87,6 +87,35 @@ Las fotos decorativas de campaña fueron generadas con la herramienta integrada 
 
 Verificación: `node --test backend/src/lib/season.test.js`; navegador: `frontend/tests/christmas.browser.cjs` con Playwright. Las pruebas simulan el cierre a medianoche y no crean ventas ni envían correos reales.
 
+### Videos de Productos
+
+El modal de crear/editar producto admite el campo opcional `tiktok_url` (Enlace de
+TikTok). Solo se aceptan URLs completas HTTPS de `www.tiktok.com`, con la ruta
+`/@usuario/video/id`. No se resuelven enlaces cortos, no se consulta oEmbed ni se
+descargan medios. Los parámetros de compartir se eliminan al guardar. Un PUT que
+omite el campo conserva su valor; `null` o una cadena vacía lo eliminan.
+
+El home muestra "Míralo en acción" solo para productos publicados con enlace
+válido. Usa el reproductor oficial `https://www.tiktok.com/player/v1/{id}`,
+atribución y enlace alternativo. La carga automática es silenciosa y solo se
+activa con el video visible y la pestaña activa; fuera de pantalla se retira el
+iframe. Con movimiento reducido o navegadores sin IntersectionObserver se usa
+carga manual. El autoplay depende de las políticas del navegador y TikTok; videos
+privados, eliminados o restringidos pueden no reproducirse. No hay precarga de
+TikTok fuera de la sección ni scripts de TikTok en la página principal.
+
+La CSP del HTML restringe únicamente `frame-src` al propio origen y a la ruta
+oficial del reproductor. No amplía `script-src`, `connect-src` ni permisos de Meta.
+La migración `012_add_product_tiktok_url.sql` agrega una columna nullable. Antes
+de aplicarla en producción, ejecutar desde `backend`:
+`npm run migrate:product-tiktok -- --apply`. Crea y verifica un respaldo privado de productos y metadatos de
+columnas en `DATA_DIR/migration-backups`, y comprueba que sus datos no cambian.
+Sin `--apply`, el comando es de consulta. No agregar enlaces a productos reales
+sin aprobación de la tienda y autorización para usar el video.
+
+Pruebas: `npm run test:tiktok`, `npm run qa:tiktok` (SQL aislado), y
+`frontend/tests/productTikTok.browser.cjs` (API y TikTok simulados, sin clips reales).
+
 ### Newsletter
 
 En Admin > Campañas se guardan borradores, se previsualiza el correo y se puede

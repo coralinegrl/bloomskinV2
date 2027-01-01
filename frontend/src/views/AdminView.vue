@@ -1332,6 +1332,13 @@
           <ProductAttributeEditor v-model="form.necesidades" label="Necesidad" :suggestions="productNeedLabels" />
           <ProductCommerceEditor :model-value="form" :tones="form.usa_tonos ? formToneList : []" />
 
+          <div class="form-group">
+            <label for="product-tiktok-url">Enlace de TikTok</label>
+            <input id="product-tiktok-url" v-model="form.tiktok_url" type="url" maxlength="500" placeholder="https://www.tiktok.com/@usuario/video/ID" aria-describedby="product-tiktok-help product-tiktok-error" :aria-invalid="tiktokError ? 'true' : undefined" @input="tiktokError = ''">
+            <p id="product-tiktok-help" class="form-hint">Opcional. Solo la URL completa https://www.tiktok.com/@usuario/video/ID. Los enlaces cortos vm.tiktok.com y vt.tiktok.com no se resuelven: ábrelos en el navegador y copia la URL completa.</p>
+            <p v-if="tiktokError" id="product-tiktok-error" class="error-msg" role="alert">{{ tiktokError }}</p>
+          </div>
+
           <div class="form-row">
             <div class="form-group">
               <label>Precio de venta en CLP</label>
@@ -1757,6 +1764,7 @@ import { validateCustomerProfile } from '../utils/validation.js'
 import ProductAttributeEditor from '../components/admin/ProductAttributeEditor.vue'
 import ProductCommerceEditor from '../components/admin/ProductCommerceEditor.vue'
 import {editableIngredientDetails} from '../utils/productIngredients.mjs'
+import { sanitizeTikTokUrl, TIKTOK_URL_ERROR } from '../utils/productTikTok.mjs'
 import AdminFinance from '../components/admin/AdminFinance.vue'
 import { attributeLabels, attributeOptions, skinTypeLabels } from '../utils/catalogFilters.mjs'
 
@@ -2042,6 +2050,7 @@ const scanningImage = ref(false)
 const scanImageMessage = ref(null)
 const savingStockId = ref(null)
 const form = ref({})
+const tiktokError = ref('')
 const selectedProductIds = ref([])
 const showBulkAttributes = ref(false)
 const savingBulkAttributes = ref(false)
@@ -2301,7 +2310,9 @@ async function saveBulkAttributes() {
 }
 
 function resetForm() {
+  tiktokError.value = ''
   form.value = {
+    tiktok_url: '',
     details:{contenido:'',textura:'',paso_rutina:'',modo_uso:'',ingredientes:'',ingredientes_completos:'',precauciones:''},
     costs:{base_clp:'',variants:{}},
     publication_status:'draft',
@@ -2355,11 +2366,13 @@ function handleLogout() {
 }
 
 function openProductoModal(producto = null) {
+  tiktokError.value = ''
   editingProducto.value = producto
   if (producto) {
     const existingBrand = findExistingBrand(producto.marca)
     form.value = {
       ...producto,
+      tiktok_url: producto.tiktok_url ?? '',
       details:editableIngredientDetails(producto.details || {}),
       costs:{base_clp:producto.costs?.base_clp ?? '',variants:{...(producto.costs?.variants || {})}},
       publication_status:producto.activo===false ? 'draft' : producto.publication_status || 'published',
@@ -2632,6 +2645,9 @@ function openOrderDetails(id) {
 }
 
 async function guardarProducto() {
+  let tiktokUrl
+  try { tiktokUrl = sanitizeTikTokUrl(form.value.tiktok_url); tiktokError.value = '' }
+  catch { tiktokError.value = TIKTOK_URL_ERROR; await nextTick(); document.getElementById('product-tiktok-url')?.focus(); return }
   form.value.marca = normalizeBrandName(form.value.marca)
   const existingBrand = findExistingBrand(form.value.marca)
   if (existingBrand) {
@@ -2652,6 +2668,7 @@ async function guardarProducto() {
     )
     const payload = {
       ...form.value,
+      tiktok_url: tiktokUrl,
       costs:{base_clp:form.value.costs.base_clp,variants:Object.fromEntries((form.value.usa_tonos ? tonos : []).map(tone=>[tone,form.value.costs.variants[tone] ?? null]))},
       activo:true,
       precio_usd: 0,

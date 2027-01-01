@@ -14,7 +14,10 @@
     "test:commerce": "node --test src/lib/commerce.test.js",
     "qa:commerce": "node src/scripts/qa-commerce.js",
     "test:newsletter": "node --test src/lib/newsletterContent.test.js src/lib/newsletter.test.js",
-    "qa:newsletter": "node src/scripts/qa-newsletter.js"
+    "qa:newsletter": "node src/scripts/qa-newsletter.js",
+    "test:tiktok": "node --test src/lib/productTikTok.test.js",
+    "qa:tiktok": "node src/scripts/qa-product-tiktok.js",
+    "migrate:product-tiktok": "node src/scripts/migrate-product-tiktok.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
